@@ -58,6 +58,24 @@ pub const REF_COLORS: [u32; 7] = [
 
 // Metrics (logical pixels)
 pub const TITLEBAR_H: f32 = 38.0;
+/// The room the traffic lights of macOS take at the left of the title bar.
+pub const TRAFFIC_LIGHTS_INSET: f32 = 84.0;
+/// The ordinary left padding of the title bar where no window controls
+/// sit there (Linux, Windows).
+pub const TITLEBAR_PAD: f32 = 8.0;
+
+/// The left padding of the title bar: room for the traffic lights on
+/// macOS only; elsewhere there are none, and the buttons start at the edge.
+pub const fn titlebar_left_inset(macos: bool) -> f32 {
+    if macos {
+        TRAFFIC_LIGHTS_INSET
+    } else {
+        TITLEBAR_PAD
+    }
+}
+
+/// The left padding of the title bar on this platform.
+pub const TITLEBAR_LEFT_INSET: f32 = titlebar_left_inset(cfg!(target_os = "macos"));
 pub const TABS_H: f32 = 34.0;
 pub const RIBBON_H: f32 = 96.0;
 pub const FORMULA_BAR_H: f32 = 28.0;
@@ -160,4 +178,21 @@ pub fn set_font_choice(font: &mut Font, choice: &str, theme: &Theme) {
         }
     }
     font.set_name(choice);
+}
+
+#[cfg(test)]
+mod titlebar_tests {
+    use super::*;
+
+    #[test]
+    fn traffic_light_room_only_on_macos() {
+        assert_eq!(titlebar_left_inset(true), TRAFFIC_LIGHTS_INSET);
+        assert_eq!(titlebar_left_inset(false), TITLEBAR_PAD);
+        assert!(titlebar_left_inset(false) <= 8.0);
+        if cfg!(target_os = "macos") {
+            assert_eq!(TITLEBAR_LEFT_INSET, TRAFFIC_LIGHTS_INSET);
+        } else {
+            assert_eq!(TITLEBAR_LEFT_INSET, TITLEBAR_PAD);
+        }
+    }
 }

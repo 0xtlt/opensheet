@@ -161,6 +161,17 @@ pub struct ClipState {
     pub cut: bool,
 }
 
+/// What a kept `Sheet::content_extent` was found for (see
+/// `ExcelApp::sheet_extent`).
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct ExtentKey {
+    sheet: usize,
+    generation: u64,
+    cells: usize,
+    last: Option<(u32, u32)>,
+    spills: usize,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Hit {
     None,
@@ -420,6 +431,13 @@ pub struct ExcelApp {
     pub clip: Option<ClipState>,
     pub(crate) drag: Option<Drag>,
     pub layout: Option<GridLayout>,
+    /// `Sheet::content_extent` of the current sheet, kept between frames
+    /// and pointer moves: finding it walks every cell of the sheet.
+    extent_cache: std::cell::Cell<Option<(ExtentKey, (u32, u32))>>,
+    /// The title last given to the window: the system is only told when
+    /// it changes (each change is a round trip to the window manager on
+    /// Linux).
+    window_title: String,
     /// Areas of the grid features made sensitive, as last painted.
     pub zones: Vec<Zone>,
     /// Tooltip of the zone under the pointer, once it has rested there.
@@ -551,6 +569,8 @@ impl ExcelApp {
             clip: None,
             drag: None,
             layout: None,
+            extent_cache: std::cell::Cell::new(None),
+            window_title: String::new(),
             zones: Vec::new(),
             zone_tip: None,
             zone_tip_task: None,
@@ -619,6 +639,7 @@ impl ExcelApp {
         self.ext.clear();
         self.panes.clear();
         self.zones.clear();
+        self.extent_cache.set(None);
         self.last_selection = None;
         self.ref_highlights.clear();
         self.refresh(cx);
@@ -788,6 +809,15 @@ impl ExcelApp {
         });
     }
 
+    /// Give the window its title, unless it already has it.
+    pub(crate) fn sync_window_title(&mut self, window: &mut Window) {
+        let title = format!("{} — OpenSheet", self.title);
+        if title != self.window_title {
+            window.set_window_title(&title);
+            self.window_title = title;
+        }
+    }
+
     pub fn set_status(&mut self, msg: impl Into<SharedString>, cx: &mut Context<Self>) {
         self.status_message = Some(msg.into());
         cx.notify();
@@ -846,7 +876,35 @@ impl ExcelApp {
     /// Pixel size of the scrollable content (used range plus one screen,
     /// no more than the sheet scrolls).
     pub fn content_size(&self, layout: &GridLayout) -> (f64, f64) {
-        let (er, ec) = self.wb.sheets[self.sheet].content_extent();
+        self.content_size_for(layout, self.sheet_extent())
+    }
+
+    /// `Sheet::content_extent` of the current sheet. It is asked for on
+    /// every frame and every pointer move over the grid, and walks every
+    /// cell: it is kept until the workbook changes (`Workbook::generation`,
+    /// which every commit, undo, redo and recalculation moves, as the other
+    /// caches of cell values follow it) or the sheet gains or loses cells.
+    pub fn sheet_extent(&self) -> (u32, u32) {
+        let sheet = &self.wb.sheets[self.sheet];
+        let key = ExtentKey {
+            sheet: self.sheet,
+            generation: self.wb.generation,
+            cells: sheet.cells.len(),
+            last: sheet.cells.last_key_value().map(|(at, _)| *at),
+            spills: sheet.spills.len(),
+        };
+        if let Some((cached, extent)) = self.extent_cache.get()
+            && cached == key
+        {
+            return extent;
+        }
+        let extent = sheet.content_extent();
+        self.extent_cache.set(Some((key, extent)));
+        extent
+    }
+
+    /// `content_size` for a sheet whose extent is `(er, ec)`.
+    pub fn content_size_for(&self, layout: &GridLayout, (er, ec): (u32, u32)) -> (f64, f64) {
         let sel = self.sel();
         let er = er.max(sel.active.0);
         let ec = ec.max(sel.active.1);
@@ -3243,9 +3301,15 @@ impl ExcelApp {
             return;
         };
         let view = &mut self.views[self.sheet];
-        view.scroll_x = (view.scroll_x - dx).clamp(0.0, layout.max_scroll_x());
-        view.scroll_y = (view.scroll_y - dy).clamp(0.0, layout.max_scroll_y());
-        cx.notify();
+        let scroll = (
+            (view.scroll_x - dx).clamp(0.0, layout.max_scroll_x()),
+            (view.scroll_y - dy).clamp(0.0, layout.max_scroll_y()),
+        );
+        // A wheel turned against an edge moves nothing: no repaint.
+        if scroll != (view.scroll_x, view.scroll_y) {
+            (view.scroll_x, view.scroll_y) = scroll;
+            cx.notify();
+        }
     }
 
     fn grid_context_menu(
