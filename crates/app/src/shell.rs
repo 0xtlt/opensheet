@@ -8,13 +8,13 @@ use crate::text_input::TextInput;
 use crate::theme::{self, c, ca};
 use crate::view::icon;
 use crate::widgets::{self, Button};
-use gpui::{
+use opensheet_engine::Rect;
+use opensheet_engine::refs::{MAX_COLS, MAX_ROWS, col_to_letters};
+use prism_bridge::{
     AnyElement, AnyView, App, Context, Entity, FocusHandle, Focusable, FontWeight, MouseButton,
     MouseDownEvent, MouseMoveEvent, Pixels, Point, Render, SharedString, WeakEntity, Window, div,
     prelude::*, px,
 };
-use opensheet_engine::Rect;
-use opensheet_engine::refs::{MAX_COLS, MAX_ROWS, col_to_letters};
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
@@ -646,7 +646,7 @@ impl ExcelApp {
                         .border_color(if on {
                             c(theme::ACCENT)
                         } else {
-                            gpui::transparent_black()
+                            prism_bridge::transparent_black()
                         })
                         .when(on, |d| {
                             d.font_weight(FontWeight::SEMIBOLD)
@@ -753,7 +753,7 @@ impl ExcelApp {
                         .top_0()
                         .w(px(6.))
                         .h_full()
-                        .cursor(gpui::CursorStyle::ResizeLeftRight)
+                        .cursor(prism_bridge::CursorStyle::ResizeLeftRight)
                         .on_mouse_down(
                             MouseButton::Left,
                             cx.listener(|this, ev: &MouseDownEvent, _, cx| {

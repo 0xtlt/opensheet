@@ -20,9 +20,11 @@ use super::{
 use crate::app::{EditMode, EditSource, ExcelApp, MenuEntry};
 use crate::grid::GridLayout;
 use crate::i18n::t;
-use gpui::{AnyElement, App, Context, KeyBinding, Stateful, Window, actions, div, prelude::*};
 use opensheet_engine::ops::PasteMode;
 use opensheet_engine::paste_special::{PasteSpecial, PasteWhat};
+use prism_bridge::{
+    AnyElement, App, Context, KeyBinding, Stateful, Window, actions, div, prelude::*,
+};
 
 pub use find::find_bar_next;
 
@@ -336,7 +338,7 @@ impl Feature for EditTools {
 }
 
 /// An element the headless tests find by name (`debug_bounds`).
-fn named(name: &'static str, element: impl IntoElement) -> gpui::Div {
+fn named(name: &'static str, element: impl IntoElement) -> prism_bridge::Div {
     div()
         .flex_none()
         .debug_selector(|| name.to_string())
@@ -358,7 +360,10 @@ pub fn bind_keys(cx: &mut App) {
 }
 
 /// Make the window answer the shortcuts of `bind_keys`.
-pub fn key_actions(root: Stateful<gpui::Div>, cx: &Context<ExcelApp>) -> Stateful<gpui::Div> {
+pub fn key_actions(
+    root: Stateful<prism_bridge::Div>,
+    cx: &Context<ExcelApp>,
+) -> Stateful<prism_bridge::Div> {
     root.on_action(
         cx.listener(|app, _: &FindDialog, window, cx| app.run_command(Cmd::Find, window, cx)),
     )

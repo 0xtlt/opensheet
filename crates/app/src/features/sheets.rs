@@ -12,8 +12,8 @@ use crate::app::{ExcelApp, MenuEntry};
 use crate::i18n::t;
 use crate::shell::{Alert, Modal};
 use crate::widgets::{ListBox, dialog, label, ok_cancel};
-use gpui::{Context, SharedString, Window, prelude::*};
 use opensheet_engine::workbook::SheetVisibility;
+use prism_bridge::{Context, SharedString, Window, prelude::*};
 
 pub struct Sheets;
 

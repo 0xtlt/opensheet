@@ -1,9 +1,9 @@
 //! Colours and metrics of the interface.
 
 use crate::i18n::t;
-use gpui::{Hsla, Rgba, rgb};
 use opensheet_engine::style::{Font, ThemeFont};
 use opensheet_engine::{Color, Theme};
+use prism_bridge::{Hsla, Rgba, rgb};
 use std::cell::RefCell;
 use std::sync::Arc;
 

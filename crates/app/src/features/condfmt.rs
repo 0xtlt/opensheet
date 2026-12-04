@@ -29,10 +29,10 @@ use crate::app::ExcelApp;
 use crate::grid::{Draw, GridLayout, pt_to_px};
 use crate::i18n::t;
 use crate::theme::{self, c};
-use gpui::{AnyElement, Entity, FontWeight, Window, WindowTextSystem, div, prelude::*, px};
 use opensheet_engine::condfmt::{Adornment, CondFormat, Rule};
 use opensheet_engine::style::{Border, HAlign, StylePatch, Underline, VAlign};
 use opensheet_engine::{Rect, Style, Value};
+use prism_bridge::{AnyElement, Entity, FontWeight, Window, WindowTextSystem, div, prelude::*, px};
 use std::time::Instant;
 
 pub struct CondFormats;

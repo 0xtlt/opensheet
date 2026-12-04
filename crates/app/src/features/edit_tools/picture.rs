@@ -20,13 +20,13 @@ use crate::features::{Cx, drawings};
 use crate::i18n::t;
 use crate::shell::Modal;
 use crate::widgets::{RadioGroup, dialog, ok_cancel};
-use gpui::{App, ClipboardItem, Context, Window, prelude::*};
 use opensheet_engine::ast::{CellRef, Expr, RefExpr, RefKind};
 use opensheet_engine::chart::Chart;
 use opensheet_engine::condfmt::Adornment;
 use opensheet_engine::drawing::{Drawing, Picture};
 use opensheet_engine::{Rect, Workbook};
 use opensheet_print::{Canvas, ObjectPainter, RangeLook, png_file, render_range, scene_svg};
+use prism_bridge::{App, ClipboardItem, Context, Window, prelude::*};
 use std::collections::HashMap;
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
@@ -283,8 +283,8 @@ pub(super) fn copy(app: &mut ExcelApp, printed: bool, cx: &mut Cx) -> bool {
     // The cells that were copied before are no longer what Paste pastes.
     app.clip = None;
     app.object_clip = None;
-    cx.write_to_clipboard(ClipboardItem::new_image(&gpui::Image::from_bytes(
-        gpui::ImageFormat::Png,
+    cx.write_to_clipboard(ClipboardItem::new_image(&prism_bridge::Image::from_bytes(
+        prism_bridge::ImageFormat::Png,
         image,
     )));
     cx.notify();

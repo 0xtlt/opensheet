@@ -13,14 +13,14 @@ use crate::shell::{Alert, Modal, RefStyle};
 use crate::text_input::{InputEvent, TextInput};
 use crate::theme::c;
 use crate::widgets::{self, Button, Checkbox, RefEdit, Select, TabStrip, TextField, dialog, label};
-use gpui::{
-    AnyElement, Context, Entity, FocusHandle, FontWeight, SharedString, Window, div, prelude::*, px,
-};
 use opensheet_engine::validation::{
     AlertStyle, Field, FormulaWarning, MAX_MESSAGE_LEN, MAX_TITLE_LEN, Operator,
     SelectionValidation, Validation, ValidationKind, operand_fields,
 };
 use opensheet_engine::{Locale, Rect};
+use prism_bridge::{
+    AnyElement, Context, Entity, FocusHandle, FontWeight, SharedString, Window, div, prelude::*, px,
+};
 
 /// What the dialog opens on.
 #[derive(Clone)]
@@ -360,7 +360,7 @@ impl Dialog {
     }
 
     /// A label over a control.
-    fn titled(title: &'static str, control: impl IntoElement) -> gpui::Div {
+    fn titled(title: &'static str, control: impl IntoElement) -> prism_bridge::Div {
         div()
             .flex()
             .flex_col()
@@ -370,7 +370,7 @@ impl Dialog {
     }
 
     /// The heading of a group of controls, and the controls under it.
-    fn section(title: &'static str) -> gpui::Div {
+    fn section(title: &'static str) -> prism_bridge::Div {
         div()
             .flex()
             .flex_col()

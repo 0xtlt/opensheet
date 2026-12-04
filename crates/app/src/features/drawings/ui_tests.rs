@@ -4,9 +4,9 @@
 
 use super::*;
 use crate::features::ViewMode;
-use gpui::{Modifiers, MouseButton, TestAppContext, VisualTestContext, point};
 use opensheet_engine::drawing::Placement as Anchoring;
 use opensheet_engine::protect::{Permission, SheetProtection};
+use prism_bridge::{Modifiers, MouseButton, TestAppContext, VisualTestContext, point};
 
 /// A window on an empty workbook, with the key bindings of the application.
 fn open(cx: &mut TestAppContext) -> (Entity<ExcelApp>, &mut VisualTestContext) {
@@ -168,7 +168,7 @@ fn png(width: u32, height: u32) -> Vec<u8> {
 
 // ------------------------------------------------------------ what is shown
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_click_selects_what_is_drawn_there(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let rectangle = add(&app, cx, ShapeTool::Rectangle, (100.0, 60.0, 120.0, 80.0));
@@ -206,7 +206,7 @@ fn a_click_selects_what_is_drawn_there(cx: &mut TestAppContext) {
     assert_eq!(selection(&app, cx), None);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_topmost_drawing_is_taken_and_the_order_can_change(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let below = add(&app, cx, ShapeTool::Rectangle, (100.0, 60.0, 120.0, 80.0));
@@ -228,7 +228,7 @@ fn the_topmost_drawing_is_taken_and_the_order_can_change(cx: &mut TestAppContext
 
 // ----------------------------------------------------- moving and resizing
 
-#[gpui::test]
+#[prism_bridge::test]
 fn dragging_moves_and_the_handles_resize(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = add(&app, cx, ShapeTool::Rectangle, (100.0, 60.0, 120.0, 80.0));
@@ -267,7 +267,7 @@ fn dragging_moves_and_the_handles_resize(cx: &mut TestAppContext) {
     assert_eq!(frame(&app, cx, id), (100, 90, 200, 110));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_round_handle_turns_and_a_turned_shape_resizes_along_itself(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = add(&app, cx, ShapeTool::Rectangle, (200.0, 100.0, 100.0, 60.0));
@@ -300,7 +300,7 @@ fn the_round_handle_turns_and_a_turned_shape_resizes_along_itself(cx: &mut TestA
     assert_eq!(drawing(&app, cx, id).rotation % 15.0, 0.0);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_line_is_resized_by_its_two_ends(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = add(&app, cx, ShapeTool::Arrow, (100.0, 100.0, 100.0, 50.0));
@@ -327,7 +327,7 @@ fn a_line_is_resized_by_its_two_ends(cx: &mut TestAppContext) {
     assert_eq!((line.flip_h, line.flip_v), (false, false));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn keys_nudge_delete_copy_and_paste(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = add(&app, cx, ShapeTool::Diamond, (100.0, 60.0, 80.0, 80.0));
@@ -358,7 +358,7 @@ fn keys_nudge_delete_copy_and_paste(cx: &mut TestAppContext) {
 
 // --------------------------------------------------------------- inserting
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_shape_is_drawn_by_dragging(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     take(&app, cx, ShapeTool::Ellipse);
@@ -405,7 +405,7 @@ fn a_shape_is_drawn_by_dragging(cx: &mut TestAppContext) {
     assert_eq!(ids(&app, cx).len(), 4);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn escape_puts_the_tool_down(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     take(&app, cx, ShapeTool::Star5);
@@ -417,7 +417,7 @@ fn escape_puts_the_tool_down(cx: &mut TestAppContext) {
     app.update(cx, |app, _| assert_ne!(app.active(), (0, 0)));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn pictures_come_in_at_their_size_on_the_active_cell(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     app.update(cx, |app, cx| app.select_cell(3, 2, cx));
@@ -458,7 +458,7 @@ fn pictures_come_in_at_their_size_on_the_active_cell(cx: &mut TestAppContext) {
 
 // -------------------------------------------------------------------- text
 
-#[gpui::test]
+#[prism_bridge::test]
 fn typing_with_a_shape_selected_writes_in_it(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = add(&app, cx, ShapeTool::Rectangle, (100.0, 60.0, 160.0, 80.0));
@@ -495,7 +495,7 @@ fn typing_with_a_shape_selected_writes_in_it(cx: &mut TestAppContext) {
     // A double click edits too; a line holds no text.
     cx.simulate_mouse_down(at, MouseButton::Left, Modifiers::none());
     cx.simulate_mouse_up(at, MouseButton::Left, Modifiers::none());
-    cx.simulate_event(gpui::MouseDownEvent {
+    cx.simulate_event(prism_bridge::MouseDownEvent {
         button: MouseButton::Left,
         position: at,
         modifiers: Modifiers::none(),
@@ -514,7 +514,7 @@ fn typing_with_a_shape_selected_writes_in_it(cx: &mut TestAppContext) {
     assert_eq!(app.update(cx, |app, _| editing_text(app)), None);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_text_box_is_typed_in_as_soon_as_it_is_drawn(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     run(&app, cx, Cmd::TextBox);
@@ -532,7 +532,7 @@ fn a_text_box_is_typed_in_as_soon_as_it_is_drawn(cx: &mut TestAppContext) {
     assert_eq!(shape.as_shape().unwrap().text, "Note");
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn home_tab_formatting_goes_to_the_selected_shape(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = add(&app, cx, ShapeTool::Rectangle, (100.0, 60.0, 160.0, 80.0));
@@ -546,7 +546,7 @@ fn home_tab_formatting_goes_to_the_selected_shape(cx: &mut TestAppContext) {
 
 // -------------------------------------------------- panes, zoom, protection
 
-#[gpui::test]
+#[prism_bridge::test]
 fn drawings_follow_zoom_scrolling_and_frozen_panes(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = add(&app, cx, ShapeTool::Rectangle, (200.0, 100.0, 120.0, 80.0));
@@ -584,7 +584,7 @@ fn drawings_follow_zoom_scrolling_and_frozen_panes(cx: &mut TestAppContext) {
     assert_eq!(selection(&app, cx), Some(id));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn drawings_show_in_the_page_views(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = add(&app, cx, ShapeTool::Rectangle, (200.0, 100.0, 120.0, 80.0));
@@ -607,7 +607,7 @@ fn drawings_show_in_the_page_views(cx: &mut TestAppContext) {
     }
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_shape_sized_with_its_cells_follows_them(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = add(&app, cx, ShapeTool::Rectangle, (70.0, 30.0, 100.0, 50.0));
@@ -625,7 +625,7 @@ fn a_shape_sized_with_its_cells_follows_them(cx: &mut TestAppContext) {
     assert_eq!(handle, on_sheet(&app, cx, 270.0, 80.0));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_protected_sheet_keeps_its_locked_drawings(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let locked = add(&app, cx, ShapeTool::Rectangle, (100.0, 60.0, 120.0, 80.0));
@@ -679,7 +679,7 @@ fn a_protected_sheet_keeps_its_locked_drawings(cx: &mut TestAppContext) {
     assert_eq!(frame(&app, cx, locked), (140, 90, 120, 80));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_tabs_and_the_menu_follow_what_is_selected(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let shape = add(&app, cx, ShapeTool::Rectangle, (100.0, 60.0, 120.0, 80.0));
@@ -756,7 +756,7 @@ fn the_tabs_and_the_menu_follow_what_is_selected(cx: &mut TestAppContext) {
     assert_eq!(frame(&app, cx, shape).3, 160);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_panes_and_the_drop_downs_open_on_the_selected_drawing(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let shape = add(&app, cx, ShapeTool::Rectangle, (100.0, 60.0, 120.0, 80.0));
@@ -912,7 +912,7 @@ fn add_chart(
     id
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn charts_and_shapes_share_one_stacking_order(cx: &mut TestAppContext) {
     use crate::objects::object_of;
     use opensheet_engine::drawing::ObjectRef;
@@ -966,7 +966,7 @@ fn charts_and_shapes_share_one_stacking_order(cx: &mut TestAppContext) {
     assert_eq!(undo_label(&app, cx).as_deref(), Some("Hide Object"));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn several_objects_are_selected_moved_and_deleted_together(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let a = add(&app, cx, ShapeTool::Rectangle, (100.0, 60.0, 100.0, 60.0));
@@ -1078,7 +1078,7 @@ fn several_objects_are_selected_moved_and_deleted_together(cx: &mut TestAppConte
     assert_eq!(ids(&app, cx).len(), 3);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn select_objects_drags_a_rectangle_and_go_to_special_takes_all(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let a = add(&app, cx, ShapeTool::Rectangle, (100.0, 60.0, 100.0, 60.0));
@@ -1126,7 +1126,7 @@ fn select_objects_drags_a_rectangle_and_go_to_special_takes_all(cx: &mut TestApp
     assert_eq!(selected_all(&app, cx).len(), 3);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn align_distribute_and_snap(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let a = add(&app, cx, ShapeTool::Rectangle, (100.0, 60.0, 100.0, 60.0));
@@ -1194,7 +1194,7 @@ fn align_distribute_and_snap(cx: &mut TestAppContext) {
     assert_ne!((moved.0, moved.1), (100, 140));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn group_ungroup_and_regroup(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let a = add(&app, cx, ShapeTool::Rectangle, (100.0, 60.0, 100.0, 60.0));
@@ -1292,7 +1292,7 @@ fn group_ungroup_and_regroup(cx: &mut TestAppContext) {
     });
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_selection_pane_lists_renames_hides_and_restacks(cx: &mut TestAppContext) {
     use opensheet_engine::drawing::ObjectRef;
     let (app, cx) = open(cx);
@@ -1375,7 +1375,7 @@ fn crop_of(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, id: u32) -> [i32;
         .map(|v| (v * 1000.0).round() as i32)
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_picture_is_cropped_by_its_marks(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = add_picture(&app, cx);
@@ -1466,7 +1466,7 @@ fn a_picture_is_cropped_by_its_marks(cx: &mut TestAppContext) {
     assert_eq!(app.update(cx, |app, _| cropping(app)), None);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn corrections_colours_transparency_and_effects(cx: &mut TestAppContext) {
     use opensheet_engine::drawing::{Recolor, Shadow, ShadowPreset};
     let (app, cx) = open(cx);
@@ -1617,7 +1617,7 @@ fn corrections_colours_transparency_and_effects(cx: &mut TestAppContext) {
     redraw(cx);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_format_pane_follows_the_kind_of_object(cx: &mut TestAppContext) {
     use crate::features::chart_format;
     let (app, cx) = open(cx);
@@ -1666,7 +1666,7 @@ fn the_format_pane_follows_the_kind_of_object(cx: &mut TestAppContext) {
     assert_eq!(open_panes(&app, cx), (true, false));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn crop_chosen_in_its_menu_shows_the_marks(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = add_picture(&app, cx);

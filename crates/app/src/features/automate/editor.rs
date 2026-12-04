@@ -19,7 +19,7 @@ use crate::theme::{self, c, ca};
 use crate::view::{icon, tooltip};
 use crate::widgets::text_area as area;
 use crate::widgets::{self, Button};
-use gpui::{
+use prism_bridge::{
     AnyElement, App, Bounds, ClipboardItem, ContentMask, Context, CursorStyle, Element, ElementId,
     ElementInputHandler, Entity, EntityInputHandler, EventEmitter, FocusHandle, Focusable, Font,
     GlobalElementId, Hsla, KeyBinding, LayoutId, MouseButton, MouseDownEvent, MouseMoveEvent,
@@ -1430,7 +1430,7 @@ impl EntityInputHandler for CodeEditor {
 // ------------------------------------------------------------------ drawing
 
 struct EditorElement {
-    editor: gpui::Entity<CodeEditor>,
+    editor: prism_bridge::Entity<CodeEditor>,
 }
 
 /// Everything one paint draws, worked out in `prepaint`.
@@ -1543,7 +1543,7 @@ impl Element for EditorElement {
     fn request_layout(
         &mut self,
         _: Option<&GlobalElementId>,
-        _: Option<&gpui::InspectorElementId>,
+        _: Option<&prism_bridge::InspectorElementId>,
         window: &mut Window,
         cx: &mut App,
     ) -> (LayoutId, Self::RequestLayoutState) {
@@ -1556,7 +1556,7 @@ impl Element for EditorElement {
     fn prepaint(
         &mut self,
         _: Option<&GlobalElementId>,
-        _: Option<&gpui::InspectorElementId>,
+        _: Option<&prism_bridge::InspectorElementId>,
         bounds: Bounds<Pixels>,
         _: &mut Self::RequestLayoutState,
         window: &mut Window,
@@ -1901,7 +1901,7 @@ impl Element for EditorElement {
     fn paint(
         &mut self,
         _: Option<&GlobalElementId>,
-        _: Option<&gpui::InspectorElementId>,
+        _: Option<&prism_bridge::InspectorElementId>,
         bounds: Bounds<Pixels>,
         _: &mut Self::RequestLayoutState,
         prepaint: &mut Self::PrepaintState,
@@ -1940,13 +1940,13 @@ impl Element for EditorElement {
                     ));
                 }
                 for quad in &prepared.brackets {
-                    window.paint_quad(gpui::quad(
+                    window.paint_quad(prism_bridge::quad(
                         *quad,
                         px(2.),
                         c(COLOR_BRACKET),
                         px(0.),
-                        gpui::transparent_black(),
-                        gpui::BorderStyle::Solid,
+                        prism_bridge::transparent_black(),
+                        prism_bridge::BorderStyle::Solid,
                     ));
                 }
                 let tint = if focused {
@@ -1972,34 +1972,34 @@ impl Element for EditorElement {
                 let _ = number.paint(*origin, line_height, window, cx);
             }
             for (dot, tint) in &prepared.problems {
-                window.paint_quad(gpui::quad(
+                window.paint_quad(prism_bridge::quad(
                     *dot,
                     px(3.),
                     c(*tint),
                     px(0.),
-                    gpui::transparent_black(),
-                    gpui::BorderStyle::Solid,
+                    prism_bridge::transparent_black(),
+                    prism_bridge::BorderStyle::Solid,
                 ));
             }
             if let Some(thumb) = prepared.thumb {
-                window.paint_quad(gpui::quad(
+                window.paint_quad(prism_bridge::quad(
                     thumb,
                     px(2.5),
                     ca(0x000000, 0.25),
                     px(0.),
-                    gpui::transparent_black(),
-                    gpui::BorderStyle::Solid,
+                    prism_bridge::transparent_black(),
+                    prism_bridge::BorderStyle::Solid,
                 ));
             }
             // Over the text: the hint of the call and the list.
             let panel = |place: Bounds<Pixels>, window: &mut Window| {
-                window.paint_quad(gpui::quad(
+                window.paint_quad(prism_bridge::quad(
                     place,
                     px(3.),
                     c(0xFFFFFF),
                     px(1.),
                     c(theme::BORDER),
-                    gpui::BorderStyle::Solid,
+                    prism_bridge::BorderStyle::Solid,
                 ));
             };
             let text_y =

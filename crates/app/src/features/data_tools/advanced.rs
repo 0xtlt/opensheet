@@ -9,8 +9,8 @@ use crate::i18n::t;
 use crate::shell::{Modal, RefStyle};
 use crate::text_input::TextInput;
 use crate::widgets::{Checkbox, RadioGroup, RefEdit, dialog, label, ok_cancel};
-use gpui::{Context, Entity, Window, div, prelude::*, px};
 use opensheet_engine::filter::AdvancedFilterError;
+use prism_bridge::{Context, Entity, Window, div, prelude::*, px};
 
 /// What the dialog holds when OK is pressed.
 #[derive(Clone, Debug, Default, PartialEq)]

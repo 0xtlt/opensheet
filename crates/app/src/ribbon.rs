@@ -14,13 +14,15 @@ use crate::i18n::t;
 use crate::ribbon_fold as fold;
 use crate::theme::{self, c};
 use crate::view::{icon, tooltip};
-use gpui::{AnyElement, Context, FontWeight, SharedString, Stateful, Window, div, prelude::*, px};
 use opensheet_engine::chart::ChartKind;
 use opensheet_engine::format::{self, FormatKind};
 use opensheet_engine::functions::{self, Category};
 use opensheet_engine::ops::{BorderPreset, Direction, PasteMode};
 use opensheet_engine::style::{HAlign, Underline, VAlign};
 use opensheet_engine::workbook::ClearMode;
+use prism_bridge::{
+    AnyElement, Context, FontWeight, SharedString, Stateful, Window, div, prelude::*, px,
+};
 use std::cell::Cell;
 use std::rc::Rc;
 
@@ -46,7 +48,7 @@ fn tab_names() -> [&'static str; 11] {
 
 /// A group of the ribbon: its controls over its name. Groups are separated
 /// by a line; end the last one of a tab with `.border_r_0()`.
-pub fn group(label: &'static str, content: impl IntoElement) -> gpui::Div {
+pub fn group(label: &'static str, content: impl IntoElement) -> prism_bridge::Div {
     launcher_group(label, content, None)
 }
 
@@ -56,7 +58,7 @@ pub fn launcher_group(
     label: &'static str,
     content: impl IntoElement,
     launcher: Option<AnyElement>,
-) -> gpui::Div {
+) -> prism_bridge::Div {
     // When the window is too narrow the group is folded into one button;
     // its drop-down is the group as it is built here (`ribbon_fold.rs`).
     let slot = fold::next_group(label);
@@ -82,7 +84,7 @@ fn whole_group(
     label: &'static str,
     content: impl IntoElement,
     launcher: Option<AnyElement>,
-) -> gpui::Div {
+) -> prism_bridge::Div {
     div()
         .h_full()
         .flex()
@@ -127,7 +129,7 @@ pub(crate) fn split_label(label: &str) -> (&str, &str) {
 }
 
 /// Controls stacked in up to three rows.
-pub fn rows(children: Vec<AnyElement>) -> gpui::Div {
+pub fn rows(children: Vec<AnyElement>) -> prism_bridge::Div {
     div()
         .flex()
         .flex_col()
@@ -158,7 +160,7 @@ pub fn row(mut children: Vec<AnyElement>) -> AnyElement {
     .into_any_element()
 }
 
-fn side_by_side(children: Vec<AnyElement>) -> gpui::Div {
+fn side_by_side(children: Vec<AnyElement>) -> prism_bridge::Div {
     div().flex().items_center().gap(px(1.)).children(children)
 }
 
@@ -171,7 +173,7 @@ struct Row {
 }
 
 impl RenderOnce for Row {
-    fn render(self, _: &mut Window, _: &mut gpui::App) -> impl IntoElement {
+    fn render(self, _: &mut Window, _: &mut prism_bridge::App) -> impl IntoElement {
         if self.stacked.get() {
             // Three rows high, filled column after column.
             div()
@@ -207,11 +209,11 @@ impl IntoElement for LargeButton {
     }
 }
 
-impl gpui::Element for LargeButton {
+impl prism_bridge::Element for LargeButton {
     type RequestLayoutState = ();
     type PrepaintState = ();
 
-    fn id(&self) -> Option<gpui::ElementId> {
+    fn id(&self) -> Option<prism_bridge::ElementId> {
         None
     }
 
@@ -221,35 +223,35 @@ impl gpui::Element for LargeButton {
 
     fn request_layout(
         &mut self,
-        _: Option<&gpui::GlobalElementId>,
-        _: Option<&gpui::InspectorElementId>,
+        _: Option<&prism_bridge::GlobalElementId>,
+        _: Option<&prism_bridge::InspectorElementId>,
         window: &mut Window,
-        cx: &mut gpui::App,
-    ) -> (gpui::LayoutId, ()) {
+        cx: &mut prism_bridge::App,
+    ) -> (prism_bridge::LayoutId, ()) {
         (self.button.request_layout(window, cx), ())
     }
 
     fn prepaint(
         &mut self,
-        _: Option<&gpui::GlobalElementId>,
-        _: Option<&gpui::InspectorElementId>,
-        _: gpui::Bounds<gpui::Pixels>,
+        _: Option<&prism_bridge::GlobalElementId>,
+        _: Option<&prism_bridge::InspectorElementId>,
+        _: prism_bridge::Bounds<prism_bridge::Pixels>,
         _: &mut (),
         window: &mut Window,
-        cx: &mut gpui::App,
+        cx: &mut prism_bridge::App,
     ) {
         self.button.prepaint(window, cx);
     }
 
     fn paint(
         &mut self,
-        _: Option<&gpui::GlobalElementId>,
-        _: Option<&gpui::InspectorElementId>,
-        _: gpui::Bounds<gpui::Pixels>,
+        _: Option<&prism_bridge::GlobalElementId>,
+        _: Option<&prism_bridge::InspectorElementId>,
+        _: prism_bridge::Bounds<prism_bridge::Pixels>,
         _: &mut (),
         _: &mut (),
         window: &mut Window,
-        cx: &mut gpui::App,
+        cx: &mut prism_bridge::App,
     ) {
         self.button.paint(window, cx);
     }
@@ -270,7 +272,7 @@ struct Sep {
 }
 
 impl RenderOnce for Sep {
-    fn render(self, _: &mut Window, _: &mut gpui::App) -> impl IntoElement {
+    fn render(self, _: &mut Window, _: &mut prism_bridge::App) -> impl IntoElement {
         if self.hidden.get() {
             div().hidden()
         } else {
@@ -424,7 +426,7 @@ impl ExcelApp {
         active: bool,
         cx: &mut Cx,
         f: impl Fn(&mut Self, &mut Window, &mut Cx) + 'static,
-    ) -> Stateful<gpui::Div> {
+    ) -> Stateful<prism_bridge::Div> {
         div()
             .id(id)
             .relative()
@@ -666,7 +668,12 @@ impl ExcelApp {
             .into_any_element()
     }
 
-    pub fn glyph(text: &'static str, bold: bool, italic: bool, underline: bool) -> gpui::Div {
+    pub fn glyph(
+        text: &'static str,
+        bold: bool,
+        italic: bool,
+        underline: bool,
+    ) -> prism_bridge::Div {
         div()
             .w(px(16.))
             .flex()
@@ -2198,7 +2205,7 @@ impl ExcelApp {
     /// The Arrange group shared by the Page Layout tab and the tabs of
     /// charts, pictures and shapes. `prefix` keeps the ids of its controls
     /// apart ("pl", "pic", ...).
-    pub fn arrange_group(&self, prefix: &'static str, cx: &mut Cx) -> gpui::Div {
+    pub fn arrange_group(&self, prefix: &'static str, cx: &mut Cx) -> prism_bridge::Div {
         // One set of ids per tab: only one tab is drawn at a time.
         let ids: [&'static str; 6] = match prefix {
             "pl" => [
@@ -2285,7 +2292,7 @@ impl ExcelApp {
             .into_any_element()
     }
 
-    fn sheet_options_group(&self, cx: &mut Cx) -> gpui::Div {
+    fn sheet_options_group(&self, cx: &mut Cx) -> prism_bridge::Div {
         let sheet = &self.wb.sheets[self.sheet];
         group(
             t("Show", "Afficher"),

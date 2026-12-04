@@ -9,8 +9,8 @@ use crate::ribbon::{group, row};
 use crate::theme::{self, c, ca};
 use crate::view::{icon, tooltip};
 use crate::widgets;
-use gpui::{AnyElement, AnyView, Context, WeakEntity, Window, div, point, prelude::*, px};
 use opensheet_engine::ink::PenKind;
+use prism_bridge::{AnyElement, AnyView, Context, WeakEntity, Window, div, point, prelude::*, px};
 
 /// The ribbon controls of the pens: a drop-down hangs from a control by
 /// its name, and names are fixed. The gallery holds that many pens.

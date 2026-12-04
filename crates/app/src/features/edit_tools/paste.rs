@@ -9,9 +9,9 @@ use crate::features::{ChangeCause, Cx, Intent};
 use crate::i18n::t;
 use crate::shell::Modal;
 use crate::widgets::{Button, Checkbox, GroupBox, ListBox, RadioGroup, dialog, label};
-use gpui::{Context, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::ops::PasteMode;
 use opensheet_engine::paste_special::{PasteOp, PasteSpecial, PasteWhat};
+use prism_bridge::{Context, SharedString, Window, div, prelude::*, px};
 
 /// What Paste Special finds on the clipboard.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

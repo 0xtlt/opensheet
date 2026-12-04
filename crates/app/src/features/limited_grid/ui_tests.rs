@@ -3,8 +3,10 @@
 
 use super::*;
 use crate::app::ExcelApp;
-use gpui::{Entity, Modifiers, Pixels, Point, TestAppContext, VisualTestContext, point, px};
 use opensheet_engine::{Rect, Value};
+use prism_bridge::{
+    Entity, Modifiers, Pixels, Point, TestAppContext, VisualTestContext, point, px,
+};
 
 fn open(cx: &mut TestAppContext) -> (Entity<ExcelApp>, &mut VisualTestContext) {
     cx.update(crate::bind_keys);
@@ -55,7 +57,7 @@ fn button(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, col: bool) -> Poin
     at(app, cx, b)
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_command_limits_the_grid_and_gives_it_back(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     assert_eq!(counts(&app, cx), (MAX_ROWS, MAX_COLS));
@@ -67,7 +69,7 @@ fn the_command_limits_the_grid_and_gives_it_back(cx: &mut TestAppContext) {
     assert_eq!(counts(&app, cx), (MAX_ROWS, MAX_COLS));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_grid_reaches_the_content_and_the_active_cell(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     app.update(cx, |app, cx| {
@@ -88,7 +90,7 @@ fn the_grid_reaches_the_content_and_the_active_cell(cx: &mut TestAppContext) {
     assert_eq!(counts(&app, cx), (30, 8));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_plus_buttons_add_and_option_click_removes(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     toggle(&app, cx);
@@ -112,7 +114,7 @@ fn the_plus_buttons_add_and_option_click_removes(cx: &mut TestAppContext) {
     assert!(!app.update(cx, |app, _| app.wb.can_undo()));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_click_past_the_grid_selects_nothing(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     toggle(&app, cx);
@@ -126,7 +128,7 @@ fn a_click_past_the_grid_selects_nothing(cx: &mut TestAppContext) {
     assert_eq!(app.update(cx, |app, _| app.sel().active), (0, 0));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn page_layout_view_shows_the_whole_grid(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     toggle(&app, cx);

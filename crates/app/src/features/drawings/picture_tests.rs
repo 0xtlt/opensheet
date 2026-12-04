@@ -6,11 +6,11 @@
 use super::picture::Bitmap;
 use super::*;
 use crate::features::page::PaperPainter;
-use gpui::{Modifiers, TestAppContext, VisualTestContext, point};
 use opensheet_engine::Color;
 use opensheet_engine::drawing::Outline;
 use opensheet_engine::picture_style::{BevelPreset, Camera, PictureStyle, Reflection};
 use opensheet_print::{FontDb, Op, PrintJob, PrintWhat, plan, print_pdf, render_page};
+use prism_bridge::{Modifiers, TestAppContext, VisualTestContext, point};
 
 fn open(cx: &mut TestAppContext) -> (Entity<ExcelApp>, &mut VisualTestContext) {
     cx.update(crate::bind_keys);
@@ -89,7 +89,7 @@ pub(super) fn contact_sheet(
     sheet
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_style_is_one_undo_step(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = add_photo(&app, cx);
@@ -159,7 +159,7 @@ fn a_style_is_one_undo_step(cx: &mut TestAppContext) {
     assert!(reset.effects.is_none() && reset.as_picture().unwrap().outline.is_none());
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn border_and_effects_of_a_picture(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = add_photo(&app, cx);
@@ -368,7 +368,7 @@ fn the_gallery_samples_the_picture() {
 
 // ------------------------------------------------------- artistic effects
 
-#[gpui::test]
+#[prism_bridge::test]
 fn an_artistic_effect_is_made_off_the_window_thread(cx: &mut TestAppContext) {
     use opensheet_engine::picture_style::{Artistic, ArtisticKind};
     let (app, cx) = open(cx);
@@ -786,7 +786,7 @@ fn adjustments_and_effects_are_printed() {
 }
 
 /// On screen a shape's shadow is one bitmap, made once for each look.
-#[gpui::test]
+#[prism_bridge::test]
 fn a_shape_draws_its_shadow_from_a_bitmap(cx: &mut TestAppContext) {
     use opensheet_engine::drawing::{Frame, ShadowPreset, ShapeTool};
     let (app, cx) = open(cx);
@@ -819,7 +819,10 @@ fn a_shape_draws_its_shadow_from_a_bitmap(cx: &mut TestAppContext) {
                 zoom: 1.0,
                 scale: 2.0,
                 ts: &ts,
-                clip: gpui::Bounds::new(point(px(0.), px(0.)), gpui::size(px(800.), px(600.))),
+                clip: prism_bridge::Bounds::new(
+                    point(px(0.), px(0.)),
+                    prism_bridge::size(px(800.), px(600.)),
+                ),
             };
             let mut out = Vec::new();
             paint::draw(&drawing, &placed, (160.0, 90.0), &brush, None, &mut out);
@@ -924,7 +927,7 @@ fn compressing_resamples_and_deletes_what_is_cropped() {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_compress_dialog_is_one_undo_step(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = app.update(cx, |app, cx| {

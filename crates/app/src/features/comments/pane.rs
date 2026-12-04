@@ -5,11 +5,11 @@ use crate::app::ExcelApp;
 use crate::i18n::{t, t_ctx};
 use crate::theme::{self, c};
 use crate::widgets::icon;
-use gpui::{
+use opensheet_engine::comment::CommentKind;
+use prism_bridge::{
     Context, Entity, IntoElement, MouseButton, Render, ScrollHandle, WeakEntity, Window, div,
     prelude::*, px,
 };
-use opensheet_engine::comment::CommentKind;
 use std::collections::BTreeSet;
 
 pub(super) struct CommentsPane {
@@ -73,7 +73,7 @@ impl CommentsPane {
 
     /// The cells of the cards, in the order they are listed.
     #[cfg(test)]
-    pub fn cells(&self, cx: &gpui::App) -> Vec<(u32, u32)> {
+    pub fn cells(&self, cx: &prism_bridge::App) -> Vec<(u32, u32)> {
         self.cards.iter().map(|card| card.read(cx).cell).collect()
     }
 
@@ -153,7 +153,7 @@ impl Render for CommentsPane {
                     .border_color(if active == Some(cell) {
                         c(theme::ACCENT)
                     } else {
-                        gpui::transparent_black()
+                        prism_bridge::transparent_black()
                     })
                     // A press on a card goes to its cell.
                     .on_mouse_down(MouseButton::Left, move |_, window, cx| {

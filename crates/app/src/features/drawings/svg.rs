@@ -8,8 +8,8 @@
 //! forgotten when they have not been drawn for a while.
 
 use super::picture::Bitmap;
-use gpui::{App, RenderImage, Window};
 use image::{Frame, RgbaImage};
+use prism_bridge::{App, RenderImage, Window};
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::collections::hash_map::DefaultHasher;
@@ -57,7 +57,7 @@ pub fn install(cx: &App) {
     }
     let renderer = cx.svg_renderer();
     let rasterizer: Rasterizer = Rc::new(move |svg: &[u8]| {
-        let image = gpui::Image::from_bytes(gpui::ImageFormat::Svg, svg.to_vec());
+        let image = prism_bridge::Image::from_bytes(prism_bridge::ImageFormat::Svg, svg.to_vec());
         let rendered = image.to_image_data(renderer.clone()).ok()?;
         let size = rendered.size(0);
         let (width, height) = (

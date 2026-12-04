@@ -1,7 +1,7 @@
 //! Embedded monochrome icons, served to GPUI's `svg()` element as assets
 //! under `icons/<name>.svg`.
 
-use gpui::{AssetSource, SharedString};
+use prism_bridge::{AssetSource, SharedString};
 use std::borrow::Cow;
 
 /// (name, SVG body on a 16×16 canvas, stroked).
@@ -745,7 +745,7 @@ const ICONS: &[(&str, &str)] = &[
 pub struct Assets;
 
 impl AssetSource for Assets {
-    fn load(&self, path: &str) -> gpui::Result<Option<Cow<'static, [u8]>>> {
+    fn load(&self, path: &str) -> prism_bridge::Result<Option<Cow<'static, [u8]>>> {
         // Turned text of charts is drawn as an image made on the fly.
         if let Some(svg) = crate::chart_view::text_asset(path) {
             return Ok(Some(Cow::Owned(svg)));
@@ -764,7 +764,7 @@ impl AssetSource for Assets {
         }))
     }
 
-    fn list(&self, _path: &str) -> gpui::Result<Vec<SharedString>> {
+    fn list(&self, _path: &str) -> prism_bridge::Result<Vec<SharedString>> {
         Ok(ICONS
             .iter()
             .map(|(n, _)| SharedString::from(format!("icons/{n}.svg")))

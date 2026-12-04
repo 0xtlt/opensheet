@@ -22,13 +22,13 @@ use crate::text_input::{InputEvent, TextInput};
 use crate::theme::{self, c};
 use crate::view::tooltip;
 use crate::widgets::{self, Button, ColorGrid, ListBox, ScrollArea};
-use gpui::{
-    AnyElement, App, Bounds, Context, Entity, Pixels, RenderImage, SharedString, Subscription,
-    WeakEntity, Window, canvas, div, prelude::*, px,
-};
 use opensheet_engine::drawing::{Drawing, DrawingKind, Picture};
 use opensheet_engine::style::Color;
 use opensheet_engine::svg::{Repaint, is_svg, repaint, resized, svg_size};
+use prism_bridge::{
+    AnyElement, App, Bounds, Context, Entity, Pixels, RenderImage, SharedString, Subscription,
+    WeakEntity, Window, canvas, div, prelude::*, px,
+};
 use std::io::Cursor;
 use std::sync::Arc;
 
@@ -373,7 +373,7 @@ impl Render for IconsDialog {
                     .border_color(if on {
                         c(theme::ACCENT)
                     } else {
-                        gpui::transparent_black()
+                        prism_bridge::transparent_black()
                     })
                     .when(on, |d| d.bg(c(theme::TOGGLED)))
                     .hover(|s| s.bg(c(theme::HOVER)))

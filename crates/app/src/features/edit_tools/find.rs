@@ -10,10 +10,10 @@ use crate::shell::{Alert, Modal};
 use crate::text_input::TextInput;
 use crate::theme::{self, c};
 use crate::widgets::{self, Button, Checkbox, ListBox, Select, TabStrip, TextField, dialog, label};
-use gpui::{Context, Entity, Focusable, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::Rect;
 use opensheet_engine::find::{BrokenFormula, FindOptions, Found, LookIn, Place, Search};
 use opensheet_engine::protect::Action;
+use prism_bridge::{Context, Entity, Focusable, SharedString, Window, div, prelude::*, px};
 use std::rc::Rc;
 
 /// The choices of the dialog, kept from one search to the next as Excel
@@ -494,7 +494,7 @@ impl FindReplace {
     }
 
     /// The list of Find All: Excel's six columns over the count of cells.
-    fn results_view(&self, cx: &mut Context<Self>) -> Option<gpui::Div> {
+    fn results_view(&self, cx: &mut Context<Self>) -> Option<prism_bridge::Div> {
         let results = self.results.as_ref()?;
         let columns: [(&'static str, f32); 6] = [
             (t("Book", "Livre"), 96.0),
@@ -613,7 +613,7 @@ impl Render for FindReplace {
             .map(|look| look_in_label(*look).into())
             .collect();
         // The labels share a column wide enough for the longest of them.
-        let field = |text: &'static str, control: gpui::AnyElement| {
+        let field = |text: &'static str, control: prism_bridge::AnyElement| {
             div()
                 .flex()
                 .items_center()

@@ -12,11 +12,11 @@ use crate::grid::FontResolver;
 use crate::i18n::t;
 use crate::theme::{self, c};
 use crate::view::tooltip;
-use gpui::{
-    AnyElement, Context, FontWeight, SharedString, WeakEntity, Window, div, point, prelude::*, px,
-};
 use opensheet_engine::style::ThemeSlot;
 use opensheet_engine::theme::{Theme, ThemeColors, ThemeFonts};
+use prism_bridge::{
+    AnyElement, Context, FontWeight, SharedString, WeakEntity, Window, div, point, prelude::*, px,
+};
 use std::rc::Rc;
 
 /// Themes in a row of the gallery, and the size of a thumbnail.
@@ -82,7 +82,7 @@ fn heading(text: &'static str) -> AnyElement {
 }
 
 /// The colours a set is shown with, side by side.
-pub(super) fn swatch_strip(colors: &ThemeColors, size: f32) -> gpui::Div {
+pub(super) fn swatch_strip(colors: &ThemeColors, size: f32) -> prism_bridge::Div {
     div()
         .flex()
         .flex_none()
@@ -101,7 +101,7 @@ impl Gallery {
     fn pick(
         &self,
         action: impl Fn(&mut ExcelApp, &mut Cx) + 'static,
-    ) -> impl Fn(&gpui::ClickEvent, &mut Window, &mut gpui::App) + 'static {
+    ) -> impl Fn(&prism_bridge::ClickEvent, &mut Window, &mut prism_bridge::App) + 'static {
         let app = self.app.clone();
         move |_, window, cx| {
             app.update(cx, |app, cx| {
@@ -158,7 +158,7 @@ impl Gallery {
             .border_color(if current {
                 c(theme::ACCENT)
             } else {
-                gpui::transparent_black()
+                prism_bridge::transparent_black()
             })
             .rounded(px(3.))
             .when(current, |d| d.bg(c(theme::ACCENT_LIGHT)))
@@ -231,7 +231,12 @@ impl Gallery {
     }
 
     /// A line of a menu: ticked when it is the current choice.
-    fn line(&self, index: usize, current: bool, height: f32) -> gpui::Stateful<gpui::Div> {
+    fn line(
+        &self,
+        index: usize,
+        current: bool,
+        height: f32,
+    ) -> prism_bridge::Stateful<prism_bridge::Div> {
         div()
             .id(("choice", index))
             .h(px(height))

@@ -12,12 +12,6 @@ use crate::i18n::t;
 use crate::shell::{Alert, ModalEntry, PaneEntry};
 use crate::text_input::{InputEvent, NavKey, TextInput};
 use crate::theme;
-use gpui::{
-    AnyView, App, Bounds, ClipboardItem, Context, Entity, EntityInputHandler, FocusHandle,
-    Focusable, MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent, Pixels, Point,
-    ScrollWheelEvent, SharedString, Subscription, Task, UTF16Selection, Window, actions, point,
-    prelude::*, px,
-};
 use opensheet_engine::format;
 use opensheet_engine::ops::{BorderPreset, Clip, Direction, PasteMode, SelectionStats};
 use opensheet_engine::parser;
@@ -25,6 +19,12 @@ use opensheet_engine::refs::{MAX_COLS, MAX_ROWS, cell_name};
 use opensheet_engine::style::{Border, Color, HAlign, Style, Underline, VAlign};
 use opensheet_engine::workbook::ClearMode;
 use opensheet_engine::{Locale, Rect, Workbook};
+use prism_bridge::{
+    AnyView, App, Bounds, ClipboardItem, Context, Entity, EntityInputHandler, FocusHandle,
+    Focusable, MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent, Pixels, Point,
+    ScrollWheelEvent, SharedString, Subscription, Task, UTF16Selection, Window, actions, point,
+    prelude::*, px,
+};
 use std::any::{Any, TypeId};
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -1261,7 +1261,7 @@ impl ExcelApp {
             return;
         };
         let text = self.editor().read(cx).text().to_string();
-        let mut highlights: Vec<(Range<usize>, gpui::Hsla)> = Vec::new();
+        let mut highlights: Vec<(Range<usize>, prism_bridge::Hsla)> = Vec::new();
         if let Some(body) = text.strip_prefix('=') {
             // Structured references, names standing for a range and `A1#`
             // are coloured with the cells they cover.
@@ -2507,7 +2507,7 @@ impl ExcelApp {
         layout: &GridLayout,
         position: Point<Pixels>,
         button: MouseButton,
-        modifiers: gpui::Modifiers,
+        modifiers: prism_bridge::Modifiers,
         click_count: usize,
     ) -> ZoneEvent {
         let (x, y) = layout.local(position);
@@ -3219,8 +3219,8 @@ impl ExcelApp {
         }
     }
 
-    pub fn cursor_style(&self) -> gpui::CursorStyle {
-        use gpui::CursorStyle;
+    pub fn cursor_style(&self) -> prism_bridge::CursorStyle {
+        use prism_bridge::CursorStyle;
         // The object handle being dragged or hovered, if any.
         let handle = match (&self.drag, self.hover) {
             (Some(Drag::ObjectResize { handle, .. }), _) => Some(*handle),
@@ -3816,7 +3816,7 @@ impl EntityInputHandler for ExcelApp {
         let _ = element_bounds;
         Some(Bounds::new(
             layout.to_window(x0, y0),
-            gpui::size(px(x1 - x0), px(y1 - y0)),
+            prism_bridge::size(px(x1 - x0), px(y1 - y0)),
         ))
     }
 

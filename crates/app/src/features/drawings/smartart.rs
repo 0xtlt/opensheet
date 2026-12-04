@@ -28,10 +28,6 @@ use crate::theme::{self, c, ca};
 use crate::view::tooltip;
 use crate::widgets::text_area::{AreaEvent, OutlineKey, TextArea};
 use crate::widgets::{self, ListBox};
-use gpui::{
-    AnyElement, App, Bounds, Context, Entity, EntityInputHandler, Focusable, MouseButton, Pixels,
-    SharedString, Subscription, WeakEntity, Window, canvas, div, prelude::*, px,
-};
 use opensheet_engine::Locale;
 use opensheet_engine::drawing::{Drawing, ShapeTool};
 use opensheet_engine::smartart::{
@@ -39,6 +35,10 @@ use opensheet_engine::smartart::{
 };
 use opensheet_engine::theme::Theme;
 use opensheet_engine::wordart::TextEffects;
+use prism_bridge::{
+    AnyElement, App, Bounds, Context, Entity, EntityInputHandler, Focusable, MouseButton, Pixels,
+    SharedString, Subscription, WeakEntity, Window, canvas, div, prelude::*, px,
+};
 use std::sync::Arc;
 
 /// Where a piece of a graphic is drawn, the graphic being drawn in
@@ -1531,7 +1531,7 @@ impl Render for ChooseDialog {
                     .border_color(if on {
                         c(theme::ACCENT)
                     } else {
-                        gpui::transparent_black()
+                        prism_bridge::transparent_black()
                     })
                     .hover(|s| s.bg(c(theme::HOVER)))
                     .child(preview(
@@ -1541,15 +1541,15 @@ impl Render for ChooseDialog {
                         52.0,
                     ))
                     .tooltip(tooltip(layout_name(layout)))
-                    .on_click(
-                        cx.listener(move |this, event: &gpui::ClickEvent, window, cx| {
+                    .on_click(cx.listener(
+                        move |this, event: &prism_bridge::ClickEvent, window, cx| {
                             this.layout = layout;
                             cx.notify();
                             if event.click_count() >= 2 {
                                 this.ok(&(), window, cx);
                             }
-                        }),
-                    )
+                        },
+                    ))
                     .into_any_element()
             })
             .collect();
@@ -1618,7 +1618,7 @@ impl Render for ChooseDialog {
                         )))
                         .child(
                             div()
-                                .font_weight(gpui::FontWeight::SEMIBOLD)
+                                .font_weight(prism_bridge::FontWeight::SEMIBOLD)
                                 .child(layout_name(self.layout)),
                         ),
                 ),

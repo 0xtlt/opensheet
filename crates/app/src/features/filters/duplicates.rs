@@ -11,13 +11,13 @@ use crate::theme::{self, c};
 use crate::widgets::{
     self, Button, Checkbox, ROW_H, ScrollState, Tri, check_mark, dialog, virtual_rows,
 };
-use gpui::{
-    App, Context, Entity, FocusHandle, FontWeight, KeyDownEvent, SharedString, Window, div,
-    prelude::*, px,
-};
 use opensheet_engine::ops::{DuplicatesRemoved, SortError};
 use opensheet_engine::refs::col_to_letters;
 use opensheet_engine::{Rect, Workbook};
+use prism_bridge::{
+    App, Context, Entity, FocusHandle, FontWeight, KeyDownEvent, SharedString, Window, div,
+    prelude::*, px,
+};
 
 /// What Remove Duplicates does with the selection it finds.
 #[derive(Clone, Copy, Debug, PartialEq)]

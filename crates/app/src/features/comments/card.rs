@@ -9,15 +9,15 @@ use crate::i18n::t;
 use crate::theme::{self, c};
 use crate::widgets::text_area::{AreaEvent, AreaKey, TextArea};
 use crate::widgets::{Button, icon, tooltip};
-use gpui::{
+use opensheet_engine::comment::{Comment, Mention, Person, Post, Thread, utc_to_local};
+use opensheet_engine::refs::cell_name;
+use opensheet_engine::{Locale, format};
+use prism_bridge::{
     AnyElement, App, Bounds, Context, CursorStyle, Element, ElementId, Entity, FocusHandle,
     Focusable, FontWeight, GlobalElementId, HighlightStyle, IntoElement, LayoutId, MouseButton,
     MouseDownEvent, Pixels, Point, Position, Render, SharedString, Style, StyledText, Subscription,
     WeakEntity, Window, div, point, prelude::*, px,
 };
-use opensheet_engine::comment::{Comment, Mention, Person, Post, Thread, utc_to_local};
-use opensheet_engine::refs::cell_name;
-use opensheet_engine::{Locale, format};
 
 /// Width of a card floating over the grid.
 pub(super) const WIDTH: f32 = 300.0;
@@ -132,7 +132,7 @@ fn icon_button(
     id: impl Into<ElementId>,
     name: &'static str,
     tip: &'static str,
-) -> gpui::Stateful<gpui::Div> {
+) -> prism_bridge::Stateful<prism_bridge::Div> {
     div()
         .id(id)
         .size(px(22.))
@@ -1055,7 +1055,7 @@ impl Element for Beside {
     fn request_layout(
         &mut self,
         _: Option<&GlobalElementId>,
-        _: Option<&gpui::InspectorElementId>,
+        _: Option<&prism_bridge::InspectorElementId>,
         window: &mut Window,
         cx: &mut App,
     ) -> (LayoutId, Self::RequestLayoutState) {
@@ -1070,7 +1070,7 @@ impl Element for Beside {
     fn prepaint(
         &mut self,
         _: Option<&GlobalElementId>,
-        _: Option<&gpui::InspectorElementId>,
+        _: Option<&prism_bridge::InspectorElementId>,
         bounds: Bounds<Pixels>,
         child: &mut Self::RequestLayoutState,
         window: &mut Window,
@@ -1097,7 +1097,7 @@ impl Element for Beside {
     fn paint(
         &mut self,
         _: Option<&GlobalElementId>,
-        _: Option<&gpui::InspectorElementId>,
+        _: Option<&prism_bridge::InspectorElementId>,
         _: Bounds<Pixels>,
         _: &mut Self::RequestLayoutState,
         _: &mut Self::PrepaintState,

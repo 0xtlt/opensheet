@@ -7,14 +7,14 @@ use super::pane::{Bottom, CodeEditorPane, Page, RenameDialog, ScriptRef};
 use super::run::testing::FakeEngine;
 use super::run::{OutputKind, Runs};
 use super::*;
-use gpui::{
-    Entity, Modifiers, Pixels, Point, Render, TestAppContext, VisualTestContext, point, px,
-};
 use opensheet_engine::protect::SheetProtection;
 use opensheet_engine::vba::VbaProject;
 use opensheet_engine::{Rect, Value, Workbook};
 use opensheet_io::vba::{ModuleKind, build_project};
 use opensheet_script::{LogLevel, Script};
+use prism_bridge::{
+    Entity, Modifiers, Pixels, Point, Render, TestAppContext, VisualTestContext, point, px,
+};
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -147,7 +147,7 @@ fn output(
 
 // ------------------------------------------------------------------ the tab
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_tab_shows_new_script_all_scripts_and_the_gallery(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     script("Tidy", "log tidy");
@@ -190,7 +190,7 @@ fn the_tab_shows_new_script_all_scripts_and_the_gallery(cx: &mut TestAppContext)
 
 // --------------------------------------------------------------- the editor
 
-#[gpui::test]
+#[prism_bridge::test]
 fn typing_in_the_editor(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     click_ribbon_new(&app, cx);
@@ -272,7 +272,7 @@ fn click_ribbon_new(app: &Entity<ExcelApp>, cx: &mut VisualTestContext) {
     click_ribbon(app, cx, "au-new");
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn saving_and_the_mark_of_unsaved_changes(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     click_ribbon_new(&app, cx);
@@ -303,7 +303,7 @@ fn saving_and_the_mark_of_unsaved_changes(cx: &mut TestAppContext) {
     assert!(scripts::load("Script").unwrap().body.ends_with("// more!"));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn leaving_a_changed_script_asks_first(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     script("Tidy", "log one");
@@ -346,7 +346,7 @@ fn leaving_a_changed_script_asks_first(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn unsaved_text_outlives_the_pane(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     script("Tidy", "log one");
@@ -396,7 +396,7 @@ fn unsaved_text_outlives_the_pane(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn problems_appear_after_a_pause_and_lead_to_their_line(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     script("Tidy", "log one\nlog two\nlog three");
@@ -455,7 +455,7 @@ fn problems_appear_after_a_pause_and_lead_to_their_line(cx: &mut TestAppContext)
 
 // ------------------------------------------------------------------ running
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_script_runs_as_one_undo_step_and_the_window_follows(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     app.update(cx, |app, cx| {
@@ -522,7 +522,7 @@ fn a_script_runs_as_one_undo_step_and_the_window_follows(cx: &mut TestAppContext
     assert_eq!(value(&app, cx, 1, (1, 1)), Value::Number(10.0));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_script_that_fails_changes_nothing(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     app.update(cx, |app, cx| {
@@ -572,7 +572,7 @@ fn a_script_that_fails_changes_nothing(cx: &mut TestAppContext) {
     assert!(lines[0].1.contains("too long"));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_script_cannot_be_started_twice_and_can_be_stopped(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     script("Slow", "set A1 5");
@@ -615,7 +615,7 @@ fn a_script_cannot_be_started_twice_and_can_be_stopped(cx: &mut TestAppContext) 
     assert_eq!(value(&app, cx, 0, (0, 0)), Value::Number(5.0));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn what_the_user_changes_meanwhile_wins(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     script("Slow", "set A1 5");
@@ -639,7 +639,7 @@ fn what_the_user_changes_meanwhile_wins(cx: &mut TestAppContext) {
     assert!(!app.update(cx, |app, _| run::is_running(app)));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_protected_sheet_is_not_changed_by_a_script(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     app.update(cx, |app, cx| {
@@ -671,7 +671,7 @@ fn a_protected_sheet_is_not_changed_by_a_script(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_script_runs_from_its_page_and_what_is_typed_in_a_cell_is_stored_first(
     cx: &mut TestAppContext,
 ) {
@@ -707,7 +707,7 @@ fn a_script_runs_from_its_page_and_what_is_typed_in_a_cell_is_stored_first(
 
 // -------------------------------------------------------- scripts as files
 
-#[gpui::test]
+#[prism_bridge::test]
 fn rename_delete_and_make_a_copy(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     script("Tidy", "log one");
@@ -805,7 +805,7 @@ fn rename_delete_and_make_a_copy(cx: &mut TestAppContext) {
     assert_eq!(scripts::list().len(), 2);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_renamed_or_deleted_script_leaves_the_editor_in_step(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     script("Tidy", "log one");
@@ -834,7 +834,7 @@ fn a_renamed_or_deleted_script_leaves_the_editor_in_step(cx: &mut TestAppContext
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn scripts_are_imported_and_exported(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let outside = scripts::default_folder().join("outside");
@@ -886,7 +886,7 @@ fn scripts_are_imported_and_exported(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn samples_are_listed_run_and_copied_to_be_edited(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     app.update_in(cx, |app, window, cx| {
@@ -978,7 +978,7 @@ fn with_macros(app: &Entity<ExcelApp>, cx: &mut VisualTestContext) -> Vec<u8> {
     project
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_workbook_with_macros_says_so_once(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     // A plain workbook has no bar.
@@ -1008,7 +1008,7 @@ fn a_workbook_with_macros_says_so_once(cx: &mut TestAppContext) {
     assert!(!app.update(cx, |app, _| app.wb.modified));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_macro_dialog_lists_and_shows_macros_and_does_not_run_them(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     with_macros(&app, cx);
@@ -1104,7 +1104,7 @@ fn the_macro_dialog_lists_and_shows_macros_and_does_not_run_them(cx: &mut TestAp
     assert!(!app.update(cx, |app, _| app.wb.modified));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_macro_dialog_of_a_workbook_without_macros_is_empty(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     // View ▸ Macros.
@@ -1140,7 +1140,7 @@ fn the_macro_dialog_of_a_workbook_without_macros_is_empty(cx: &mut TestAppContex
         && view.trouble.is_some()));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn saving_without_the_macros_asks_excel_s_question(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let project = with_macros(&app, cx);
@@ -1224,7 +1224,7 @@ fn caret_line(pane: &Entity<CodeEditorPane>, cx: &mut VisualTestContext) -> Stri
         .to_string()
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_dot_opens_the_list_typing_filters_it_and_return_takes_an_entry(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let pane = new_script(&app, cx);
@@ -1306,7 +1306,7 @@ fn a_dot_opens_the_list_typing_filters_it_and_return_takes_an_entry(cx: &mut Tes
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_list_never_holds_typing_back(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let pane = new_script(&app, cx);
@@ -1347,7 +1347,7 @@ fn the_list_never_holds_typing_back(cx: &mut TestAppContext) {
     assert_eq!(proposed(&pane, cx), None);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn enums_and_variables_are_completed(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let pane = new_script(&app, cx);
@@ -1405,7 +1405,7 @@ fn enums_and_variables_are_completed(cx: &mut TestAppContext) {
     assert_eq!(proposed(&pane, cx), None);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_parameters_show_inside_the_parentheses_of_a_call(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let pane = new_script(&app, cx);
@@ -1455,7 +1455,7 @@ fn the_parameters_show_inside_the_parentheses_of_a_call(cx: &mut TestAppContext)
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_viewer_of_vba_proposes_nothing(cx: &mut TestAppContext) {
     let (_, cx) = open(cx);
     let editor = cx.new(|cx| {
@@ -1488,7 +1488,7 @@ fn selected(pane: &Entity<CodeEditorPane>, cx: &mut VisualTestContext) -> String
     })
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn find_next_and_previous_with_case_and_whole_words(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     script("Find", FIND_TEXT);
@@ -1557,7 +1557,7 @@ fn find_next_and_previous_with_case_and_whole_words(cx: &mut TestAppContext) {
     assert_eq!(found(&pane, cx), (Some(Bar::Find), 0, None));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn replace_one_and_replace_all_as_one_undo_step(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     script("Replace", FIND_TEXT);
@@ -1597,7 +1597,7 @@ fn replace_one_and_replace_all_as_one_undo_step(cx: &mut TestAppContext) {
     assert_eq!(editor_text(&pane, cx), FIND_TEXT);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn go_to_line(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     script("Lines", FIND_TEXT);
@@ -1637,7 +1637,7 @@ fn go_to_line(cx: &mut TestAppContext) {
     assert!(editor_text(&pane, cx).ends_with("// end"));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn what_the_checker_warns_about_does_not_keep_a_script_from_running(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     script("Warned", "set A1 5\nlog unknown member here\nlog done");

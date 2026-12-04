@@ -15,8 +15,8 @@ use crate::theme::{self, c};
 use crate::widgets::{
     self, Checkbox, GroupBox, RadioGroup, ScrollArea, TextField, dialog, label, labeled,
 };
-use gpui::{AnyElement, Context, Entity, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::slicer::{SlicerError, SlicerSource};
+use prism_bridge::{AnyElement, Context, Entity, SharedString, Window, div, prelude::*, px};
 
 /// What new slicers filter.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -32,7 +32,7 @@ fn check_rows(
     id: &'static str,
     rows: Vec<(SharedString, Option<SharedString>, bool)>,
     height: f32,
-    on_toggle: impl Fn(usize, bool, &mut Window, &mut gpui::App) + Clone + 'static,
+    on_toggle: impl Fn(usize, bool, &mut Window, &mut prism_bridge::App) + Clone + 'static,
 ) -> AnyElement {
     let list = rows
         .into_iter()

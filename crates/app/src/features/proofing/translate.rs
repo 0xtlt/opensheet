@@ -14,11 +14,11 @@ use crate::i18n::{t, t_ctx};
 use crate::theme::{self, c};
 use crate::widgets::text_area::{AreaEvent, TextArea};
 use crate::widgets::{Button, Select, label};
-use gpui::{
+use opensheet_engine::Rect;
+use prism_bridge::{
     Context, Entity, Focusable, MouseButton, MouseDownEvent, SharedString, Subscription, Task,
     WeakEntity, Window, div, prelude::*, px,
 };
-use opensheet_engine::Rect;
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -207,7 +207,7 @@ impl TranslatePane {
         }));
     }
 
-    pub fn source_text(&self, cx: &gpui::App) -> String {
+    pub fn source_text(&self, cx: &prism_bridge::App) -> String {
         self.source.read(cx).text().to_string()
     }
 
@@ -285,7 +285,7 @@ impl TranslatePane {
     }
 
     /// A box of the pane: white, framed.
-    fn frame() -> gpui::Div {
+    fn frame() -> prism_bridge::Div {
         div()
             // No width of its own: the column of the pane stretches it,
             // whatever it holds.

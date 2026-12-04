@@ -12,13 +12,15 @@ use crate::widgets::{
     self, Checkbox, GroupBox, ListBox, RadioGroup, RefEdit, TabStrip, TextField, dialog, label,
     labeled, ok_cancel,
 };
-use gpui::{AnyElement, Context, Entity, SharedString, Subscription, Window, div, prelude::*, px};
 use opensheet_engine::Locale;
 use opensheet_engine::ast::{Expr, RefExpr};
 use opensheet_engine::control::{
     CheckState, ControlKind, FormControl, MAX_CONTROL_VALUE, SelectionType,
 };
 use opensheet_engine::parser::parse_formula;
+use prism_bridge::{
+    AnyElement, Context, Entity, SharedString, Subscription, Window, div, prelude::*, px,
+};
 
 fn warn(app: &mut ExcelApp, message: &'static str, cx: &mut Cx) {
     app.alert(Alert::new("OpenSheet", message).warning(), cx);
@@ -243,7 +245,7 @@ impl FormatDialog {
         }
     }
 
-    fn field(text: &'static str, control: impl IntoElement) -> gpui::Div {
+    fn field(text: &'static str, control: impl IntoElement) -> prism_bridge::Div {
         div()
             .flex()
             .items_center()

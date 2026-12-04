@@ -21,11 +21,11 @@ use crate::widgets::text_area::{AreaEvent, TextArea};
 use crate::widgets::{
     self, Button, Checkbox, GroupBox, NumberField, RadioGroup, Select, TextField, dialog, label,
 };
-use gpui::{
-    AnyElement, App, Context, Entity, SharedString, Subscription, Window, div, prelude::*, px,
-};
 use opensheet_engine::ops::Direction;
 use opensheet_engine::{CalcMode, IterativeCalc};
+use prism_bridge::{
+    AnyElement, App, Context, Entity, SharedString, Subscription, Window, div, prelude::*, px,
+};
 
 /// A pane of the window.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -578,7 +578,7 @@ impl PreferencesWindow {
 
     /// Ask for the folder of the scripts.
     fn choose_scripts_folder(&mut self, cx: &mut Context<Self>) {
-        let paths = cx.prompt_for_paths(gpui::PathPromptOptions {
+        let paths = cx.prompt_for_paths(prism_bridge::PathPromptOptions {
             files: false,
             directories: true,
             multiple: false,
@@ -850,7 +850,7 @@ impl PreferencesWindow {
 }
 
 /// A control after its label, the labels of a pane in one column.
-fn row(text: &'static str, control: impl IntoElement) -> gpui::Div {
+fn row(text: &'static str, control: impl IntoElement) -> prism_bridge::Div {
     div()
         .flex()
         .items_center()
@@ -860,7 +860,7 @@ fn row(text: &'static str, control: impl IntoElement) -> gpui::Div {
 }
 
 /// What a pane says of the settings of Excel it does not have.
-pub(super) fn note(text: &'static str) -> gpui::Div {
+pub(super) fn note(text: &'static str) -> prism_bridge::Div {
     div()
         .text_size(px(11.5))
         .line_height(px(16.))

@@ -2,10 +2,10 @@
 
 use crate::app::ExcelApp;
 use crate::i18n::t;
-use gpui::Context;
 use opensheet_engine::ops::BorderPreset;
 use opensheet_engine::style::{Border, Color, HAlign};
 use opensheet_engine::{Rect, Workbook};
+use prism_bridge::Context;
 use std::sync::Arc;
 
 pub fn fill(app: &mut ExcelApp, cx: &mut Context<ExcelApp>) {

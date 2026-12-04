@@ -16,13 +16,13 @@ use crate::theme::{self, c};
 use crate::widgets::{
     self, Button, ListBox, RefEdit, ScrollArea, Select, TextField, dialog, label,
 };
-use gpui::{
-    AnyElement, Context, Entity, Focusable, FontWeight, SharedString, Window, div, prelude::*, px,
-};
 use opensheet_engine::eval::Calc;
 use opensheet_engine::functions::{self, Category, FunctionDef};
 use opensheet_engine::parser::parse_formula;
 use opensheet_engine::{Locale, Workbook};
+use prism_bridge::{
+    AnyElement, Context, Entity, Focusable, FontWeight, SharedString, Window, div, prelude::*, px,
+};
 use std::ops::Range;
 use std::sync::Mutex;
 

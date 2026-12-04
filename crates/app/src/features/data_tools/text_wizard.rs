@@ -13,14 +13,14 @@ use crate::theme::{self, c};
 use crate::widgets::{
     self, Button, Checkbox, GroupBox, RadioGroup, RefEdit, Select, TextField, dialog,
 };
-use gpui::{
-    Context, Entity, Font, FontStyle, FontWeight, MouseButton, MouseDownEvent, Pixels, Point,
-    SharedString, Window, canvas, div, prelude::*, px,
-};
 use opensheet_engine::Rect;
 use opensheet_engine::text_columns::{
     ColumnFormat, DateOrder, Delimiters, Layout, Spec, TextColumnsError, TextImport, field_count,
     guess_breaks, guess_delimiters, looks_delimited, split_line, text_lines,
+};
+use prism_bridge::{
+    Context, Entity, Font, FontStyle, FontWeight, MouseButton, MouseDownEvent, Pixels, Point,
+    SharedString, Window, canvas, div, prelude::*, px,
 };
 use std::cell::Cell;
 use std::rc::Rc;
@@ -679,7 +679,7 @@ impl Wizard {
             .on_mouse_down(MouseButton::Left, cx.listener(Self::preview_down))
     }
 
-    fn step_one(&self, cx: &mut Context<Self>) -> gpui::Div {
+    fn step_one(&self, cx: &mut Context<Self>) -> prism_bridge::Div {
         let kind = if self.delimited {
             t("Delimited", "Délimité")
         } else {
@@ -732,7 +732,7 @@ impl Wizard {
             })
     }
 
-    fn step_two(&self, cx: &mut Context<Self>) -> gpui::Div {
+    fn step_two(&self, cx: &mut Context<Self>) -> prism_bridge::Div {
         let page = div().flex().flex_col().gap(px(8.));
         if !self.delimited {
             return page
@@ -853,7 +853,7 @@ impl Wizard {
         )
     }
 
-    fn step_three(&self, cx: &mut Context<Self>) -> gpui::Div {
+    fn step_three(&self, cx: &mut Context<Self>) -> prism_bridge::Div {
         let format = self.formats.get(self.column).copied().unwrap_or_default();
         let choice = match format {
             ColumnFormat::General => 0,

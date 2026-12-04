@@ -10,7 +10,7 @@
 //! line; ⌘Return is reported as `AreaEvent::Submit`.
 
 use crate::text_input as line;
-use gpui::{
+use prism_bridge::{
     App, AvailableSpace, Bounds, ClipboardItem, ContentMask, Context, CursorStyle, Element,
     ElementId, ElementInputHandler, Entity, EntityInputHandler, EventEmitter, FocusHandle,
     Focusable, FontWeight, GlobalElementId, Hsla, KeyBinding, LayoutId, MouseButton,
@@ -977,7 +977,7 @@ impl TextArea {
 }
 
 fn placeholder_color() -> Hsla {
-    gpui::hsla(0., 0., 0., 0.45)
+    prism_bridge::hsla(0., 0., 0., 0.45)
 }
 
 impl EntityInputHandler for TextArea {
@@ -1117,7 +1117,7 @@ impl Element for AreaElement {
     fn request_layout(
         &mut self,
         _: Option<&GlobalElementId>,
-        _: Option<&gpui::InspectorElementId>,
+        _: Option<&prism_bridge::InspectorElementId>,
         window: &mut Window,
         _: &mut App,
     ) -> (LayoutId, Self::RequestLayoutState) {
@@ -1147,7 +1147,7 @@ impl Element for AreaElement {
     fn prepaint(
         &mut self,
         _: Option<&GlobalElementId>,
-        _: Option<&gpui::InspectorElementId>,
+        _: Option<&prism_bridge::InspectorElementId>,
         bounds: Bounds<Pixels>,
         _: &mut Self::RequestLayoutState,
         window: &mut Window,
@@ -1237,7 +1237,7 @@ impl Element for AreaElement {
     fn paint(
         &mut self,
         _: Option<&GlobalElementId>,
-        _: Option<&gpui::InspectorElementId>,
+        _: Option<&prism_bridge::InspectorElementId>,
         bounds: Bounds<Pixels>,
         _: &mut Self::RequestLayoutState,
         prepaint: &mut Self::PrepaintState,

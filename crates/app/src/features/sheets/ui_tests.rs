@@ -3,8 +3,8 @@
 
 use super::*;
 use crate::app::PopupKind;
-use gpui::{Entity, Modifiers, TestAppContext, VisualTestContext, point, px};
 use opensheet_engine::workbook::SheetVisibility::{Hidden, VeryHidden, Visible};
+use prism_bridge::{Entity, Modifiers, TestAppContext, VisualTestContext, point, px};
 
 /// A window on a workbook of three sheets, the first in front.
 fn open(cx: &mut TestAppContext) -> (Entity<ExcelApp>, &mut VisualTestContext) {
@@ -80,7 +80,7 @@ fn modals(app: &Entity<ExcelApp>, cx: &mut VisualTestContext) -> usize {
     app.update(cx, |app, _| app.modals.len())
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_sheet_is_hidden_from_its_tab_and_comes_back_through_the_dialog(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     tab_menu(&app, cx, 1);
@@ -158,7 +158,7 @@ fn a_sheet_is_hidden_from_its_tab_and_comes_back_through_the_dialog(cx: &mut Tes
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn several_sheets_are_unhidden_at_once_and_very_hidden_ones_are_not_offered(
     cx: &mut TestAppContext,
 ) {
@@ -201,7 +201,7 @@ fn several_sheets_are_unhidden_at_once_and_very_hidden_ones_are_not_offered(
     assert!(greyed(&app, cx, "Move Right") && !greyed(&app, cx, "Move Left"));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_last_visible_sheet_stays(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     app.update(cx, |app, cx| assert!(hide(app, 0, cx) && hide(app, 2, cx)));
@@ -245,7 +245,7 @@ fn the_last_visible_sheet_stays(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_protected_structure_refuses_both(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     app.update(cx, |app, cx| {
@@ -275,7 +275,7 @@ fn a_protected_structure_refuses_both(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn moving_a_tab_steps_over_hidden_sheets(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     app.update(cx, |app, cx| assert!(hide(app, 1, cx)));

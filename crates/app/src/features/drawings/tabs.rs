@@ -12,13 +12,13 @@ use crate::text_input::{InputEvent, TextInput};
 use crate::theme::{self, c};
 use crate::view::{icon, tooltip};
 use crate::widgets::{self, ColorGrid, NumberField};
-use gpui::{
-    AnyElement, AnyView, App, Context, Entity, Focusable, FontWeight, Subscription, WeakEntity,
-    Window, div, point, prelude::*, px,
-};
 use opensheet_engine::Locale;
 use opensheet_engine::drawing::{Dash, Drawing, LineEnd, Outline, ShapeTool};
 use opensheet_engine::style::Color;
+use prism_bridge::{
+    AnyElement, AnyView, App, Context, Entity, Focusable, FontWeight, Subscription, WeakEntity,
+    Window, div, point, prelude::*, px,
+};
 use std::cell::Cell;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
@@ -188,7 +188,7 @@ pub(super) fn length_field(
     id: &'static str,
     label: &'static str,
     field: &Entity<TextInput>,
-) -> gpui::Div {
+) -> prism_bridge::Div {
     div()
         .flex()
         .items_center()
@@ -213,7 +213,7 @@ pub(super) fn size_group(
     crop: bool,
     window: &mut Window,
     cx: &mut Cx,
-) -> gpui::Div {
+) -> prism_bridge::Div {
     let fields: Vec<AnyElement> = size_fields(app, window, cx)
         .map(|(height, width)| {
             vec![
@@ -265,7 +265,7 @@ fn split(
 }
 
 /// The Arrange group of the two tabs.
-pub(super) fn arrange_group(app: &ExcelApp, cx: &mut Cx) -> gpui::Div {
+pub(super) fn arrange_group(app: &ExcelApp, cx: &mut Cx) -> prism_bridge::Div {
     group(
         t("Arrange", "Organiser"),
         div()
@@ -297,7 +297,7 @@ pub(super) fn arrange_group(app: &ExcelApp, cx: &mut Cx) -> gpui::Div {
     )
 }
 
-pub(super) fn accessibility_group(app: &ExcelApp, cx: &mut Cx) -> gpui::Div {
+pub(super) fn accessibility_group(app: &ExcelApp, cx: &mut Cx) -> prism_bridge::Div {
     group(
         t("Accessibility", "Accessibilité"),
         row(vec![app.cmd_large("dw-alt", Cmd::AltText, false, cx)]),
@@ -354,7 +354,7 @@ pub(super) fn picture_tab(app: &mut ExcelApp, window: &mut Window, cx: &mut Cx) 
 
 /// The shapes of the gallery, three rows of them: a click takes one in
 /// hand.
-fn mini_gallery(cx: &mut Cx) -> gpui::Div {
+fn mini_gallery(cx: &mut Cx) -> prism_bridge::Div {
     let button = |index: usize, tool: ShapeTool, cx: &mut Cx| {
         div()
             .id(("dw-mini", index))

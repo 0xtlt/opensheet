@@ -27,9 +27,9 @@ use super::{
 use crate::app::{ExcelApp, MenuEntry};
 use crate::grid::GridLayout;
 use crate::i18n::t;
-use gpui::Window;
 use opensheet_engine::drawing::{Frame, ZOrder};
 use opensheet_engine::ink::{Ink, PenKind};
+use prism_bridge::Window;
 use std::any::Any;
 use std::rc::Rc;
 

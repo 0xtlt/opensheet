@@ -11,9 +11,9 @@ use crate::shell::Modal;
 use crate::text_input::TextInput;
 use crate::theme::{self, c};
 use crate::widgets::{ColorButton, ComboBox, TextField, dialog, input, label, labeled, ok_cancel};
-use gpui::{Context, Entity, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::style::{Color, ThemeSlot};
 use opensheet_engine::theme::{ThemeColors, ThemeFonts};
+use prism_bridge::{Context, Entity, SharedString, Window, div, prelude::*, px};
 
 /// The twelve colours in the order of the dialog (that of a theme part),
 /// with the names Excel gives them.
@@ -50,7 +50,7 @@ fn slot_rows() -> [(ThemeSlot, &'static str); 12] {
 }
 
 /// The name a set is kept under: what was typed, or the name proposed.
-fn typed_name(field: &Entity<TextInput>, proposed: &str, cx: &gpui::App) -> String {
+fn typed_name(field: &Entity<TextInput>, proposed: &str, cx: &prism_bridge::App) -> String {
     let typed = field.read(cx).text().trim().to_string();
     if typed.is_empty() {
         proposed.to_string()
@@ -162,7 +162,7 @@ impl Render for CustomColors {
 
 /// What a colour set looks like: text on the two backgrounds, the
 /// accents, a link.
-fn sample_page(colors: &ThemeColors) -> gpui::Div {
+fn sample_page(colors: &ThemeColors) -> prism_bridge::Div {
     let half = |background: ThemeSlot, text: ThemeSlot| {
         div()
             .flex_1()

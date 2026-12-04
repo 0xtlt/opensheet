@@ -3,9 +3,9 @@
 
 use super::*;
 use crate::app::ExcelApp;
-use gpui::{Entity, Modifiers, TestAppContext, VisualTestContext, point, px};
 use opensheet_engine::text_columns::{ColumnFormat, DateOrder};
 use opensheet_engine::{Rect, Value, Workbook};
+use prism_bridge::{Entity, Modifiers, TestAppContext, VisualTestContext, point, px};
 
 /// A window on an empty workbook, with the key bindings of the application.
 fn open(cx: &mut TestAppContext) -> (Entity<ExcelApp>, &mut VisualTestContext) {
@@ -78,7 +78,7 @@ fn wizard(app: &Entity<ExcelApp>, cx: &mut VisualTestContext) -> Entity<text_wiz
     wizard.expect("the wizard opens")
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn text_to_columns_with_return_alone(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     fill(
@@ -106,7 +106,7 @@ fn text_to_columns_with_return_alone(cx: &mut TestAppContext) {
     assert_eq!(value(&app, cx, "B1"), Value::Empty);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn text_to_columns_formats_and_destination(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     fill(&app, cx, &[("A1", "007,31/01/2024,x,y")]);
@@ -132,7 +132,7 @@ fn text_to_columns_formats_and_destination(cx: &mut TestAppContext) {
     assert_eq!(value(&app, cx, "D3"), text("y"));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn text_to_columns_asks_before_replacing(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     fill(&app, cx, &[("A1", "a b"), ("B1", "busy")]);
@@ -157,7 +157,7 @@ fn text_to_columns_asks_before_replacing(cx: &mut TestAppContext) {
     assert_eq!(value(&app, cx, "B1"), text("b"));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn text_to_columns_fixed_width_break_lines(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     fill(
@@ -193,7 +193,7 @@ fn text_to_columns_fixed_width_break_lines(cx: &mut TestAppContext) {
     assert_eq!(value(&app, cx, "C2"), text("Lyon"));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn text_to_columns_refusals(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     fill(&app, cx, &[("A1", "a b"), ("B1", "c d")]);
@@ -224,7 +224,7 @@ fn text_to_columns_refusals(cx: &mut TestAppContext) {
 
 // --------------------------------------------------------------- Flash Fill
 
-#[gpui::test]
+#[prism_bridge::test]
 fn flash_fill_from_the_keyboard(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     fill(
@@ -252,7 +252,7 @@ fn flash_fill_from_the_keyboard(cx: &mut TestAppContext) {
     assert_eq!(value(&app, cx, "B3"), text("Hugo, V."));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn flash_fill_without_a_pattern_says_so(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     fill(
@@ -270,7 +270,7 @@ fn flash_fill_without_a_pattern_says_so(cx: &mut TestAppContext) {
     assert_eq!(undo_label(&app, cx).as_deref(), Some("setup"));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn flash_fill_respects_protection(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     fill(
@@ -322,7 +322,7 @@ fn hidden_rows(app: &Entity<ExcelApp>, cx: &mut VisualTestContext) -> Vec<u32> {
     })
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn advanced_filter_in_place_and_clear(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     staff(&app, cx);
@@ -360,7 +360,7 @@ fn advanced_filter_in_place_and_clear(cx: &mut TestAppContext) {
     assert_eq!(hidden_rows(&app, cx), Vec::<u32>::new());
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn advanced_filter_copies_to_another_location(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     staff(&app, cx);
@@ -390,7 +390,7 @@ fn advanced_filter_copies_to_another_location(cx: &mut TestAppContext) {
     assert_eq!(value(&app, cx, "G2"), Value::Empty);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn advanced_filter_refusals_keep_the_dialog(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     staff(&app, cx);
@@ -422,7 +422,7 @@ fn advanced_filter_refusals_keep_the_dialog(cx: &mut TestAppContext) {
 
 // -------------------------------------------------------------- Consolidate
 
-#[gpui::test]
+#[prism_bridge::test]
 fn consolidate_by_category_and_again(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     fill(
@@ -483,7 +483,7 @@ fn consolidate_by_category_and_again(cx: &mut TestAppContext) {
     assert!(app.update(cx, |app, _| app.wb.sheets[0].consolidation.is_none()));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn consolidate_with_links_to_the_sources(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     fill(
@@ -558,7 +558,7 @@ fn consolidate_with_links_to_the_sources(cx: &mut TestAppContext) {
     assert!(app.update(cx, |app, _| app.wb.sheets[app.sheet].outline.is_empty()));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn consolidate_refusals(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     fill(&app, cx, &[("A1", "1"), ("A2", "2")]);
@@ -611,7 +611,7 @@ fn modal_count(app: &Entity<ExcelApp>, cx: &mut VisualTestContext) -> usize {
     count
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn what_if_menu_opens_the_three_dialogs(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     run(&app, cx, Cmd::WhatIf);
@@ -625,7 +625,7 @@ fn what_if_menu_opens_the_three_dialogs(cx: &mut TestAppContext) {
     }
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn goal_seek_ok_keeps_and_cancel_restores(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     fill(&app, cx, &[("A1", "1"), ("B1", "=A1*3+2")]);
@@ -667,7 +667,7 @@ fn goal_seek_ok_keeps_and_cancel_restores(cx: &mut TestAppContext) {
     assert_eq!(value(&app, cx, "A1"), Value::Number(1.0));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn goal_seek_refusals(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     fill(&app, cx, &[("A1", "1"), ("B1", "=A1*3+2")]);
@@ -695,7 +695,7 @@ fn goal_seek_refusals(cx: &mut TestAppContext) {
     assert_eq!(value(&app, cx, "A1"), Value::Number(1.0));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn scenarios_from_the_manager(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     fill(
@@ -791,7 +791,7 @@ fn scenarios_from_the_manager(cx: &mut TestAppContext) {
     assert_eq!(names(&app, cx), ["Low", "High"]);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn scenario_summary_makes_a_sheet(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     fill(&app, cx, &[("A1", "100"), ("A3", "=A1*2")]);
@@ -841,7 +841,7 @@ fn scenario_summary_makes_a_sheet(cx: &mut TestAppContext) {
     assert_eq!(value(&app, cx, "A1"), Value::Number(100.0));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn scenarios_respect_protection(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     fill(&app, cx, &[("A1", "100")]);
@@ -864,7 +864,7 @@ fn scenarios_respect_protection(cx: &mut TestAppContext) {
     assert_eq!(modal_count(&app, cx), 2);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn data_table_from_the_dialog(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     fill(
@@ -932,7 +932,7 @@ fn data_table_from_the_dialog(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn data_table_refusals(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     fill(
@@ -984,7 +984,7 @@ fn import(
     wizard.expect("the Text Import Wizard")
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn get_data_from_text_then_refresh_all(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let path = text_file("refresh", "Sales 2024\nName;Qty\nAnn;3\nBob;4\n");
@@ -1044,7 +1044,7 @@ fn get_data_from_text_then_refresh_all(cx: &mut TestAppContext) {
     assert_eq!(value(&app, cx, "B3"), text("Cid"));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn get_data_on_a_new_sheet_and_refusals(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let path = text_file("new-sheet", "a,b\n1,2\n");
@@ -1107,7 +1107,7 @@ fn get_data_on_a_new_sheet_and_refusals(cx: &mut TestAppContext) {
     std::fs::remove_dir_all(path.parent().unwrap()).unwrap();
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn refresh_all_recomputes_pivot_tables(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     fill(
@@ -1199,7 +1199,7 @@ fn from_web(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, address: &str) {
     redraw(cx);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn get_data_from_web_then_refresh(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let server = Server::start();
@@ -1297,7 +1297,7 @@ fn get_data_from_web_then_refresh(cx: &mut TestAppContext) {
     assert_eq!(value(&app, cx, "A2"), text("Cid"));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn get_data_from_web_refusals_and_text(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let server = Server::start();
@@ -1354,7 +1354,7 @@ fn get_data_from_web_refusals_and_text(cx: &mut TestAppContext) {
     assert_eq!(modal_count(&app, cx), 1);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn get_data_from_documents(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let dir = text_file("documents", "unused")
@@ -1460,7 +1460,7 @@ fn get_data_from_documents(cx: &mut TestAppContext) {
     std::fs::remove_dir_all(dir).ok();
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn queries_and_connections_dialogs(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let server = Server::start();
@@ -1567,7 +1567,7 @@ fn queries_and_connections_dialogs(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn edit_query_and_refresh_on_open(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let server = Server::start();

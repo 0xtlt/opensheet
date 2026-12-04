@@ -11,7 +11,7 @@ use crate::ribbon::{group, row, rows};
 use crate::shell::Alert;
 use crate::text_input::{InputEvent, TextInput};
 use crate::widgets::TextField;
-use gpui::{AnyElement, Entity, Focusable, Subscription, Window, div, prelude::*, px};
+use prism_bridge::{AnyElement, Entity, Focusable, Subscription, Window, div, prelude::*, px};
 
 /// The Table Name box: a text field of the ribbon.
 pub(super) struct NameBox {

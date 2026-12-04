@@ -7,8 +7,8 @@ use crate::features::{Command, Cx, Intent};
 use crate::i18n::{t, t_ctx};
 use crate::shell::Modal;
 use crate::widgets::{Button, Checkbox, GroupBox, RadioGroup, dialog, ok_cancel};
-use gpui::{Context, Entity, Window, div, prelude::*, px};
 use opensheet_engine::outline::Axis;
+use prism_bridge::{Context, Entity, Window, div, prelude::*, px};
 
 // ---------------------------------------------------------- Group / Ungroup
 

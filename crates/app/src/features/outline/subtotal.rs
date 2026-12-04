@@ -6,10 +6,10 @@ use crate::features::{Command, Cx, Intent};
 use crate::i18n::t;
 use crate::shell::Modal;
 use crate::widgets::{Button, Checkbox, ScrollArea, Select, dialog, label, ok_cancel};
-use gpui::{Context, Entity, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::refs::col_to_letters;
 use opensheet_engine::subtotal::{SubtotalError, SubtotalFn, SubtotalSpec};
 use opensheet_engine::{Rect, Value, Workbook};
+use prism_bridge::{Context, Entity, SharedString, Window, div, prelude::*, px};
 
 /// The names of the functions, in the order of `SubtotalFn::ALL`.
 fn function_names() -> Vec<SharedString> {

@@ -9,9 +9,9 @@ use super::{
 use crate::app::{ExcelApp, MenuEntry};
 use crate::features::{Command, Cx, format_cells};
 use crate::i18n::t;
-use gpui::Window;
 use opensheet_engine::Value;
 use opensheet_engine::pivot::{FieldLayout, PivotTable, Subtotals};
+use prism_bridge::Window;
 use std::sync::Arc;
 
 /// An entry that is listed as in Excel but that the engine cannot serve.

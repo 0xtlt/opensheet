@@ -1,0 +1,24 @@
+[package]
+name = "prism-bridge"
+description = "The bridge OpenSheet's interface is written against: views, elements, actions and windows in the shape it was first written for, rendered and driven by PrismSDK"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+name = "prism_bridge"
+
+[dependencies]
+prism = { package = "prismsdk", version = "0.7.2" }
+prism-bridge-macros = { path = "../prism-bridge-macros" }
+futures = "0.3"
+image = "0.25"
+resvg = "0.45"
+base64 = "0.22"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# Text measured by AppKit itself (NSAttributedString), so carets and
+# column widths match the text the native backend draws.
+objc = "0.2"

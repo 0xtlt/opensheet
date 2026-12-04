@@ -13,16 +13,16 @@ use crate::i18n::t;
 use crate::shell::{Alert, Modal};
 use crate::text_input::TextInput;
 use crate::widgets::{self, Button, ListBox, TabStrip, TextField, dialog, label};
-use gpui::{
-    Context, CursorStyle, Entity, Focusable, MouseButton, PathPromptOptions, SharedString, Window,
-    div, prelude::*, px,
-};
 use opensheet_engine::ast::{Expr, write_sheet_name};
 use opensheet_engine::hyperlink::{Hyperlink, LINK_STYLE, LinkAction, LinkKind, auto_link};
 use opensheet_engine::ops::PasteMode;
 use opensheet_engine::protect::Action;
 use opensheet_engine::workbook::ClearMode;
 use opensheet_engine::{Content, Rect, Value};
+use prism_bridge::{
+    Context, CursorStyle, Entity, Focusable, MouseButton, PathPromptOptions, SharedString, Window,
+    div, prelude::*, px,
+};
 use std::time::{Duration, Instant};
 
 /// A press that lasts this long selects the cell instead of following its
@@ -617,7 +617,7 @@ impl Render for LinkDialog {
             window.focus(&handle);
         }
         let ready = self.link(cx).is_some();
-        let row = |text: &'static str, control: gpui::AnyElement| {
+        let row = |text: &'static str, control: prism_bridge::AnyElement| {
             div()
                 .flex()
                 .items_center()

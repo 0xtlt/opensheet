@@ -8,12 +8,12 @@ use crate::features::{ChangeCause, Cx, Intent};
 use crate::i18n::t;
 use crate::theme::{self, c};
 use crate::widgets::{self, ROW_H, ScrollState};
-use gpui::{
+use opensheet_engine::validation::ListItem;
+use opensheet_engine::{MAX_ROWS, Rect, Value, Workbook};
+use prism_bridge::{
     Context, Entity, FocusHandle, KeyDownEvent, SharedString, WeakEntity, Window, div, prelude::*,
     px,
 };
-use opensheet_engine::validation::ListItem;
-use opensheet_engine::{MAX_ROWS, Rect, Value, Workbook};
 
 /// Lines shown at a time, as in Excel.
 const VISIBLE: usize = 8;

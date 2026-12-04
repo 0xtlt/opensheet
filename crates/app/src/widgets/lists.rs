@@ -8,7 +8,7 @@ use super::{
 };
 use crate::text_input::TextInput;
 use crate::theme::{self, c};
-use gpui::{
+use prism_bridge::{
     AnyElement, App, ClickEvent, ElementId, Entity, IntoElement, KeyDownEvent, RenderOnce,
     SharedString, Window, div, prelude::*, px,
 };
@@ -55,7 +55,7 @@ fn navigate(key: &str, from: Option<usize>, count: usize, page: usize) -> Option
 
 /// The frame shared by the three lists: `width` pixels wide, or as wide
 /// as the room left in its row.
-fn list_frame(focused: bool, width: Option<f32>) -> gpui::Div {
+fn list_frame(focused: bool, width: Option<f32>) -> prism_bridge::Div {
     div()
         .when_some(width, |d, w| d.w(px(w)).flex_none())
         .when(width.is_none(), |d| d.flex_grow().min_w(px(60.)))

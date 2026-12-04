@@ -11,11 +11,11 @@ use super::{
 use crate::app::{ExcelApp, MenuEntry};
 use crate::features::{Command, Cx};
 use crate::i18n::{labelled, lang, t, t_ctx};
-use gpui::Window;
 use opensheet_engine::Color;
 use opensheet_engine::drawing::{
     Drawing, Effects, Frame, Glow, PictureAdjust, Recolor, SEPIA, Shadow, ShadowPreset, ShapeTool,
 };
+use prism_bridge::Window;
 
 /// The proportions of the Aspect Ratio menu, under their headings: width
 /// to height.

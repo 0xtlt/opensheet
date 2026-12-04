@@ -21,9 +21,9 @@ use crate::theme::{self, c};
 use crate::widgets::{
     self, Button, ListBox, RefEdit, TextField, dialog, label, labeled, ok_cancel,
 };
-use gpui::{Context, Entity, SharedString, WeakEntity, Window, div, prelude::*, px};
 use opensheet_engine::Rect;
 use opensheet_engine::protect::{PasswordError, PasswordHash, ProtectedRange, RangeError};
+use prism_bridge::{Context, Entity, SharedString, WeakEntity, Window, div, prelude::*, px};
 
 /// References as the dialogs write them: `=$A$1:$B$2`.
 const CELLS: RefStyle = RefStyle {
@@ -510,7 +510,7 @@ pub(crate) struct ConfirmRangePassword {
     modal: Modal,
     password: String,
     again: Entity<TextInput>,
-    then: Box<dyn Fn(&str, &mut Window, &mut gpui::App)>,
+    then: Box<dyn Fn(&str, &mut Window, &mut prism_bridge::App)>,
 }
 
 impl ConfirmRangePassword {

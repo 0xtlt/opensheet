@@ -11,8 +11,8 @@ use super::{
 };
 use crate::app::ExcelApp;
 use crate::i18n::t;
-use gpui::{CursorStyle, MouseButton, Window};
 use opensheet_engine::Rect;
+use prism_bridge::{CursorStyle, MouseButton, Window};
 
 pub struct Checkboxes;
 

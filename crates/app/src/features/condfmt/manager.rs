@@ -15,11 +15,13 @@ use crate::shell::{Alert, Modal, RefStyle};
 use crate::text_input::TextInput;
 use crate::theme::{self, c};
 use crate::widgets::{Button, Checkbox, RefEdit, ScrollArea, Select, dialog, labeled};
-use gpui::{AnyElement, Context, Entity, FontWeight, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::condfmt::{Bar, CondFormat, Rule, parse_ranges, ranges_text};
 use opensheet_engine::protect::Action;
 use opensheet_engine::style::StylePatch;
 use opensheet_engine::{Locale, Rect};
+use prism_bridge::{
+    AnyElement, Context, Entity, FontWeight, SharedString, Window, div, prelude::*, px,
+};
 use std::rc::Rc;
 
 /// What the manager needs from the application, gathered before it opens.
@@ -524,13 +526,15 @@ impl Render for Manager {
                                     })),
                             ),
                         )
-                        .on_click(cx.listener(move |this, ev: &gpui::ClickEvent, window, cx| {
-                            this.selected = Some(index);
-                            cx.notify();
-                            if ev.click_count() >= 2 {
-                                this.edit_rule(window, cx);
-                            }
-                        }))
+                        .on_click(cx.listener(
+                            move |this, ev: &prism_bridge::ClickEvent, window, cx| {
+                                this.selected = Some(index);
+                                cx.notify();
+                                if ev.click_count() >= 2 {
+                                    this.edit_rule(window, cx);
+                                }
+                            },
+                        ))
                         .into_any_element(),
                 )
             })

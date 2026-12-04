@@ -1,6 +1,6 @@
 # OpenSheet
 
-Un tableur open source qui reprend l'interface et le comportement d'Excel, écrit en Rust avec [GPUI](https://gpui.rs/).
+Un tableur open source qui reprend l'interface et le comportement d'Excel, écrit en Rust avec [PrismSDK](https://crates.io/crates/prismsdk).
 
 ![OpenSheet](screenshot.png)
 
@@ -38,7 +38,7 @@ cargo build -p opensheet --release && scripts/bundle.sh release
 
 L'application ouvre depuis le Finder (double-clic si elle est l'application par défaut, *Ouvrir avec*, dépôt sur son icône du Dock) les fichiers `.xlsx`, `.xlsm`, `.xltx`, `.xltm`, `.csv` et `.tsv`. Comme dans Excel, chaque classeur a sa fenêtre, et un fichier prend la place du Classeur1 encore vierge s'il y en a un.
 
-Prérequis : Rust stable récent et Xcode (GPUI compile ses shaders Metal). Développé et testé sur macOS.
+Prérequis : Rust stable récent et Xcode (PrismSDK compile sa couche Swift). Développé et testé sur macOS.
 
 ### Langues
 
@@ -239,7 +239,7 @@ crates/
   print/    pagination et écriture PDF
   script/   scripts Office : TypeScript compilé par oxc, exécuté par QuickJS dans un bac à sable,
             modèle objet ExcelScript branché sur les opérations du moteur
-  app/      l'application GPUI : ruban, grille peinte directement, éditeur de cellule,
+  app/      l'application : ruban, grille peinte directement, éditeur de cellule,
             une interface par fonctionnalité dans src/features/
 ```
 

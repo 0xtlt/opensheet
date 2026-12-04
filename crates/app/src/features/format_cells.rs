@@ -24,15 +24,15 @@ use crate::widgets::{
     self, Checkbox, ColorButton, ColorGrid, GroupBox, ListBox, NumberField, Select, Sketch,
     TabStrip, TextField, Tri, dialog, icon, label, labeled, ok_cancel, preview, tooltip,
 };
-use gpui::{
-    AnyElement, App, Bounds, Context, Entity, FontWeight, MouseButton, MouseDownEvent, Pixels,
-    SharedString, Window, canvas, div, prelude::*, px,
-};
 use opensheet_engine::format;
 use opensheet_engine::style::{
     Border, BorderStyle, Color, HAlign, Style, StylePatch, Underline, VAlign,
 };
 use opensheet_engine::{Locale, Rect, Value};
+use prism_bridge::{
+    AnyElement, App, Bounds, Context, Entity, FontWeight, MouseButton, MouseDownEvent, Pixels,
+    SharedString, Window, canvas, div, prelude::*, px,
+};
 use std::cell::Cell;
 use std::rc::Rc;
 use std::sync::Arc;
@@ -1063,7 +1063,7 @@ impl Dialog {
     }
 
     /// A title over a control.
-    fn titled(title: &'static str, control: impl IntoElement) -> gpui::Div {
+    fn titled(title: &'static str, control: impl IntoElement) -> prism_bridge::Div {
         div()
             .flex()
             .flex_col()

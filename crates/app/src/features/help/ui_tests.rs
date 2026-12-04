@@ -5,8 +5,8 @@ use super::feedback::{FeedbackDialog, Kind};
 use super::*;
 use crate::features::share::system::{Item, fake};
 use crate::features::share::ui_tests::{open, redraw};
-use gpui::{KeyBindingContextPredicate, TestAppContext};
-use gpui::{Modifiers, VisualTestContext};
+use prism_bridge::{KeyBindingContextPredicate, TestAppContext};
+use prism_bridge::{Modifiers, VisualTestContext};
 
 fn run(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, cmd: Cmd) {
     app.update_in(cx, |app, window, cx| app.run_command(cmd, window, cx));
@@ -38,7 +38,7 @@ fn click(cx: &mut VisualTestContext, name: &'static str) {
     redraw(cx);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn help_opens_a_pane_over_the_documentation(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     app.update(cx, |app, _| assert!(!Cmd::Help.checked(app)));
@@ -73,7 +73,7 @@ fn help_opens_a_pane_over_the_documentation(cx: &mut TestAppContext) {
     app.update(cx, |app, _| assert!(app.pane_open(PANE)));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_search_field_finds_lines_of_the_documentation(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     run(&app, cx, Cmd::Help);
@@ -125,7 +125,7 @@ fn the_search_field_finds_lines_of_the_documentation(cx: &mut TestAppContext) {
     });
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_shortcuts_are_those_the_application_binds(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     run(&app, cx, Cmd::Help);
@@ -203,7 +203,7 @@ fn dialog_view(app: &Entity<ExcelApp>, cx: &mut VisualTestContext) -> Entity<Fee
     })
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn feedback_goes_to_the_share_sheet_and_nowhere_else(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     run(&app, cx, Cmd::Feedback);
@@ -230,7 +230,7 @@ fn feedback_goes_to_the_share_sheet_and_nowhere_else(cx: &mut TestAppContext) {
     // A click on the third choice.
     let kinds = cx.debug_bounds("feedback-kind").expect("the choices");
     cx.simulate_click(
-        gpui::point(
+        prism_bridge::point(
             kinds.left() + px(8.),
             kinds.top() + kinds.size.height * (5.0 / 6.0),
         ),
@@ -314,7 +314,7 @@ pub(crate) fn click_ribbon(
     redraw(cx);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_help_tab_runs_its_two_commands(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     click_ribbon(&app, cx, 10, "hp-help");

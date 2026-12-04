@@ -4,10 +4,10 @@
 
 use super::*;
 use crate::app::{ColorTarget, PopupKind};
-use gpui::{Entity, Modifiers, TestAppContext, VisualTestContext, point, px};
 use opensheet_engine::protect::SheetProtection;
 use opensheet_engine::style::{Color, ThemeFont, ThemeSlot};
 use opensheet_engine::{Rect, Style, Workbook};
+use prism_bridge::{Entity, Modifiers, TestAppContext, VisualTestContext, point, px};
 
 /// A window on an empty workbook, with the key bindings of the application.
 fn open(cx: &mut TestAppContext) -> (Entity<ExcelApp>, &mut VisualTestContext) {
@@ -74,7 +74,7 @@ fn popup_open(app: &Entity<ExcelApp>, cx: &mut VisualTestContext) -> bool {
     app.update(cx, |app, _| app.popup.is_some())
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_gallery_gives_the_workbook_a_theme(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     // A fill picked among the theme colours, one among the standard ones.
@@ -118,7 +118,7 @@ fn the_gallery_gives_the_workbook_a_theme(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_colors_and_fonts_menus(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let accent = read(&app, cx, |wb| wb.theme().accent(2, 0.0));
@@ -161,7 +161,7 @@ fn the_colors_and_fonts_menus(cx: &mut TestAppContext) {
     assert_eq!(read(&app, cx, |wb| wb.sheets[0].default_col_width), 64.0);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_effects_menu_keeps_the_choice(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     run(&app, cx, Cmd::Effects);
@@ -185,7 +185,7 @@ fn the_effects_menu_keeps_the_choice(cx: &mut TestAppContext) {
     assert_eq!(read(&app, cx, |wb| wb.theme().effects.clone()), "Office");
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_customize_dialogs_make_sets_of_ones_own(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     run(&app, cx, Cmd::Colors);
@@ -238,7 +238,7 @@ fn the_customize_dialogs_make_sets_of_ones_own(cx: &mut TestAppContext) {
     assert_eq!(read(&app, cx, |wb| wb.theme().clone()), Theme::office());
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn fonts_of_the_theme_in_the_font_list(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     // The cells of a new workbook are in the body font.
@@ -287,7 +287,7 @@ fn fonts_of_the_theme_in_the_font_list(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_protected_sheet_keeps_its_theme(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     app.update(cx, |app, cx| {
@@ -316,7 +316,7 @@ fn a_protected_sheet_keeps_its_theme(cx: &mut TestAppContext) {
     assert_eq!(app.update(cx, |app, _| app.modals.len()), 1);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn theme_files_are_saved_and_browsed_for(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let path =

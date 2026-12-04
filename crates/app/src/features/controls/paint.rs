@@ -423,5 +423,5 @@ pub(super) fn control(p: &mut Painter, id: u32, rect: (f32, f32, f32, f32)) {
         p.push(Draw::Clipped { clip, items });
     }
     p.zone(rect, ControlZone { id, rect, zoom: z })
-        .cursor(gpui::CursorStyle::Arrow);
+        .cursor(prism_bridge::CursorStyle::Arrow);
 }

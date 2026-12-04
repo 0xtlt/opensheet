@@ -10,12 +10,12 @@ use crate::i18n::{t, t_ctx};
 use crate::shell::{Alert, Modal, RefStyle};
 use crate::text_input::TextInput;
 use crate::widgets::{self, NumberField, RefEdit, Select, dialog, label, ok_cancel};
-use gpui::{Context, Entity, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::condfmt::{
     CondFormat, HighlightFormat, Rule, TimePeriod, number_span, parse_operand, parse_text_operand,
 };
 use opensheet_engine::style::StylePatch;
 use opensheet_engine::{Locale, Rect, Value, Workbook};
+use prism_bridge::{Context, Entity, SharedString, Window, div, prelude::*, px};
 
 /// The dialogs, named after their menu entries.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -335,7 +335,7 @@ impl Dialog {
             .unwrap_or(self.active)
     }
 
-    fn rule(&self, cx: &gpui::App) -> Result<Rule, &'static str> {
+    fn rule(&self, cx: &prism_bridge::App) -> Result<Rule, &'static str> {
         rule_of(
             self.kind,
             self.first.read(cx).text(),
@@ -356,7 +356,7 @@ impl Dialog {
 
     /// The rule with its format on the selected cells; `None` while the
     /// values do not make a rule.
-    fn format_rule(&self, cx: &gpui::App) -> Option<CondFormat> {
+    fn format_rule(&self, cx: &prism_bridge::App) -> Option<CondFormat> {
         let rule = self.rule(cx).ok()?;
         Some(CondFormat::new(self.ranges.clone(), rule).with_format(self.patch()))
     }

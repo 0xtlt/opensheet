@@ -22,7 +22,7 @@ use super::{Command, Cx};
 use crate::app::{ExcelApp, MenuEntry};
 use crate::i18n::t;
 use crate::shell::Alert;
-use gpui::{Bounds, Context, Pixels, Stateful, Window, actions, prelude::*, px, size};
+use prism_bridge::{Bounds, Context, Pixels, Stateful, Window, actions, prelude::*, px, size};
 use std::path::{Path, PathBuf};
 
 /// The control the menu and the share sheet hang from.
@@ -241,7 +241,10 @@ fn send(app: &mut ExcelApp, format: Format, window: &mut Window, cx: &mut Cx) {
 actions!(share, [InvitePeople, CopyLink, SendWorkbook, SendPdf]);
 
 /// Make the window answer the entries of File ▸ Share in the menu bar.
-pub fn key_actions(root: Stateful<gpui::Div>, cx: &Context<ExcelApp>) -> Stateful<gpui::Div> {
+pub fn key_actions(
+    root: Stateful<prism_bridge::Div>,
+    cx: &Context<ExcelApp>,
+) -> Stateful<prism_bridge::Div> {
     root.on_action(cx.listener(|app, _: &InvitePeople, window, cx| {
         app.run_command(Cmd::InvitePeople, window, cx)
     }))
@@ -257,9 +260,9 @@ pub fn key_actions(root: Stateful<gpui::Div>, cx: &Context<ExcelApp>) -> Statefu
 }
 
 /// File ▸ Share of the menu bar.
-pub fn menu_bar() -> gpui::Menu {
-    use gpui::MenuItem;
-    gpui::Menu {
+pub fn menu_bar() -> prism_bridge::Menu {
+    use prism_bridge::MenuItem;
+    prism_bridge::Menu {
         name: Cmd::Share.label().into(),
         items: vec![
             MenuItem::action(Cmd::InvitePeople.label(), InvitePeople),

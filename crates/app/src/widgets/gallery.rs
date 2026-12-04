@@ -19,9 +19,11 @@ use crate::features::{
 use crate::shell::{Alert, Modal, RefStyle};
 use crate::text_input::TextInput;
 use crate::theme::{self, c};
-use gpui::{AnyElement, Context, CursorStyle, Entity, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::Rect;
 use opensheet_engine::style::Color;
+use prism_bridge::{
+    AnyElement, Context, CursorStyle, Entity, SharedString, Window, div, prelude::*, px,
+};
 
 const PANE: &str = "widget-gallery";
 

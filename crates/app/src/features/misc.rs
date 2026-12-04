@@ -27,8 +27,10 @@ use crate::app::{ExcelApp, MenuEntry, NameManager};
 use crate::grid::GridLayout;
 use crate::i18n::t;
 use crate::ribbon::{group, rows};
-use gpui::{AnyElement, App, Context, KeyBinding, Stateful, Window, actions, div, prelude::*, px};
 use opensheet_engine::protect::Action;
+use prism_bridge::{
+    AnyElement, App, Context, KeyBinding, Stateful, Window, actions, div, prelude::*, px,
+};
 
 pub struct Misc;
 
@@ -324,7 +326,7 @@ pub fn auditing_group(app: &ExcelApp, cx: &mut Cx) -> AnyElement {
 
 /// The Calculation group of the Formulas tab (the last one: the caller
 /// takes its right border off).
-pub fn calculation_group(app: &ExcelApp, cx: &mut Cx) -> gpui::Div {
+pub fn calculation_group(app: &ExcelApp, cx: &mut Cx) -> prism_bridge::Div {
     let compact = crate::ribbon_fold::level() >= 2;
     group(
         t("Calculation", "Calcul"),
@@ -373,7 +375,10 @@ pub fn bind_keys(cx: &mut App) {
 }
 
 /// Make the window answer the shortcuts of `bind_keys`.
-pub fn key_actions(root: Stateful<gpui::Div>, cx: &Context<ExcelApp>) -> Stateful<gpui::Div> {
+pub fn key_actions(
+    root: Stateful<prism_bridge::Div>,
+    cx: &Context<ExcelApp>,
+) -> Stateful<prism_bridge::Div> {
     // These two work on the formula being typed: the entry is not stored
     // first, as `run_command` would.
     fn on_formula<C: Command>(app: &mut ExcelApp, cmd: C, window: &mut Window, cx: &mut Cx) {

@@ -21,10 +21,12 @@ use crate::grid::GridLayout;
 use crate::i18n::t;
 use crate::shell::Alert;
 use crate::theme::c;
-use gpui::{AnyElement, CursorStyle, FontWeight, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::ops::Direction;
 use opensheet_engine::validation::{AlertStyle, EntryCheck};
 use opensheet_engine::{Rect, Workbook};
+use prism_bridge::{
+    AnyElement, CursorStyle, FontWeight, SharedString, Window, div, prelude::*, px,
+};
 use std::cell::RefCell;
 use std::collections::HashMap;
 
@@ -271,7 +273,7 @@ impl Feature for Validation {
         window: &mut Window,
         cx: &mut Cx,
     ) -> ZoneResponse {
-        if zone.payload::<DropArrow>().is_none() || ev.button != gpui::MouseButton::Left {
+        if zone.payload::<DropArrow>().is_none() || ev.button != prism_bridge::MouseButton::Left {
             return ZoneResponse::Ignored;
         }
         list::open(app, window, cx);
@@ -441,7 +443,7 @@ mod tests {
 
     #[test]
     fn the_note_shows_only_for_a_cell_on_screen() {
-        use gpui::{Bounds, point, px, size};
+        use prism_bridge::{Bounds, point, px, size};
         let mut wb = Workbook::new(Locale::en());
         wb.set_frozen(0, 2, 1);
         let bounds = Bounds::new(point(px(0.), px(0.)), size(px(800.), px(400.)));

@@ -13,11 +13,11 @@ use crate::ribbon::{group, row, rows};
 use crate::text_input::{InputEvent, TextInput};
 use crate::theme::{self, c};
 use crate::widgets::{self, NumberField, Sketch, TextField, icon, preview, tooltip};
-use gpui::{
+use opensheet_engine::theme::Theme;
+use prism_bridge::{
     AnyElement, Context, Entity, Focusable, FontWeight, Pixels, Point, SharedString, Subscription,
     WeakEntity, Window, div, point, prelude::*, px,
 };
-use opensheet_engine::theme::Theme;
 use std::cell::Cell;
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -509,7 +509,7 @@ fn thumbnail(
     name: &'static str,
     theme: &Rc<Theme>,
     current: bool,
-    on_pick: impl Fn(&mut Window, &mut gpui::App) + 'static,
+    on_pick: impl Fn(&mut Window, &mut prism_bridge::App) + 'static,
 ) -> AnyElement {
     let title: SharedString = logic::style_title(name, lang().locale()).into();
     let timeline = name.starts_with("Time");
@@ -521,7 +521,7 @@ fn thumbnail(
         .border_color(if current {
             c(theme::ACCENT)
         } else {
-            gpui::transparent_black()
+            prism_bridge::transparent_black()
         })
         .rounded(px(2.))
         .hover(|s| s.border_color(c(0xF2994A)))

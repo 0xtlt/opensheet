@@ -45,12 +45,12 @@ use crate::shell::{Alert, Modal};
 use crate::text_input::{InputEvent, TextInput};
 use crate::theme::c;
 use crate::widgets::TextField;
-use gpui::{
+use logic::Target;
+use opensheet_engine::pivot::{PivotButton, PivotCell, PivotError, PivotTable, Report};
+use prism_bridge::{
     AnyElement, Entity, Focusable, Pixels, Point, SharedString, Subscription, TextRun, Window,
     WindowTextSystem, div, prelude::*, px,
 };
-use logic::Target;
-use opensheet_engine::pivot::{PivotButton, PivotCell, PivotError, PivotTable, Report};
 use std::cell::Cell;
 use std::rc::Rc;
 use std::sync::Arc;

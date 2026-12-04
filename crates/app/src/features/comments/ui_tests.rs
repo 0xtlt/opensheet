@@ -3,7 +3,7 @@
 //! cannot tell is how things look.
 
 use super::*;
-use gpui::{Modifiers, TestAppContext, VisualTestContext, point};
+use prism_bridge::{Modifiers, TestAppContext, VisualTestContext, point};
 
 type Cell = (u32, u32);
 
@@ -155,7 +155,7 @@ fn bob() -> Person {
 
 // -------------------------------------------------------------------- notes
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_new_note_is_typed_in_place(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     select(&app, cx, (2, 1));
@@ -189,7 +189,7 @@ fn a_new_note_is_typed_in_place(cx: &mut TestAppContext) {
     assert_eq!(note_text(&app, cx, (2, 1)), None);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_click_outside_finishes_the_note(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -216,7 +216,7 @@ fn a_click_outside_finishes_the_note(cx: &mut TestAppContext) {
     assert_eq!(note(&app, cx, (1, 1)).unwrap().author, "Ada");
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn moving_in_the_text_of_a_note(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -242,7 +242,7 @@ fn moving_in_the_text_of_a_note(cx: &mut TestAppContext) {
     assert_eq!(note_text(&app, cx, (0, 0)).as_deref(), Some("All new"));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_note_commands(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -285,7 +285,7 @@ fn the_note_commands(cx: &mut TestAppContext) {
     });
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_pointer_shows_a_note_after_a_moment(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -327,7 +327,7 @@ fn the_pointer_shows_a_note_after_a_moment(cx: &mut TestAppContext) {
     assert_eq!(box_of(&app, cx, (3, 2)), None);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_shown_note_is_edited_moved_and_resized_with_the_mouse(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -376,7 +376,7 @@ fn a_shown_note_is_edited_moved_and_resized_with_the_mouse(cx: &mut TestAppConte
     assert_eq!(note_text(&app, cx, (2, 1)).as_deref(), Some(">Ada:\nShown"));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn next_and_previous_note_walk_the_workbook(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -428,7 +428,7 @@ fn next_and_previous_note_walk_the_workbook(cx: &mut TestAppContext) {
     assert_eq!(box_of(&app, cx, (0, 4)), None);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn notes_are_converted_after_a_question(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -465,7 +465,7 @@ fn notes_are_converted_after_a_question(cx: &mut TestAppContext) {
     assert_eq!(thread(&app, cx, (4, 2)).unwrap().replies[0].text, "Seen");
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn boxes_are_drawn_at_any_zoom_and_with_frozen_panes(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -509,7 +509,7 @@ fn boxes_are_drawn_at_any_zoom_and_with_frozen_panes(cx: &mut TestAppContext) {
 
 // ----------------------------------------------------------------- comments
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_comment_is_written_posted_and_answered(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     select(&app, cx, (3, 1));
@@ -559,7 +559,7 @@ fn a_comment_is_written_posted_and_answered(cx: &mut TestAppContext) {
     });
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_new_comment_can_be_given_up(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     select(&app, cx, (1, 1));
@@ -571,7 +571,7 @@ fn a_new_comment_can_be_given_up(cx: &mut TestAppContext) {
     app.update(cx, |app, _| assert!(!app.wb.can_undo()));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_click_on_a_comment_opens_its_card(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -605,7 +605,7 @@ fn a_click_on_a_comment_opens_its_card(cx: &mut TestAppContext) {
     assert_eq!(card(&app, cx), None);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_pointer_shows_the_card_of_a_comment(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -646,7 +646,7 @@ fn redraw_at(cx: &mut VisualTestContext, at: Point<Pixels>) {
     cx.simulate_mouse_move(at, None, Modifiers::none());
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn threads_are_edited_resolved_and_deleted(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -710,7 +710,7 @@ fn threads_are_edited_resolved_and_deleted(cx: &mut TestAppContext) {
     assert_eq!(thread(&app, cx, (2, 2)), None);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn words_not_posted_are_not_lost(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     select(&app, cx, (1, 1));
@@ -752,7 +752,7 @@ fn words_not_posted_are_not_lost(cx: &mut TestAppContext) {
     assert!(thread(&app, cx, (1, 1)).unwrap().replies.is_empty());
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn next_and_previous_comment_open_the_card(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -793,7 +793,7 @@ fn next_and_previous_comment_open_the_card(cx: &mut TestAppContext) {
 
 // --------------------------------------------------------------------- pane
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_comments_pane_lists_and_writes_threads(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -858,7 +858,7 @@ fn the_comments_pane_lists_and_writes_threads(cx: &mut TestAppContext) {
     assert_eq!(card(&app, cx), Some(((6, 4), true)));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn cut_cells_take_their_comments_along(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -931,7 +931,7 @@ fn choose(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, label: &str) {
     redraw(cx);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_card_is_used_with_the_mouse(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -998,7 +998,7 @@ fn the_card_is_used_with_the_mouse(cx: &mut TestAppContext) {
     assert_eq!((thread(&app, cx, (2, 2)), card(&app, cx)), (None, None));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_menu_of_a_cell_follows_what_it_carries(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -1059,7 +1059,7 @@ fn the_menu_of_a_cell_follows_what_it_carries(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_notes_menu_of_the_review_tab(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -1109,7 +1109,7 @@ fn the_notes_menu_of_the_review_tab(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_pane_is_used_with_the_mouse(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -1144,7 +1144,7 @@ fn the_pane_is_used_with_the_mouse(cx: &mut TestAppContext) {
     assert!(thread(&app, cx, (2, 2)).unwrap().resolved);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_views_of_page_layout_keep_boxes_beside_their_cells(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -1191,7 +1191,7 @@ fn the_views_of_page_layout_keep_boxes_beside_their_cells(cx: &mut TestAppContex
     }
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn odd_cases(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -1227,7 +1227,7 @@ fn odd_cases(cx: &mut TestAppContext) {
     assert_eq!(editing(&app, cx), None);
     // A double click on a cell with a comment is for the cell.
     let on_comment = centre(&app, cx, (2, 2));
-    cx.simulate_event(gpui::MouseDownEvent {
+    cx.simulate_event(prism_bridge::MouseDownEvent {
         position: on_comment,
         modifiers: Modifiers::none(),
         button: MouseButton::Left,
@@ -1260,7 +1260,7 @@ fn odd_cases(cx: &mut TestAppContext) {
     });
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_protected_sheet_refuses_changes_to_notes_and_comments(cx: &mut TestAppContext) {
     use opensheet_engine::protect::{Permission, SheetProtection};
     let (app, cx) = open(cx);
@@ -1336,7 +1336,7 @@ fn a_protected_sheet_refuses_changes_to_notes_and_comments(cx: &mut TestAppConte
     assert_eq!(thread(&app, cx, (5, 1)).unwrap().replies.len(), 1);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_pointer_finds_notes_under_frozen_panes_and_near_the_edges(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -1429,10 +1429,10 @@ fn painted(
     })
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn marks_and_boxes_are_painted_where_excel_puts_them(cx: &mut TestAppContext) {
     use crate::grid::Draw;
-    use gpui::Background;
+    use prism_bridge::Background;
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
         wb.set_note(0, 4, 2, "Ada", "Ada:\nShown");
@@ -1561,7 +1561,7 @@ fn marks_and_boxes_are_painted_where_excel_puts_them(cx: &mut TestAppContext) {
     assert_eq!(handles, 8);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_press_on_the_ribbon_finishes_the_note_too(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     select(&app, cx, (3, 1));
@@ -1616,7 +1616,7 @@ fn named(post: &Post) -> Vec<(String, Person)> {
         .collect()
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn an_at_sign_opens_the_list_of_people(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let zed = Person::new("Zed Quux");
@@ -1677,7 +1677,7 @@ fn an_at_sign_opens_the_list_of_people(cx: &mut TestAppContext) {
     assert_eq!(thread(&app, cx, (4, 3)), None);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_mention_is_one_piece(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -1732,7 +1732,7 @@ fn a_mention_is_one_piece(cx: &mut TestAppContext) {
     assert_eq!(thread(&app, cx, (2, 2)).unwrap().replies.len(), 1);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn an_address_names_someone_new(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     select(&app, cx, (1, 1));
@@ -1775,7 +1775,7 @@ fn an_address_names_someone_new(cx: &mut TestAppContext) {
     assert_eq!(suggested(&app, cx), None);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn mentions_survive_an_edit_and_show_in_the_pane(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let ann = Person::mentioned("Ann Lee", "ann.lee@example.com");
@@ -1856,7 +1856,7 @@ fn mentions_survive_an_edit_and_show_in_the_pane(cx: &mut TestAppContext) {
     assert_eq!(named(reply), [("@Ann Lee".to_string(), ann)]);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_protected_sheet_takes_no_mention(cx: &mut TestAppContext) {
     use opensheet_engine::protect::SheetProtection;
     let (app, cx) = open(cx);

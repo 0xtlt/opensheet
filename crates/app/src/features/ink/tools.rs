@@ -15,10 +15,10 @@ use crate::features::{
 use crate::grid::{Draw, GridLayout};
 use crate::i18n::t;
 use crate::theme::{c, ca};
-use gpui::{CursorStyle, Hsla, MouseButton, PathBuilder, Task, Window, px};
 use opensheet_engine::drawing::{Drawing, Frame, Outline, ShapeTool};
 use opensheet_engine::ink::{self, Ink, PenKind, Pt, Recognised};
 use opensheet_engine::{Color, Sheet};
+use prism_bridge::{CursorStyle, Hsla, MouseButton, PathBuilder, Task, Window, px};
 use std::collections::HashMap;
 use std::time::Duration;
 

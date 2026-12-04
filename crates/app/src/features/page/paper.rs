@@ -6,7 +6,6 @@
 //! origin on the object, so the numbers are those of the screen.
 
 use crate::features::drawings::geometry;
-use gpui::RenderImage;
 use opensheet_engine::chart::Chart;
 use opensheet_engine::chart_layout::{
     self, Ink, LayoutOptions, Prim, Seg, TextAnchor, layout_chart,
@@ -20,6 +19,7 @@ use opensheet_engine::{Color, StyleId, Workbook};
 use opensheet_print::{
     Canvas, FontDb, Image, LineCap, LineJoin, ObjectPainter, Paint, Path, RectF, Stroke, TextStyle,
 };
+use prism_bridge::RenderImage;
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -84,13 +84,13 @@ fn path_of(segs: &[Seg]) -> Path {
 pub(crate) struct PaperPainter {
     /// Decodes the pictures the print crate cannot read by itself (GIF,
     /// BMP, interlaced PNG) with the window system's decoders.
-    decode: Box<dyn Fn(gpui::Image) -> Option<Arc<RenderImage>>>,
+    decode: Box<dyn Fn(prism_bridge::Image) -> Option<Arc<RenderImage>>>,
     /// Pictures already decoded, by the address of their file bytes.
     images: RefCell<HashMap<usize, Option<Arc<Image>>>>,
 }
 
 impl PaperPainter {
-    pub(crate) fn new(cx: &gpui::App) -> PaperPainter {
+    pub(crate) fn new(cx: &prism_bridge::App) -> PaperPainter {
         let svg = cx.svg_renderer();
         PaperPainter {
             decode: Box::new(move |image| image.to_image_data(svg.clone()).ok()),
@@ -124,12 +124,15 @@ impl PaperPainter {
     /// Decode a picture the print crate cannot read.
     fn decode(&self, picture: &Picture) -> Option<Image> {
         let format = match picture.format {
-            ImageFormat::Png => gpui::ImageFormat::Png,
-            ImageFormat::Jpeg => gpui::ImageFormat::Jpeg,
-            ImageFormat::Gif => gpui::ImageFormat::Gif,
-            ImageFormat::Bmp => gpui::ImageFormat::Bmp,
+            ImageFormat::Png => prism_bridge::ImageFormat::Png,
+            ImageFormat::Jpeg => prism_bridge::ImageFormat::Jpeg,
+            ImageFormat::Gif => prism_bridge::ImageFormat::Gif,
+            ImageFormat::Bmp => prism_bridge::ImageFormat::Bmp,
         };
-        let decoded = (self.decode)(gpui::Image::from_bytes(format, picture.data.to_vec()))?;
+        let decoded = (self.decode)(prism_bridge::Image::from_bytes(
+            format,
+            picture.data.to_vec(),
+        ))?;
         let size = decoded.size(0);
         // The frame comes back as blue, green, red, alpha.
         let mut pixels = decoded.as_bytes(0)?.to_vec();

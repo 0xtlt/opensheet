@@ -15,14 +15,14 @@ use crate::grid::Draw;
 use crate::i18n::t;
 use crate::theme::{self, c};
 use crate::widgets::{icon, tooltip};
-use gpui::{
-    AnyElement, Bounds, Context, FontWeight, MouseButton, Pixels, Point, SharedString, WeakEntity,
-    Window, canvas, div, fill, point, prelude::*, px, size,
-};
 use opensheet_engine::condfmt::{
     BarColor, CondFormat, DataBar, IconRule, IconSet, Rule, ScalePreset,
 };
 use opensheet_engine::style::{Color, StylePatch};
+use prism_bridge::{
+    AnyElement, Bounds, Context, FontWeight, MouseButton, Pixels, Point, SharedString, WeakEntity,
+    Window, canvas, div, fill, point, prelude::*, px, size,
+};
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -519,7 +519,7 @@ impl MenuView {
             .justify_center()
             .rounded(px(3.))
             .border_1()
-            .border_color(gpui::transparent_black())
+            .border_color(prism_bridge::transparent_black())
             .hover(|s| s.bg(c(theme::HOVER)).border_color(c(theme::BORDER_STRONG)))
             .child(picture)
             .tooltip(tooltip(SharedString::from(name)))

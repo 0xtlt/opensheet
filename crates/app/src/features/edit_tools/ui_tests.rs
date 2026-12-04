@@ -5,9 +5,11 @@
 use super::*;
 use crate::app::PopupKind;
 use crate::features::MenuTarget;
-use gpui::{Entity, Modifiers, Pixels, Point, TestAppContext, VisualTestContext, point, px};
 use opensheet_engine::ops::PasteMode;
 use opensheet_engine::{Rect, Value, Workbook};
+use prism_bridge::{
+    Entity, Modifiers, Pixels, Point, TestAppContext, VisualTestContext, point, px,
+};
 
 type Cell = (u32, u32);
 
@@ -104,7 +106,7 @@ fn menu(app: &Entity<ExcelApp>, cx: &mut VisualTestContext) -> Vec<String> {
 
 // --------------------------------------------------------- find and replace
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_replace_dialog_finds_and_replaces(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -153,7 +155,7 @@ fn the_replace_dialog_finds_and_replaces(cx: &mut TestAppContext) {
     assert_eq!((kept.find.as_str(), kept.replace.as_str()), ("tea", "mate"));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn find_says_when_there_is_nothing_and_keeps_to_the_selection(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -184,7 +186,7 @@ fn find_says_when_there_is_nothing_and_keeps_to_the_selection(cx: &mut TestAppCo
     }
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn replace_all_spares_locked_cells_and_refuses_broken_formulas(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -233,7 +235,7 @@ fn replace_all_spares_locked_cells_and_refuses_broken_formulas(cx: &mut TestAppC
     assert_eq!(value(&app, cx, "A1"), Value::text("old"));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_find_bar_searches_like_the_dialog(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| enter(wb, &[("A1", "=2+3"), ("A2", "5")]));
@@ -249,7 +251,7 @@ fn the_find_bar_searches_like_the_dialog(cx: &mut TestAppContext) {
     assert_eq!(active(&app, cx), (0, 0));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn find_and_select_reaches_the_cells_of_a_kind(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -284,7 +286,7 @@ fn listed(app: &Entity<ExcelApp>, cx: &mut VisualTestContext) -> Option<Vec<(usi
     dialog.update(cx, |dialog, _| dialog.listed())
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn find_all_lists_the_cells_and_a_click_goes_to_one(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -356,7 +358,7 @@ fn find_all_lists_the_cells_and_a_click_goes_to_one(cx: &mut TestAppContext) {
     assert_eq!(listed(&app, cx), None);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_list_of_find_all_follows_a_replacement(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -390,7 +392,7 @@ fn copy(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, range: &str) {
     app.update(cx, |app, cx| app.copy(false, cx));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_paste_special_dialog_transposes_and_operates(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -420,7 +422,7 @@ fn the_paste_special_dialog_transposes_and_operates(cx: &mut TestAppContext) {
     assert_eq!(value(&app, cx, "E3"), Value::Empty);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_paste_drop_down_pastes_each_kind(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -473,10 +475,10 @@ fn the_paste_drop_down_pastes_each_kind(cx: &mut TestAppContext) {
     assert_eq!(dialogs(&app, cx), 1, "the message of protected sheets");
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn text_from_another_application_is_offered_as_text(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
-    cx.write_to_clipboard(gpui::ClipboardItem::new_string("a\tb\n1\t2".into()));
+    cx.write_to_clipboard(prism_bridge::ClipboardItem::new_string("a\tb\n1\t2".into()));
     select(&app, cx, "B2");
     run(&app, cx, Cmd::PasteSpecial);
     assert_eq!(dialogs(&app, cx), 1);
@@ -531,7 +533,7 @@ fn extent(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, range: &str) -> (f
     })
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_copied_cells_are_pasted_as_a_picture(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, painted);
@@ -589,7 +591,7 @@ fn the_copied_cells_are_pasted_as_a_picture(cx: &mut TestAppContext) {
     assert!(drawings(&app, cx).is_empty());
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_linked_picture_follows_its_cells(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, painted);
@@ -675,7 +677,7 @@ fn a_linked_picture_follows_its_cells(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn copy_as_picture_puts_a_picture_on_the_clipboard(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, painted);
@@ -702,7 +704,7 @@ fn copy_as_picture_puts_a_picture_on_the_clipboard(cx: &mut TestAppContext) {
         .entries()
         .iter()
         .find_map(|entry| match entry {
-            gpui::ClipboardEntry::Image(image) => Some(image.clone()),
+            prism_bridge::ClipboardEntry::Image(image) => Some(image.clone()),
             _ => None,
         })
         .expect("a picture");
@@ -730,7 +732,7 @@ fn copy_as_picture_puts_a_picture_on_the_clipboard(cx: &mut TestAppContext) {
     assert!(app.update(cx, |app, cx| picture::copy(app, true, cx)));
     let printed = cx.read_from_clipboard().and_then(|item| {
         item.entries().iter().find_map(|entry| match entry {
-            gpui::ClipboardEntry::Image(image) => Some(image.bytes().to_vec()),
+            prism_bridge::ClipboardEntry::Image(image) => Some(image.bytes().to_vec()),
             _ => None,
         })
     });
@@ -789,7 +791,7 @@ fn cell_menu(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, name: &str) -> 
     })
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_link_dialog_inserts_a_web_link(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     select(&app, cx, "B2");
@@ -823,7 +825,7 @@ fn the_link_dialog_inserts_a_web_link(cx: &mut TestAppContext) {
     assert_eq!(font_color(&app, cx, "B2"), None);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_link_dialog_edits_places_mail_and_screen_tips(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -876,7 +878,7 @@ fn the_link_dialog_edits_places_mail_and_screen_tips(cx: &mut TestAppContext) {
     assert_eq!(value(&app, cx, "A2"), Value::Number(12.0));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_click_follows_a_link_and_a_long_press_selects(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -899,7 +901,7 @@ fn a_click_follows_a_link_and_a_long_press_selects(cx: &mut TestAppContext) {
     let zones = app.update(cx, |app, _| {
         app.zones
             .iter()
-            .filter(|zone| zone.cursor == Some(gpui::CursorStyle::PointingHand))
+            .filter(|zone| zone.cursor == Some(prism_bridge::CursorStyle::PointingHand))
             .filter_map(|zone| zone.tooltip.clone())
             .collect::<Vec<_>>()
     });
@@ -943,7 +945,7 @@ fn a_click_follows_a_link_and_a_long_press_selects(cx: &mut TestAppContext) {
     assert_eq!(dialogs(&app, cx), 1);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn typing_an_address_makes_a_link_and_links_follow_their_cells(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     select(&app, cx, "A1");
@@ -1035,7 +1037,7 @@ fn fill(
     app.update(cx, |app, _| app.wb.style_at(app.sheet, at.r0, at.c0).fill)
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_gallery_shows_excels_styles_and_applies_one(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| enter(wb, &[("B2", "ok"), ("B3", "also")]));
@@ -1099,7 +1101,7 @@ fn the_gallery_shows_excels_styles_and_applies_one(cx: &mut TestAppContext) {
     assert_eq!(dialogs(&app, cx), 1);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_new_style_is_made_modified_duplicated_and_deleted(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -1229,7 +1231,7 @@ fn a_new_style_is_made_modified_duplicated_and_deleted(cx: &mut TestAppContext) 
 
 // -------------------------------------------------------------------- symbol
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_symbol_goes_into_the_cell_being_edited(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| enter(wb, &[("B2", "Price ")]));
@@ -1254,7 +1256,7 @@ fn a_symbol_goes_into_the_cell_being_edited(cx: &mut TestAppContext) {
     assert!(!app.update(cx, |app, _| app.is_editing()));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_symbol_goes_into_a_text_box_and_into_a_note(cx: &mut TestAppContext) {
     use opensheet_engine::drawing::{Frame, ShapeTool};
     let (app, cx) = open(cx);

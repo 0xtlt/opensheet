@@ -53,7 +53,7 @@ use crate::shell::Modal;
 use crate::text_input::{self, Spin, TextInput};
 use crate::theme::{self, c};
 pub use crate::view::{icon, tooltip};
-use gpui::{
+use prism_bridge::{
     AnyElement, App, BorderStyle, Bounds, Context, DispatchPhase, ElementId, Entity, FocusHandle,
     Focusable, FontWeight, Hsla, IntoElement, KeyBinding, KeyDownEvent, MouseButton,
     MouseDownEvent, MouseMoveEvent, MouseUpEvent, Pixels, Point, RenderOnce, ScrollHandle,
@@ -205,7 +205,7 @@ pub(crate) fn drag_tracker(
 }
 
 /// A text label.
-pub fn label(text: impl Into<SharedString>) -> gpui::Div {
+pub fn label(text: impl Into<SharedString>) -> prism_bridge::Div {
     div().flex_none().whitespace_nowrap().child(text.into())
 }
 
@@ -214,7 +214,7 @@ pub fn label(text: impl Into<SharedString>) -> gpui::Div {
 /// ```ignore
 /// labeled(t("Decimal places:", "Nombre de décimales :"), NumberField::new("dec", &self.decimals).width(60.0))
 /// ```
-pub fn labeled(text: impl Into<SharedString>, control: impl IntoElement) -> gpui::Div {
+pub fn labeled(text: impl Into<SharedString>, control: impl IntoElement) -> prism_bridge::Div {
     div()
         .flex()
         .items_center()
@@ -224,7 +224,7 @@ pub fn labeled(text: impl Into<SharedString>, control: impl IntoElement) -> gpui
 }
 
 /// A thin horizontal line.
-pub fn separator() -> gpui::Div {
+pub fn separator() -> prism_bridge::Div {
     div().h(px(1.)).w_full().flex_none().bg(c(theme::BORDER))
 }
 
@@ -732,7 +732,7 @@ impl Checkbox {
 }
 
 /// The square of a check box (also used by lists and trees).
-pub(crate) fn check_mark(state: Tri, disabled: bool) -> gpui::Div {
+pub(crate) fn check_mark(state: Tri, disabled: bool) -> prism_bridge::Div {
     let on = state != Tri::Off;
     let color = if disabled {
         theme::TEXT_DISABLED
@@ -810,7 +810,7 @@ impl RenderOnce for Checkbox {
                             .border_color(if focused {
                                 c(theme::ACCENT)
                             } else {
-                                gpui::transparent_black()
+                                prism_bridge::transparent_black()
                             })
                             .rounded(px(2.))
                             .whitespace_nowrap()
@@ -922,7 +922,7 @@ impl RenderOnce for RadioGroup {
                             .border_color(if focused && (on || (selected.is_none() && i == 0)) {
                                 c(theme::ACCENT)
                             } else {
-                                gpui::transparent_black()
+                                prism_bridge::transparent_black()
                             })
                             .rounded(px(2.))
                             .whitespace_nowrap()
@@ -1035,7 +1035,7 @@ impl RenderOnce for TabStrip {
                             .border_color(if on && focused {
                                 c(theme::ACCENT)
                             } else {
-                                gpui::transparent_black()
+                                prism_bridge::transparent_black()
                             })
                             .rounded(px(2.))
                             .child(name),
@@ -1420,7 +1420,7 @@ pub(crate) fn virtual_rows(
     height: f32,
     cx: &mut App,
     mut row: impl FnMut(usize) -> AnyElement,
-) -> gpui::Div {
+) -> prism_bridge::Div {
     let content = count as f32 * row_h;
     let max_top = (content - height).max(0.0);
     let top = state.read(cx).top.clamp(0.0, max_top);
@@ -2199,7 +2199,7 @@ impl Sketch<'_> {
         self.items.push(Draw::Quad(quad(
             self.bounds(x0, y0, x1, y1),
             px(0.),
-            gpui::transparent_black(),
+            prism_bridge::transparent_black(),
             px(width),
             color,
             BorderStyle::Solid,
@@ -2208,7 +2208,7 @@ impl Sketch<'_> {
 
     /// A straight line of any direction.
     pub fn line(&mut self, from: (f32, f32), to: (f32, f32), width: f32, color: Hsla) {
-        let mut builder = gpui::PathBuilder::stroke(px(width));
+        let mut builder = prism_bridge::PathBuilder::stroke(px(width));
         builder.move_to(point(
             self.origin.x + px(from.0),
             self.origin.y + px(from.1),
@@ -2220,9 +2220,9 @@ impl Sketch<'_> {
     }
 
     /// Width of a text in a font.
-    pub fn measure(&self, text: &str, font: &gpui::Font, size: f32) -> f32 {
+    pub fn measure(&self, text: &str, font: &prism_bridge::Font, size: f32) -> f32 {
         f32::from(
-            self.shape(text, font, size, gpui::black(), false, false)
+            self.shape(text, font, size, prism_bridge::black(), false, false)
                 .width,
         )
     }
@@ -2230,24 +2230,24 @@ impl Sketch<'_> {
     fn shape(
         &self,
         text: &str,
-        font: &gpui::Font,
+        font: &prism_bridge::Font,
         size: f32,
         color: Hsla,
         underline: bool,
         strike: bool,
-    ) -> gpui::ShapedLine {
+    ) -> prism_bridge::ShapedLine {
         let text: SharedString = text.replace(['\n', '\r'], " ").into();
         let run = TextRun {
             len: text.len(),
             font: font.clone(),
             color,
             background_color: None,
-            underline: underline.then(|| gpui::UnderlineStyle {
+            underline: underline.then(|| prism_bridge::UnderlineStyle {
                 color: Some(color),
                 thickness: px(1.0),
                 wavy: false,
             }),
-            strikethrough: strike.then(|| gpui::StrikethroughStyle {
+            strikethrough: strike.then(|| prism_bridge::StrikethroughStyle {
                 color: Some(color),
                 thickness: px(1.0),
             }),
@@ -2258,7 +2258,15 @@ impl Sketch<'_> {
     }
 
     /// Draw text with its top-left corner at (x, y), clipped to the box.
-    pub fn text(&mut self, text: &str, x: f32, y: f32, font: &gpui::Font, size: f32, color: Hsla) {
+    pub fn text(
+        &mut self,
+        text: &str,
+        x: f32,
+        y: f32,
+        font: &prism_bridge::Font,
+        size: f32,
+        color: Hsla,
+    ) {
         self.styled_text(text, x, y, font, size, color, false, false);
     }
 
@@ -2267,7 +2275,7 @@ impl Sketch<'_> {
         text: &str,
         x: f32,
         y: f32,
-        font: &gpui::Font,
+        font: &prism_bridge::Font,
         size: f32,
         color: Hsla,
         underline: bool,
@@ -2322,6 +2330,6 @@ pub fn preview(width: f32, height: f32, draw: impl Fn(&mut Sketch) + 'static) ->
 }
 
 /// The interface font, for previews.
-pub fn ui_font() -> gpui::Font {
+pub fn ui_font() -> prism_bridge::Font {
     crate::features::ui_font(false)
 }

@@ -9,11 +9,11 @@ use crate::i18n::t;
 use crate::theme::{self, c};
 use crate::view::tooltip;
 use crate::widgets::{ColorGrid, preview};
-use gpui::{Context, Render, SharedString, WeakEntity, Window, div, prelude::*, px};
 use opensheet_engine::Color;
 use opensheet_engine::sparkline::{
     STYLE_COUNT, SparkShape, SparklineColors, SparklineGroup, SparklineType, shapes, style,
 };
+use prism_bridge::{Context, Render, SharedString, WeakEntity, Window, div, prelude::*, px};
 
 /// One of the colours of a group.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -196,7 +196,7 @@ impl Render for StyleGallery {
                     .border_color(if chosen {
                         c(theme::ACCENT)
                     } else {
-                        gpui::transparent_black()
+                        prism_bridge::transparent_black()
                     })
                     .hover(|s| s.bg(c(theme::HOVER)).border_color(c(theme::BORDER_STRONG)))
                     .child(picture)

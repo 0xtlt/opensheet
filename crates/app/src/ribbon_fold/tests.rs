@@ -7,9 +7,9 @@
 use super::*;
 use crate::features::{self, Command};
 use crate::i18n::{Lang, set_lang};
-use gpui::{Entity, Modifiers, TestAppContext, VisualTestContext};
 use opensheet_engine::Rect;
 use opensheet_engine::drawing::{Frame, ShapeTool};
+use prism_bridge::{Entity, Modifiers, TestAppContext, VisualTestContext};
 use std::collections::{BTreeMap, BTreeSet};
 
 #[test]
@@ -315,7 +315,7 @@ fn check_tab(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, what: &str) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn every_tab_is_sound_at_every_width_in_every_language(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     for lang in Lang::ALL {
@@ -328,7 +328,7 @@ fn every_tab_is_sound_at_every_width_in_every_language(cx: &mut TestAppContext) 
     set_lang(Lang::En);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn contextual_tabs_are_sound_too(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     // A table (Table Design) and a shape (Shape Format).
@@ -390,7 +390,7 @@ fn width_where(
     None
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn large_buttons_restack_in_three_rows_before_they_lose_their_labels(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     set_lang(Lang::En);
@@ -507,7 +507,7 @@ fn large_buttons_restack_in_three_rows_before_they_lose_their_labels(cx: &mut Te
     assert!(fit.widths[0] < wide.widths[0] - 40.0);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn groups_give_way_in_the_order_of_excel(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     set_lang(Lang::En);
@@ -539,7 +539,7 @@ fn groups_give_way_in_the_order_of_excel(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn german_formulas_fold_at_1390_and_unfold(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     set_lang(Lang::De);
@@ -566,7 +566,7 @@ fn german_formulas_fold_at_1390_and_unfold(cx: &mut TestAppContext) {
     set_lang(Lang::En);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_folded_group_opens_and_runs_its_commands(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     set_lang(Lang::En);
@@ -611,12 +611,12 @@ fn a_folded_group_opens_and_runs_its_commands(cx: &mut TestAppContext) {
     assert_eq!(open_group(), Some(pens));
     cx.simulate_mouse_down(
         point(px(300.), px(700.)),
-        gpui::MouseButton::Left,
+        prism_bridge::MouseButton::Left,
         Modifiers::none(),
     );
     cx.simulate_mouse_up(
         point(px(300.), px(700.)),
-        gpui::MouseButton::Left,
+        prism_bridge::MouseButton::Left,
         Modifiers::none(),
     );
     cx.run_until_parked();

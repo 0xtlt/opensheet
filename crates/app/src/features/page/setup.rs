@@ -16,10 +16,6 @@ use crate::widgets::{
     self, Button, Checkbox, ComboBox, GroupBox, NumberField, RadioGroup, RefEdit, Select, Sketch,
     TabStrip, TextField, dialog, icon, label, labeled, ok_cancel, preview, tooltip,
 };
-use gpui::{
-    AnyElement, App, Context, Entity, Focusable, PathPromptOptions, Render, SharedString,
-    WeakEntity, Window, div, prelude::*, px,
-};
 use opensheet_engine::datetime;
 use opensheet_engine::drawing::image_info;
 use opensheet_engine::page::{
@@ -30,6 +26,10 @@ use opensheet_engine::page::{
 use opensheet_engine::refs::{MAX_COLS, MAX_ROWS};
 use opensheet_engine::{Locale, Rect};
 use opensheet_print::FontDb;
+use prism_bridge::{
+    AnyElement, App, Context, Entity, Focusable, PathPromptOptions, Render, SharedString,
+    WeakEntity, Window, div, prelude::*, px,
+};
 use std::sync::Arc;
 
 pub(crate) const TAB_PAGE: usize = 0;

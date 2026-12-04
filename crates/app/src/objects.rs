@@ -22,9 +22,9 @@ use crate::features::{
 use crate::grid::GridLayout;
 use crate::i18n::t;
 use crate::theme::{self, c};
-use gpui::{ClipboardItem, Context, CursorStyle, MouseButton};
 use opensheet_engine::drawing::{ObjectRef, ZOrder};
 use opensheet_engine::ops::Direction;
+use prism_bridge::{ClipboardItem, Context, CursorStyle, MouseButton};
 use std::any::Any;
 use std::rc::Rc;
 

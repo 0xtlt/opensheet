@@ -6,14 +6,14 @@ use crate::features::Painter;
 use crate::grid::{Draw, FontResolver, GridLayout, pt_to_px};
 use crate::objects::handle_points;
 use crate::theme::{self, c};
-use gpui::{
-    CursorStyle, Font, FontStyle, FontWeight, PathBuilder, SharedString, StrikethroughStyle,
-    TextAlign, TextRun, UnderlineStyle, px,
-};
 use opensheet_engine::comment::Note;
 use opensheet_engine::drawing::Frame;
 use opensheet_engine::style::Underline;
 use opensheet_engine::{Rect, Sheet};
+use prism_bridge::{
+    CursorStyle, Font, FontStyle, FontWeight, PathBuilder, SharedString, StrikethroughStyle,
+    TextAlign, TextRun, UnderlineStyle, px,
+};
 
 /// A pixel box (x0, y0, x1, y1) in grid-element coordinates.
 pub(super) type Px = (f32, f32, f32, f32);
@@ -644,8 +644,8 @@ pub(super) fn mark(thread: bool, cell: Px, zoom: f32) -> Vec<(f32, f32)> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use gpui::{Bounds, point, size};
     use opensheet_engine::{Locale, Workbook};
+    use prism_bridge::{Bounds, point, size};
 
     const BOX: Frame = Frame {
         x: 100.0,

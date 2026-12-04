@@ -10,9 +10,9 @@ use crate::i18n::t;
 use crate::shell::{Alert, Modal, RefStyle};
 use crate::text_input::TextInput;
 use crate::widgets::{self, Checkbox, RadioGroup, RefEdit, TextField, dialog, label, ok_cancel};
-use gpui::{Context, Entity, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::Rect;
 use opensheet_engine::sparkline::{AxisBound, EmptyCells, SparklineError, SparklineType};
+use prism_bridge::{Context, Entity, SharedString, Window, div, prelude::*, px};
 
 /// The data range reads `Sheet1!A1:D3` when it is on another sheet.
 const DATA: RefStyle = RefStyle {

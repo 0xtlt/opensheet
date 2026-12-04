@@ -13,7 +13,7 @@ use crate::shell::{Alert, Modal};
 use crate::theme::{self, c};
 use crate::widgets::text_area::{AreaEvent, TextArea};
 use crate::widgets::{Button, RadioGroup, dialog};
-use gpui::{
+use prism_bridge::{
     Bounds, Context, Entity, Focusable, MouseButton, MouseDownEvent, Pixels, SharedString,
     Subscription, Window, canvas, div, prelude::*, px,
 };
@@ -140,15 +140,15 @@ impl FeedbackDialog {
 
 #[cfg(test)]
 impl FeedbackDialog {
-    pub fn draft(&self, cx: &gpui::App) -> String {
+    pub fn draft(&self, cx: &prism_bridge::App) -> String {
         self.text.read(cx).text().to_string()
     }
 
-    pub fn text_focused(&self, window: &Window, cx: &gpui::App) -> bool {
+    pub fn text_focused(&self, window: &Window, cx: &prism_bridge::App) -> bool {
         self.text.focus_handle(cx).is_focused(window)
     }
 
-    pub fn hint(&self, cx: &gpui::App) -> String {
+    pub fn hint(&self, cx: &prism_bridge::App) -> String {
         self.text.read(cx).placeholder.to_string()
     }
 }

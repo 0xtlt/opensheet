@@ -8,9 +8,9 @@
 //! front; a file already open only brings its window to the front.
 
 use crate::app::ExcelApp;
-use gpui::{
-    App, AppContext, Bounds, Context, TitlebarOptions, Window, WindowBounds, WindowHandle,
-    WindowOptions, point, px, size,
+use prism_bridge::{
+    App, Bounds, Context, TitlebarOptions, Window, WindowBounds, WindowHandle, WindowOptions,
+    point, px, size,
 };
 use std::path::{Path, PathBuf};
 
@@ -229,8 +229,8 @@ pub fn open_paths(paths: Vec<PathBuf>, cx: &mut App) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use gpui::TestAppContext;
     use opensheet_engine::Value;
+    use prism_bridge::TestAppContext;
 
     #[test]
     fn file_urls_become_paths() {
@@ -343,7 +343,7 @@ mod tests {
         })
     }
 
-    #[gpui::test]
+    #[prism_bridge::test]
     fn files_open_side_by_side_in_windows_of_their_own(cx: &mut TestAppContext) {
         let dir = folder("side");
         let (a, b) = (dir.join("Alpha.csv"), dir.join("Beta.csv"));
@@ -417,7 +417,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
-    #[gpui::test]
+    #[prism_bridge::test]
     fn a_book_with_changes_is_never_replaced(cx: &mut TestAppContext) {
         let dir = folder("changed");
         let a = dir.join("Alpha.csv");
@@ -434,7 +434,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
-    #[gpui::test]
+    #[prism_bridge::test]
     fn quitting_asks_about_every_window_with_changes(cx: &mut TestAppContext) {
         let changed = |title: &'static str| {
             move |app: &mut ExcelApp, _: &mut Window, _: &mut Context<ExcelApp>| {

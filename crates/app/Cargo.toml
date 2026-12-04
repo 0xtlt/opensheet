@@ -1,6 +1,6 @@
 [package]
 name = "opensheet"
-description = "An open-source spreadsheet with a familiar ribbon interface, built with Rust and GPUI"
+description = "An open-source spreadsheet with a familiar ribbon interface, built with Rust and PrismSDK"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -11,12 +11,12 @@ opensheet_engine = { path = "../engine" }
 opensheet_io = { path = "../io" }
 opensheet_print = { path = "../print" }
 opensheet_script = { path = "../script" }
-gpui = "0.2.2"
-# The channel that carries the files the system asks to open (GPUI's own
-# dependency).
+# The interface layer over PrismSDK (crates/prism-bridge).
+prism_bridge = { package = "prism-bridge", path = "../prism-bridge" }
+# The channel that carries the files the system asks to open.
 futures = "0.3"
-# The crate GPUI decodes pictures with (already built for it): its bitmap
-# type is what `gpui::RenderImage` is made from.
+# Pictures are decoded with it: its bitmap type is what
+# `prism_bridge::RenderImage` is made from.
 image = "0.25"
 unicode-segmentation = "1"
 # The languages the user prefers, as the system lists them (CoreFoundation on
@@ -25,26 +25,14 @@ unicode-segmentation = "1"
 sys-locale = "0.3"
 
 [target.'cfg(target_os = "macos")'.dependencies]
-# The Objective-C runtime GPUI already links: for the system spelling
-# checker (NSSpellChecker) of Review > Spelling, and for the share sheet of
-# macOS (NSSharingServicePicker), which hangs from the view of the window
-# (`raw-window-handle`, also built for GPUI already).
+# The Objective-C runtime: for the system spelling checker
+# (NSSpellChecker) of Review > Spelling, and for the share sheet of macOS
+# (NSSharingServicePicker), which hangs from the key window.
 objc = "0.2"
-raw-window-handle = "0.6"
-
-[target.'cfg(target_os = "linux")'.dependencies]
-# Not used directly: GPUI's tar reader depends on xattr 0.2, which reads
-# `libc::ENOATTR`, a constant libc 0.2.190 no longer has on Linux. Keep the
-# last libc that has it until GPUI moves on.
-libc = "=0.2.189"
 
 [target.'cfg(windows)'.build-dependencies]
 # The icon and version details of opensheet.exe (build.rs).
 winresource = { version = "=0.1.31", default-features = false }
-
-[dev-dependencies]
-# The headless window of GPUI, to drive the interface in tests.
-gpui = { version = "0.2.2", features = ["test-support"] }
 
 # Linux packages, made by the release workflow with `cargo deb` and `cargo generate-rpm`.
 [package.metadata.deb]
@@ -56,8 +44,7 @@ An open-source spreadsheet with the interface and behaviour of Excel: \
 and Office Scripts, in English, French, Spanish, German and Italian."""
 section = "editors"
 priority = "optional"
-# GPUI loads Vulkan and xkbcommon-x11 at run time: the automatic list misses them.
-depends = "$auto, libvulkan1, libxkbcommon-x11-0"
+depends = "$auto"
 assets = [
   ["target/release/opensheet", "usr/bin/", "755"],
   ["../../packaging/linux/org.opensheet.OpenSheet.desktop", "usr/share/applications/", "644"],
@@ -89,7 +76,3 @@ assets = [
   { source = "../../packaging/linux/icons/hicolor/512x512/apps/org.opensheet.OpenSheet.png", dest = "/usr/share/icons/hicolor/512x512/apps/org.opensheet.OpenSheet.png", mode = "644" },
   { source = "../../packaging/linux/icons/hicolor/scalable/apps/org.opensheet.OpenSheet.svg", dest = "/usr/share/icons/hicolor/scalable/apps/org.opensheet.OpenSheet.svg", mode = "644" },
 ]
-
-[package.metadata.generate-rpm.requires]
-vulkan-loader = "*"
-libxkbcommon-x11 = "*"

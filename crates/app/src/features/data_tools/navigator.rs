@@ -16,8 +16,8 @@ use crate::shell::Modal;
 use crate::text_input::TextInput;
 use crate::theme::{self, c};
 use crate::widgets::{self, Button, ListBox, TextField, dialog, label, ok_cancel};
-use gpui::{Context, Entity, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::external::{SourceTable, WebQuery};
+use prism_bridge::{Context, Entity, SharedString, Window, div, prelude::*, px};
 
 /// Rows and columns of a table the preview shows.
 const PREVIEW_ROWS: usize = 14;
@@ -168,7 +168,7 @@ impl Navigator {
                     .flex()
                     .when(i == 0, |d| {
                         d.bg(c(theme::HEADER_BG))
-                            .font_weight(gpui::FontWeight::SEMIBOLD)
+                            .font_weight(prism_bridge::FontWeight::SEMIBOLD)
                     })
                     .children((0..columns).map(|col| {
                         let text = row
@@ -194,7 +194,7 @@ impl Navigator {
             .gap(px(6.))
             .child(
                 div()
-                    .font_weight(gpui::FontWeight::SEMIBOLD)
+                    .font_weight(prism_bridge::FontWeight::SEMIBOLD)
                     .child(SharedString::from(table.name.clone())),
             )
             .child(

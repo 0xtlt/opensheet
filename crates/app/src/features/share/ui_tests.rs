@@ -5,8 +5,8 @@
 use super::system::{Item, fake};
 use super::*;
 use crate::app::PopupKind;
-use gpui::{Entity, Modifiers, TestAppContext, VisualTestContext, point};
 use opensheet_engine::{Locale, Value};
+use prism_bridge::{Entity, Modifiers, TestAppContext, VisualTestContext, point};
 use std::path::PathBuf;
 
 pub(crate) fn open(cx: &mut TestAppContext) -> (Entity<ExcelApp>, &mut VisualTestContext) {
@@ -58,7 +58,7 @@ fn entry_at(
     cx: &mut VisualTestContext,
     level: usize,
     index: usize,
-) -> gpui::Point<Pixels> {
+) -> prism_bridge::Point<Pixels> {
     let path: Vec<usize> = app.update(cx, |app, _| {
         app.popup.as_ref().expect("a menu").open_path[..level].to_vec()
     });
@@ -121,7 +121,7 @@ fn type_in(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, cell: (u32, u32),
     cx.simulate_keystrokes("enter");
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_share_button_opens_excels_menu(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let share = button(&app, cx);
@@ -169,7 +169,7 @@ fn the_share_button_opens_excels_menu(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn what_needs_the_cloud_says_so(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     for (index, title) in [(0, "Invite People"), (1, "Copy Link")] {
@@ -198,7 +198,7 @@ fn what_needs_the_cloud_says_so(cx: &mut TestAppContext) {
     app.update(cx, |app, _| assert!(!app.wb.can_undo()));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_workbook_never_saved_is_sent_as_a_temporary_copy(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     type_in(&app, cx, (1, 1), "1250");
@@ -234,7 +234,7 @@ fn a_workbook_never_saved_is_sent_as_a_temporary_copy(cx: &mut TestAppContext) {
     assert!(alert(&app, cx).is_none());
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_saved_workbook_is_sent_itself_until_it_changes(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     type_in(&app, cx, (0, 0), "first");
@@ -266,7 +266,7 @@ fn a_saved_workbook_is_sent_itself_until_it_changes(cx: &mut TestAppContext) {
     std::fs::remove_dir_all(&dir).unwrap();
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_pdf_of_the_workbook_is_sent(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     // Nothing to print: Excel's message, and no share sheet.
@@ -293,7 +293,7 @@ fn a_pdf_of_the_workbook_is_sent(cx: &mut TestAppContext) {
     app.update(cx, |app, _| assert!(app.path.is_none()));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_share_sheet_that_fails_is_reported(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     type_in(&app, cx, (0, 0), "x");

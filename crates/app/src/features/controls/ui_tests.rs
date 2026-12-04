@@ -7,10 +7,12 @@ use super::dialogs::{AssignDialog, FormatDialog, TextDialog};
 use super::*;
 use crate::features::{self, charts};
 use crate::i18n::{Lang, set_lang};
-use gpui::{Entity, Modifiers, Pixels, Point, TestAppContext, VisualTestContext, point, px};
 use opensheet_engine::Value;
 use opensheet_engine::ast::{Expr, RefExpr};
 use opensheet_engine::parser::parse_formula;
+use prism_bridge::{
+    Entity, Modifiers, Pixels, Point, TestAppContext, VisualTestContext, point, px,
+};
 
 fn redraw(cx: &mut VisualTestContext) {
     cx.run_until_parked();
@@ -118,7 +120,7 @@ fn object(id: u32) -> features::ObjectId {
     object_id(&Controls, id)
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_developer_tab_draws_controls_with_the_mouse(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     // The tab is shown when Preferences ▸ View asks for it.
@@ -213,7 +215,7 @@ fn the_developer_tab_draws_controls_with_the_mouse(cx: &mut TestAppContext) {
     });
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_click_works_a_control_and_a_control_click_selects_it(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let check = add(&app, cx, ControlKind::CheckBox, (1, 1), |c| {
@@ -280,7 +282,7 @@ fn a_click_works_a_control_and_a_control_click_selects_it(cx: &mut TestAppContex
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn option_buttons_lists_spin_buttons_and_scroll_bars(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let first = add(&app, cx, ControlKind::OptionButton, (1, 1), |c| {
@@ -383,7 +385,7 @@ fn option_buttons_lists_spin_buttons_and_scroll_bars(cx: &mut TestAppContext) {
     assert_eq!(cell(&app, cx, 0, 2), Value::Number(10.0));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_button_assigned_to_a_macro_says_macros_are_not_run(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let button = add(&app, cx, ControlKind::Button, (1, 1), |c| {
@@ -401,7 +403,7 @@ fn a_button_assigned_to_a_macro_says_macros_are_not_run(cx: &mut TestAppContext)
     assert!(!app.update(cx, |app, _| app.modal_open()));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn format_control_assign_macro_and_edit_text(cx: &mut TestAppContext) {
     use opensheet_io::vba::{ModuleKind, build_project};
     let (app, cx) = open(cx);

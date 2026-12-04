@@ -16,7 +16,7 @@ mod ui_tests;
 use super::{CellEdit, Command, Cx, Feature, StatusItem, drawings};
 use crate::app::{ExcelApp, MenuEntry};
 use crate::i18n::t;
-use gpui::{App, Context, KeyBinding, Stateful, Window, actions, prelude::*};
+use prism_bridge::{App, Context, KeyBinding, Stateful, Window, actions, prelude::*};
 
 pub struct Proofing;
 
@@ -95,7 +95,10 @@ pub fn bind_keys(cx: &mut App) {
 }
 
 /// Make the window answer the shortcuts of `bind_keys`.
-pub fn key_actions(root: Stateful<gpui::Div>, cx: &Context<ExcelApp>) -> Stateful<gpui::Div> {
+pub fn key_actions(
+    root: Stateful<prism_bridge::Div>,
+    cx: &Context<ExcelApp>,
+) -> Stateful<prism_bridge::Div> {
     root.on_action(
         cx.listener(|app, _: &Spelling, window, cx| app.run_command(Cmd::Spelling, window, cx)),
     )

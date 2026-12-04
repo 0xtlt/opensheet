@@ -22,14 +22,14 @@ use crate::i18n::{t, t_ctx};
 use crate::ribbon::{launcher_group, rows};
 use crate::shell::Alert;
 use crate::theme::{self, c};
-use gpui::{
-    AnyElement, App, Context, Entity, KeyBinding, MouseButton, SharedString, Stateful, Window,
-    actions, div, prelude::*, px,
-};
 use opensheet_engine::Rect;
 use opensheet_engine::outline::{Axis, Group, OutlineError};
 use opensheet_engine::protect::Action;
 use opensheet_engine::workbook::Sheet;
+use prism_bridge::{
+    AnyElement, App, Context, Entity, KeyBinding, MouseButton, SharedString, Stateful, Window,
+    actions, div, prelude::*, px,
+};
 use std::ops::Range;
 
 pub struct Outline;
@@ -758,7 +758,7 @@ impl Feature for Outline {
 
 /// The Outline group of the Data tab (the last one: the caller takes its
 /// right border off).
-pub fn ribbon_group(app: &ExcelApp, cx: &mut Cx) -> gpui::Div {
+pub fn ribbon_group(app: &ExcelApp, cx: &mut Cx) -> prism_bridge::Div {
     let compact = crate::ribbon_fold::level() >= 3;
     let small = |id: &'static str, cmd: Cmd, cx: &mut Cx| -> AnyElement {
         if compact {
@@ -810,7 +810,10 @@ pub fn bind_keys(cx: &mut App) {
 }
 
 /// Make the window answer the shortcuts of `bind_keys`.
-pub fn key_actions(root: Stateful<gpui::Div>, cx: &Context<ExcelApp>) -> Stateful<gpui::Div> {
+pub fn key_actions(
+    root: Stateful<prism_bridge::Div>,
+    cx: &Context<ExcelApp>,
+) -> Stateful<prism_bridge::Div> {
     root.on_action(
         cx.listener(|app, _: &GroupSelection, window, cx| app.run_command(Cmd::Group, window, cx)),
     )
@@ -825,8 +828,8 @@ pub fn key_actions(root: Stateful<gpui::Div>, cx: &Context<ExcelApp>) -> Statefu
 #[cfg(test)]
 mod tests {
     use super::*;
-    use gpui::{Bounds, point, size};
     use opensheet_engine::{Locale, Workbook};
+    use prism_bridge::{Bounds, point, size};
 
     /// Rows 2-4 and 6-8 grouped under rows 5 and 9, all of them under row 10.
     fn nested() -> Workbook {

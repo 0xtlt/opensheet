@@ -7,7 +7,7 @@ use super::Cmd;
 use super::print::{PrintDialog, Used};
 use super::printer::{self, Sides, Tool};
 use crate::app::ExcelApp;
-use gpui::{Entity, Modifiers, TestAppContext, VisualTestContext, point, px};
+use prism_bridge::{Entity, Modifiers, TestAppContext, VisualTestContext, point, px};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
@@ -122,7 +122,7 @@ fn press_print(cx: &mut VisualTestContext) {
     redraw(cx);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_job_goes_to_the_printer_chosen(cx: &mut TestAppContext) {
     let tools = StandIns::new(true);
     let (app, cx) = open(cx);
@@ -200,7 +200,7 @@ fn a_job_goes_to_the_printer_chosen(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn without_a_printer_the_system_says_what_to_do(cx: &mut TestAppContext) {
     let tools = StandIns::new(false);
     let (app, cx) = open(cx);
@@ -229,7 +229,7 @@ fn without_a_printer_the_system_says_what_to_do(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_test_without_stand_ins_runs_no_command(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let screen = print_screen(&app, cx);

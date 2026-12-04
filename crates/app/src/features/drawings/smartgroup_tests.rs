@@ -3,8 +3,8 @@
 //! driven in GPUI's headless window on the real application.
 
 use super::*;
-use gpui::{Modifiers, TestAppContext, VisualTestContext, point};
 use opensheet_engine::smartart::{Layout, SmartArt};
+use prism_bridge::{Modifiers, TestAppContext, VisualTestContext, point};
 
 fn open(cx: &mut TestAppContext) -> (Entity<ExcelApp>, &mut VisualTestContext) {
     cx.update(crate::bind_keys);
@@ -79,7 +79,7 @@ fn shape_of_line(
     app: &Entity<ExcelApp>,
     cx: &mut VisualTestContext,
     line: usize,
-) -> gpui::Point<Pixels> {
+) -> prism_bridge::Point<Pixels> {
     app.update(cx, |app, _| {
         let layout = app.current_layout().unwrap();
         let pane = *paint::panes(&layout).last().unwrap();
@@ -100,7 +100,7 @@ fn shape_of_line(
     })
 }
 
-fn click(cx: &mut VisualTestContext, at: gpui::Point<Pixels>) {
+fn click(cx: &mut VisualTestContext, at: prism_bridge::Point<Pixels>) {
     cx.simulate_click(at, Modifiers::none());
     redraw(cx);
 }
@@ -112,7 +112,7 @@ fn click_line(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, line: usize) {
 
 // ------------------------------------------------- typing in a SmartArt shape
 
-#[gpui::test]
+#[prism_bridge::test]
 fn an_entry_is_typed_in_its_shape(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = graphic(
@@ -253,7 +253,7 @@ fn an_entry_is_typed_in_its_shape(cx: &mut TestAppContext) {
     assert_eq!(outlines[4], "Plan|Build and test everything twice|Ship");
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn keys_go_to_the_chosen_entry_of_a_graphic(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = graphic(
@@ -284,16 +284,16 @@ fn keys_go_to_the_chosen_entry_of_a_graphic(cx: &mut TestAppContext) {
     assert_eq!(undo_label(&app, cx).as_deref(), Some("Typing"));
     // A double click types at once.
     let sales = shape_of_line(&app, cx, 1);
-    cx.simulate_mouse_down(sales, gpui::MouseButton::Left, Modifiers::none());
-    cx.simulate_mouse_up(sales, gpui::MouseButton::Left, Modifiers::none());
-    cx.simulate_event(gpui::MouseDownEvent {
-        button: gpui::MouseButton::Left,
+    cx.simulate_mouse_down(sales, prism_bridge::MouseButton::Left, Modifiers::none());
+    cx.simulate_mouse_up(sales, prism_bridge::MouseButton::Left, Modifiers::none());
+    cx.simulate_event(prism_bridge::MouseDownEvent {
+        button: prism_bridge::MouseButton::Left,
         position: sales,
         modifiers: Modifiers::none(),
         click_count: 2,
         first_mouse: false,
     });
-    cx.simulate_mouse_up(sales, gpui::MouseButton::Left, Modifiers::none());
+    cx.simulate_mouse_up(sales, prism_bridge::MouseButton::Left, Modifiers::none());
     redraw(cx);
     assert_eq!(
         app.update(cx, |app, _| smartart::editing(app)),
@@ -350,7 +350,7 @@ fn format_of(
     art(app, cx, id).format(line).expect("the line")
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_format_tab_formats_the_chosen_shapes_of_a_graphic(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = graphic(
@@ -538,8 +538,8 @@ fn art_pieces(app: &ExcelApp, id: u32) -> Vec<opensheet_engine::smartart::Piece>
 
 // ------------------------------------------------------ one member of a group
 
-use gpui::{MouseButton as Button, Point};
 use opensheet_engine::drawing::Frame as Box4;
+use prism_bridge::{MouseButton as Button, Point};
 
 fn add(
     app: &Entity<ExcelApp>,
@@ -636,7 +636,7 @@ fn grouped(app: &Entity<ExcelApp>, cx: &mut VisualTestContext) -> (u32, [u32; 3]
     (group, [a, b, c])
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_member_of_a_group_is_selected_formatted_moved_and_resized(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let (group, [a, b, c]) = grouped(&app, cx);
@@ -733,7 +733,7 @@ fn a_member_of_a_group_is_selected_formatted_moved_and_resized(cx: &mut TestAppC
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_member_of_a_group_is_typed_in_and_deleted(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let (group, [a, b, c]) = grouped(&app, cx);
@@ -763,7 +763,7 @@ fn a_member_of_a_group_is_typed_in_and_deleted(cx: &mut TestAppContext) {
     let at = on_sheet(&app, cx, 280.0, 130.0);
     cx.simulate_mouse_down(at, Button::Left, Modifiers::none());
     cx.simulate_mouse_up(at, Button::Left, Modifiers::none());
-    cx.simulate_event(gpui::MouseDownEvent {
+    cx.simulate_event(prism_bridge::MouseDownEvent {
         button: Button::Left,
         position: at,
         modifiers: Modifiers::none(),

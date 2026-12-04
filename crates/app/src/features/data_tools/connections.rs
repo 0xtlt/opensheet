@@ -16,9 +16,9 @@ use crate::widgets::{
     self, Button, Checkbox, ListBox, NumberField, TabStrip, TextField, dialog, label, labeled,
     ok_cancel,
 };
-use gpui::{Context, Entity, PathPromptOptions, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::external::QueryProps;
 use opensheet_engine::text_columns::TextImport;
+use prism_bridge::{Context, Entity, PathPromptOptions, SharedString, Window, div, prelude::*, px};
 
 /// The queries of the workbook, as the dialogs name them.
 fn queries(app: &ExcelApp) -> Vec<QueryRef> {

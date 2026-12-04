@@ -21,11 +21,11 @@ use crate::text_input::{InputEvent, TextInput};
 use crate::theme::{self, c};
 use crate::view::icon;
 use crate::widgets::{self, Button, ListBox, Select};
-use gpui::{
+use opensheet_io::vba::{Macro, ModuleKind, Project, read_project};
+use prism_bridge::{
     AnyElement, Context, Entity, FontWeight, SharedString, Subscription, Window, div, prelude::*,
     px,
 };
-use opensheet_io::vba::{Macro, ModuleKind, Project, read_project};
 use std::path::Path;
 use std::rc::Rc;
 
@@ -196,7 +196,7 @@ impl MacroDialog {
     }
 
     /// The macro whose name is in the box.
-    pub(crate) fn selected(&self, cx: &gpui::App) -> Option<usize> {
+    pub(crate) fn selected(&self, cx: &prism_bridge::App) -> Option<usize> {
         let typed = self.name.read(cx).text().trim().to_lowercase();
         self.macros
             .iter()

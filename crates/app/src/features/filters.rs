@@ -25,7 +25,6 @@ use crate::grid::Draw;
 use crate::i18n::{self, t};
 use crate::shell::Alert;
 use crate::theme::{self, c};
-use gpui::{CursorStyle, MouseButton, Pixels, Point, Window, px};
 use opensheet_engine::filter::{
     AutoFilter, ColorFilter, ColumnKind, Comparison, Condition, Criteria, DynamicFilter,
     FilterButton, FilterScope, ValueFilter,
@@ -34,6 +33,7 @@ use opensheet_engine::format::{self, FormatKind};
 use opensheet_engine::ops::{SortError, SortLevel, SortOn, SortSpec};
 use opensheet_engine::refs::col_to_letters;
 use opensheet_engine::{Color, Locale, Rect, Value, Workbook};
+use prism_bridge::{CursorStyle, MouseButton, Pixels, Point, Window, px};
 use std::cell::Cell;
 use std::collections::HashMap;
 use std::ops::RangeInclusive;

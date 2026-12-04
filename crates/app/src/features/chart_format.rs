@@ -20,14 +20,14 @@ use crate::text_input::{InputEvent, TextInput};
 use crate::theme::{self, c};
 use crate::widgets::{ColorGrid, TextField};
 use fields::{Field, fill_of, line_of, line_of_mut, set_fill};
-use gpui::{
-    AnyElement, Context, Entity, Focusable, Render, Subscription, WeakEntity, Window, div,
-    prelude::*, px,
-};
 use opensheet_engine::chart::{Chart, Fill};
 use opensheet_engine::chart_layout::ChartElement;
 use opensheet_engine::drawing::{Effects, Glow, ShadowPreset};
 use opensheet_engine::style::Color;
+use prism_bridge::{
+    AnyElement, Context, Entity, Focusable, Render, Subscription, WeakEntity, Window, div,
+    prelude::*, px,
+};
 
 pub struct ChartFormat;
 

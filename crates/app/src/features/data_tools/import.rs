@@ -17,11 +17,11 @@ use crate::i18n::t;
 use crate::shell::{Alert, Modal, RefStyle};
 use crate::text_input::TextInput;
 use crate::widgets::{RadioGroup, RefEdit, dialog, label, ok_cancel};
-use gpui::{Context, Entity, PathPromptOptions, Task, Window, div, prelude::*, px};
 use opensheet_engine::Rect;
 use opensheet_engine::external::{SourceTable, WebQuery, pick};
 use opensheet_engine::protect::Action;
 use opensheet_engine::text_columns::{TextColumnsError, TextImport};
+use prism_bridge::{Context, Entity, PathPromptOptions, Task, Window, div, prelude::*, px};
 use std::path::Path;
 
 fn import_label() -> &'static str {

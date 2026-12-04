@@ -7,16 +7,16 @@ use super::picture;
 use super::text::TextLook;
 use crate::grid::{Draw, FontResolver, GridLayout, Layer, pt_to_px};
 use crate::theme::{c, engine_color};
-use gpui::{
-    Bounds, Font, FontStyle, FontWeight, Hsla, IntoElement, PathBuilder, Pixels, Point,
-    WindowTextSystem, WrappedLine, canvas, point, prelude::*, px, size,
-};
 use opensheet_engine::Sheet;
 use opensheet_engine::drawing::{
     Drawing, DrawingKind, Effects, Frame, LineEnd, Outline, Picture, PictureAdjust, Shape,
     ShapePreset, ShapeTool, TEXT_MARGIN,
 };
 use opensheet_engine::style::Underline;
+use prism_bridge::{
+    Bounds, Font, FontStyle, FontWeight, Hsla, IntoElement, PathBuilder, Pixels, Point,
+    WindowTextSystem, WrappedLine, canvas, point, prelude::*, px, size,
+};
 
 /// Colour of the selection frame and of the handles (as `objects.rs`).
 const HANDLE: u32 = 0x8A8A8A;
@@ -456,9 +456,9 @@ fn draw_turned_text(
             bold,
         );
         let left = match look.align() {
-            gpui::TextAlign::Left => x0,
-            gpui::TextAlign::Center => (x0 + x1 - width) / 2.0,
-            gpui::TextAlign::Right => x1 - width,
+            prism_bridge::TextAlign::Left => x0,
+            prism_bridge::TextAlign::Center => (x0 + x1 - width) / 2.0,
+            prism_bridge::TextAlign::Right => x1 - width,
         };
         let y = top + i as f32 * line_height + (line_height - height) / 2.0;
         out.push(Draw::Turned {

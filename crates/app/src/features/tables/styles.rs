@@ -8,12 +8,12 @@ use crate::features::{Command, Cx};
 use crate::i18n::{t, t_ctx};
 use crate::theme::{self, c};
 use crate::widgets::{Sketch, icon, preview, tooltip};
-use gpui::{
+use opensheet_engine::style::Border;
+use opensheet_engine::table::{TableLook, TableStyle, builtin_table_styles};
+use prism_bridge::{
     AnyElement, App, Bounds, ClickEvent, Context, Div, MouseDownEvent, Pixels, Stateful,
     WeakEntity, Window, div, point, prelude::*, px,
 };
-use opensheet_engine::style::Border;
-use opensheet_engine::table::{TableLook, TableStyle, builtin_table_styles};
 use std::cell::Cell;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
@@ -259,7 +259,7 @@ fn thumb(
     let ring = if current {
         c(theme::ACCENT)
     } else {
-        gpui::transparent_black()
+        prism_bridge::transparent_black()
     };
     div()
         .id(("table-style", index))
@@ -351,7 +351,7 @@ impl Render for Gallery {
                     .items_center()
                     .bg(c(theme::CHROME_BG))
                     .text_size(px(11.5))
-                    .font_weight(gpui::FontWeight::SEMIBOLD)
+                    .font_weight(prism_bridge::FontWeight::SEMIBOLD)
                     .text_color(c(theme::TEXT_MUTED))
                     .child(family.heading())
                     .into_any_element(),

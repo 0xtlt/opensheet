@@ -23,10 +23,6 @@ use crate::shell::{Alert, Modal};
 use crate::text_input::{InputEvent, TextInput};
 use crate::theme::{self, c, ca};
 use crate::widgets::{self, Checkbox, NumberField, dialog, labeled, ok_cancel};
-use gpui::{
-    AnyElement, Context, CursorStyle, Entity, Focusable, Font, FontStyle, FontWeight, Hsla,
-    MouseButton, PathPromptOptions, Render, Subscription, Window, div, prelude::*, px,
-};
 use opensheet_engine::datetime;
 use opensheet_engine::drawing::image_info;
 use opensheet_engine::page::{
@@ -37,6 +33,10 @@ use opensheet_engine::page::{
 use opensheet_engine::refs::{MAX_COLS, MAX_ROWS, col_to_letters};
 use opensheet_engine::{Locale, Rect};
 use opensheet_print::FontDb;
+use prism_bridge::{
+    AnyElement, Context, CursorStyle, Entity, Focusable, Font, FontStyle, FontWeight, Hsla,
+    MouseButton, PathPromptOptions, Render, Subscription, Window, div, prelude::*, px,
+};
 use std::rc::Rc;
 use std::sync::Arc;
 
@@ -1002,7 +1002,7 @@ fn paint_section(
     } else {
         1.0
     };
-    let mut laid: Vec<(Vec<(gpui::ShapedLine, f32)>, f32)> = Vec::new();
+    let mut laid: Vec<(Vec<(prism_bridge::ShapedLine, f32)>, f32)> = Vec::new();
     for line in lines(expand(source, context)) {
         let mut pieces = Vec::new();
         let mut height = 0.0f32;

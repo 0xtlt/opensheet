@@ -7,17 +7,17 @@
 use crate::grid::{Draw, FontResolver, GridLayout, Layer};
 use crate::i18n::t;
 use crate::theme::{c, ca};
-use gpui::{
-    BorderStyle, Bounds, Font, FontStyle, FontWeight, Hsla, IntoElement, PathBuilder, Pixels,
-    Point, ShapedLine, SharedString, Styled, TextRun, UnderlineStyle, WindowTextSystem, canvas,
-    fill, point, px, quad, size,
-};
 use opensheet_engine::chart::{Chart, ChartData};
 use opensheet_engine::chart_layout::{
     ChartLayout, Ink, Labels, LayoutOptions, Outline, Prim, Seg, Stroke, TextAnchor, TextMeasure,
     layout_chart_elements, line_height,
 };
 use opensheet_engine::{Color, Locale};
+use prism_bridge::{
+    BorderStyle, Bounds, Font, FontStyle, FontWeight, Hsla, IntoElement, PathBuilder, Pixels,
+    Point, ShapedLine, SharedString, Styled, TextRun, UnderlineStyle, WindowTextSystem, canvas,
+    fill, point, px, quad, size,
+};
 use std::rc::Rc;
 use std::sync::Arc;
 
@@ -212,7 +212,7 @@ impl Shaper<'_> {
     /// The asset path of a line of text, and the box it fills (width,
     /// height), for text that is drawn turned.
     fn turned(&self, text: &str, size: f32, look: Look) -> (SharedString, f32, f32) {
-        let w = f32::from(self.shape(text, size, gpui::black(), look).width).ceil() + 2.0;
+        let w = f32::from(self.shape(text, size, prism_bridge::black(), look).width).ceil() + 2.0;
         let h = line_height(size);
         let font_id = self.ts.resolve_font(&self.font(look));
         let (ascent, descent) = (
@@ -256,7 +256,7 @@ impl TextMeasure for Shaper<'_> {
             underline: false,
             family,
         };
-        f32::from(self.shape(text, size, gpui::black(), look).width)
+        f32::from(self.shape(text, size, prism_bridge::black(), look).width)
     }
 }
 
@@ -342,7 +342,7 @@ impl Converter<'_> {
                         self.items.push(Draw::Quad(quad(
                             bounds,
                             px(0.),
-                            inside.map_or(gpui::transparent_black(), ink),
+                            inside.map_or(prism_bridge::transparent_black(), ink),
                             px(stroke.width.max(1.0).round()),
                             ink(stroke.ink),
                             BorderStyle::Solid,
@@ -553,7 +553,7 @@ pub fn outline_draws(outline: &Outline, origin: Point<Pixels>, ts: &WindowTextSy
                 (b[3] - b[1]).round(),
             ),
             px(0.),
-            gpui::transparent_black(),
+            prism_bridge::transparent_black(),
             px(1.),
             c(frame.value()),
             BorderStyle::Solid,
@@ -635,15 +635,15 @@ pub fn paint_turned(
     pivot: Point<Pixels>,
     turn: f32,
     color: Hsla,
-    window: &mut gpui::Window,
-    cx: &gpui::App,
+    window: &mut prism_bridge::Window,
+    cx: &prism_bridge::App,
 ) {
     let scale = window.scale_factor();
     let centre = point(pivot.x.scale(scale), pivot.y.scale(scale));
     let back = point(-pivot.x, -pivot.y);
-    let matrix = gpui::TransformationMatrix::unit()
+    let matrix = prism_bridge::TransformationMatrix::unit()
         .translate(centre)
-        .rotate(gpui::radians(turn))
+        .rotate(prism_bridge::radians(turn))
         .translate(point(back.x.scale(scale), back.y.scale(scale)));
     let _ = window.paint_svg(bounds, path, matrix, color, cx);
 }

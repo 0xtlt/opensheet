@@ -16,11 +16,11 @@ use crate::text_input::TextInput;
 use crate::theme::{self, c};
 use crate::view::{icon, tooltip};
 use crate::widgets::{self, Button};
-use gpui::{
+use opensheet_script::{ErrorKind, LogLevel, Script, ScriptError};
+use prism_bridge::{
     AnyElement, App, Context, Entity, Focusable, FontWeight, PathPromptOptions, SharedString,
     Subscription, Task, WeakEntity, Window, div, prelude::*, px,
 };
-use opensheet_script::{ErrorKind, LogLevel, Script, ScriptError};
 use std::cell::RefCell;
 use std::time::Duration;
 
@@ -787,7 +787,7 @@ impl CodeEditorPane {
             .as_ref()
             .and_then(|recorder| recorder.actions.get(index))
         {
-            cx.write_to_clipboard(gpui::ClipboardItem::new_string(action.code()));
+            cx.write_to_clipboard(prism_bridge::ClipboardItem::new_string(action.code()));
         }
     }
 
@@ -982,7 +982,7 @@ impl CodeEditorPane {
             .into_any_element()
     }
 
-    fn heading(text: &'static str) -> gpui::Div {
+    fn heading(text: &'static str) -> prism_bridge::Div {
         div()
             .px(px(12.))
             .pt(px(10.))
@@ -1437,7 +1437,7 @@ impl CodeEditorPane {
                 .border_color(if on {
                     c(theme::ACCENT)
                 } else {
-                    gpui::transparent_black()
+                    prism_bridge::transparent_black()
                 })
                 .when(on, |d| d.font_weight(FontWeight::SEMIBOLD))
                 .when(!on, |d| {

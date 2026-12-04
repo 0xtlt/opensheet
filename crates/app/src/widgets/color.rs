@@ -10,11 +10,11 @@ use crate::i18n::t;
 use crate::shell::Modal;
 use crate::text_input::{InputEvent, TextInput};
 use crate::theme::{self, c};
-use gpui::{
+use opensheet_engine::style::Color;
+use prism_bridge::{
     AnyElement, App, Context, ElementId, Entity, FontWeight, IntoElement, KeyDownEvent, RenderOnce,
     SharedString, WeakEntity, Window, anchored, deferred, div, prelude::*, px, relative,
 };
-use opensheet_engine::style::Color;
 use std::rc::Rc;
 use std::time::Instant;
 

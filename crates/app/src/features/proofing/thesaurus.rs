@@ -13,11 +13,11 @@ use crate::i18n::t;
 use crate::text_input::{InputEvent, TextInput};
 use crate::theme::{self, c};
 use crate::widgets::{self, Button, TextField};
-use gpui::{
+use opensheet_engine::Rect;
+use prism_bridge::{
     ClipboardItem, Context, Entity, MouseButton, MouseDownEvent, ScrollHandle, SharedString,
     Subscription, WeakEntity, Window, div, prelude::*, px,
 };
-use opensheet_engine::Rect;
 
 pub(super) const PANE: &str = "proofing-thesaurus";
 
@@ -180,7 +180,12 @@ impl ThesaurusPane {
     }
 
     /// One word of a list: a press chooses it, a second one looks it up.
-    fn word_row(&self, id: usize, word: &str, cx: &mut Context<Self>) -> gpui::Stateful<gpui::Div> {
+    fn word_row(
+        &self,
+        id: usize,
+        word: &str,
+        cx: &mut Context<Self>,
+    ) -> prism_bridge::Stateful<prism_bridge::Div> {
         let chosen = self.chosen.as_deref() == Some(word);
         let text = word.to_string();
         div()
@@ -205,7 +210,7 @@ impl ThesaurusPane {
             )
     }
 
-    fn results(&self, cx: &mut Context<Self>) -> Vec<gpui::AnyElement> {
+    fn results(&self, cx: &mut Context<Self>) -> Vec<prism_bridge::AnyElement> {
         let muted = |text: String| {
             div()
                 .px(px(4.))
@@ -247,7 +252,7 @@ impl ThesaurusPane {
                         div()
                             .px(px(4.))
                             .pt(px(6.))
-                            .font_weight(gpui::FontWeight::SEMIBOLD)
+                            .font_weight(prism_bridge::FontWeight::SEMIBOLD)
                             .child(heading(sense))
                             .into_any_element(),
                     );

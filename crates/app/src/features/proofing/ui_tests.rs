@@ -10,7 +10,6 @@ use super::translate::{self, State, TranslatePane, TranslateUi};
 use super::*;
 use crate::features::preferences::settings;
 use crate::features::{self, drawings};
-use gpui::{Entity, Modifiers, TestAppContext, VisualTestContext, point, px};
 use opensheet_engine::chart::{Chart, ChartKind, ChartTitle};
 use opensheet_engine::drawing::{Frame, ShapeTool};
 use opensheet_engine::hyperlink::Hyperlink;
@@ -19,6 +18,7 @@ use opensheet_engine::protect::SheetProtection;
 use opensheet_engine::style::Color;
 use opensheet_engine::table::TableOption;
 use opensheet_engine::{Rect, Value, Workbook};
+use prism_bridge::{Entity, Modifiers, TestAppContext, VisualTestContext, point, px};
 use std::rc::Rc;
 use std::sync::Arc;
 use std::time::Duration;
@@ -123,14 +123,18 @@ fn dialog(app: &Entity<ExcelApp>, cx: &mut VisualTestContext) -> Entity<Spelling
 fn press(
     app: &Entity<ExcelApp>,
     cx: &mut VisualTestContext,
-    f: impl FnOnce(&mut SpellingDialog, &mut gpui::Window, &mut gpui::Context<SpellingDialog>),
+    f: impl FnOnce(
+        &mut SpellingDialog,
+        &mut prism_bridge::Window,
+        &mut prism_bridge::Context<SpellingDialog>,
+    ),
 ) {
     let dialog = dialog(app, cx);
     dialog.update_in(cx, f);
     redraw(cx);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn f7_checks_the_sheet_word_by_word(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let words = use_checker(&app, cx);
@@ -217,7 +221,7 @@ fn f7_checks_the_sheet_word_by_word(cx: &mut TestAppContext) {
     assert_eq!(text(&app, cx, 0, 0), "The catt sat");
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_sheet_without_mistakes_is_said_to_be_good(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     use_checker(&app, cx);
@@ -236,7 +240,7 @@ fn a_sheet_without_mistakes_is_said_to_be_good(cx: &mut TestAppContext) {
     assert_eq!(modals(&app, cx), 0);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_check_goes_on_from_the_top_when_asked(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     use_checker(&app, cx);
@@ -281,7 +285,7 @@ fn the_check_goes_on_from_the_top_when_asked(cx: &mut TestAppContext) {
     assert_eq!(modals(&app, cx), 0);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_selection_is_all_that_is_checked(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     use_checker(&app, cx);
@@ -314,7 +318,7 @@ fn a_selection_is_all_that_is_checked(cx: &mut TestAppContext) {
     assert_eq!(column, vec!["catt", "the", "cat", "teh"]);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn notes_comments_shapes_titles_and_headers_are_checked(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     use_checker(&app, cx);
@@ -407,7 +411,7 @@ fn notes_comments_shapes_titles_and_headers_are_checked(cx: &mut TestAppContext)
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn undo_last_takes_answers_back(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let words = use_checker(&app, cx);
@@ -464,7 +468,7 @@ fn undo_last_takes_answers_back(cx: &mut TestAppContext) {
     assert_eq!(modals(&app, cx), 0);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn undo_last_unlearns_and_unignores(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let words = use_checker(&app, cx);
@@ -499,7 +503,7 @@ fn undo_last_unlearns_and_unignores(cx: &mut TestAppContext) {
     assert_eq!(modals(&app, cx), 0);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_protected_sheet_refuses_corrections(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     use_checker(&app, cx);
@@ -548,7 +552,7 @@ fn a_protected_sheet_refuses_corrections(cx: &mut TestAppContext) {
     assert_eq!(cells, ["catt", "catt", "cat"].map(str::to_string));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_dictionary_language_is_chosen_and_kept(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     use_checker(&app, cx);
@@ -582,7 +586,7 @@ fn the_dictionary_language_is_chosen_and_kept(cx: &mut TestAppContext) {
     assert_eq!(language(&app, cx), "fr");
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_cell_being_typed_is_stored_before_the_check(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     use_checker(&app, cx);
@@ -641,7 +645,7 @@ fn thesaurus_pane(app: &Entity<ExcelApp>, cx: &mut VisualTestContext) -> Entity<
     })
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn shift_f7_lists_the_synonyms_of_the_cell(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     app.update(cx, |app, _| {
@@ -690,10 +694,10 @@ fn shift_f7_lists_the_synonyms_of_the_cell(cx: &mut TestAppContext) {
         .debug_bounds("thesaurus-word-0")
         .expect("the first synonym")
         .center();
-    cx.simulate_mouse_down(cheerful, gpui::MouseButton::Left, Modifiers::none());
-    cx.simulate_mouse_up(cheerful, gpui::MouseButton::Left, Modifiers::none());
-    cx.simulate_event(gpui::MouseDownEvent {
-        button: gpui::MouseButton::Left,
+    cx.simulate_mouse_down(cheerful, prism_bridge::MouseButton::Left, Modifiers::none());
+    cx.simulate_mouse_up(cheerful, prism_bridge::MouseButton::Left, Modifiers::none());
+    cx.simulate_event(prism_bridge::MouseDownEvent {
+        button: prism_bridge::MouseButton::Left,
         position: cheerful,
         modifiers: Modifiers::none(),
         click_count: 2,
@@ -719,7 +723,7 @@ fn shift_f7_lists_the_synonyms_of_the_cell(cx: &mut TestAppContext) {
     assert_eq!(pane.update(cx, |pane, _| pane.word.clone()), "cheerful");
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_thesaurus_says_when_the_mac_has_none(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -758,7 +762,7 @@ fn translated(text: &str, source: &str) -> State {
     })
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_translator_translates_the_selected_cell(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     app.update(cx, |app, _| {
@@ -832,7 +836,7 @@ fn the_translator_translates_the_selected_cell(cx: &mut TestAppContext) {
     assert_eq!(state(cx).2, translated("[fr] TYPED", "de"));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_translator_opens_and_explains_when_macos_cannot_translate(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     edit(&app, cx, |wb| {
@@ -996,7 +1000,7 @@ fn act(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, action: Action) {
     redraw(cx);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_checker_lists_what_excel_lists(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     // An empty workbook is good to go, whatever its sheet is called.
@@ -1039,7 +1043,7 @@ fn the_checker_lists_what_excel_lists(cx: &mut TestAppContext) {
     crate::i18n::set_lang(crate::i18n::Lang::En);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_accessibility_pane_shows_and_fixes(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let mut bare = 0;
@@ -1156,7 +1160,7 @@ fn the_accessibility_pane_shows_and_fixes(cx: &mut TestAppContext) {
     assert_eq!(status(&app, cx), "Accessibility: Investigate");
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_ribbon_command_opens_the_pane_and_protection_holds(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let mut bare = 0;

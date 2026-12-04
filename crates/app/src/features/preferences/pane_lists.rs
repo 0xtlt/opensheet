@@ -13,8 +13,8 @@ use crate::i18n::t;
 use crate::shell::Alert;
 use crate::theme::{self, c};
 use crate::widgets::{Button, ListBox, ROW_H, RefEdit, label};
-use gpui::{AnyElement, Context, SharedString, div, prelude::*, px};
 use opensheet_engine::{Rect, Value, Workbook};
+use prism_bridge::{AnyElement, Context, SharedString, div, prelude::*, px};
 
 /// A list with more characters than this is cut, as Excel cuts it.
 const MAX_CHARS: usize = 255;

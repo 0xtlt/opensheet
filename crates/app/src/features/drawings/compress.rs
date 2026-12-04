@@ -11,8 +11,8 @@ use crate::features::{Command, Cx};
 use crate::i18n::t;
 use crate::shell::Modal;
 use crate::widgets::{Checkbox, RadioGroup, Select, dialog, labeled, ok_cancel};
-use gpui::{Context, Window, div, prelude::*, px};
 use opensheet_engine::drawing::{Drawing, DrawingKind, ImageFormat, Picture, image_info};
+use prism_bridge::{Context, Window, div, prelude::*, px};
 
 /// The choices of "Picture Quality": pixels to the inch, or the image
 /// as it is.

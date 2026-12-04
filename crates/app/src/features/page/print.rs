@@ -13,13 +13,13 @@ use crate::shell::{Alert, Modal};
 use crate::text_input::TextInput;
 use crate::theme::{self, c, ca};
 use crate::widgets::{self, Button, Checkbox, NumberField, ScrollArea, Select, dialog, label};
-use gpui::{
-    AnyElement, App, Bounds, Context, Entity, FontWeight, Pixels, Render, SharedString, Window,
-    canvas, div, fill, point, prelude::*, px, size,
-};
 use opensheet_engine::page::{MarginPreset, Margins, Orientation, PageSetup, PaperSize};
 use opensheet_engine::{Locale, Rect};
 use opensheet_print::{PrintJob, PrintPlan, PrintWhat, plan, print_pdf, render_page};
+use prism_bridge::{
+    AnyElement, App, Bounds, Context, Entity, FontWeight, Pixels, Render, SharedString, Window,
+    canvas, div, fill, point, prelude::*, px, size,
+};
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::rc::Rc;

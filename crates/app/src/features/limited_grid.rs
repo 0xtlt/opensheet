@@ -16,8 +16,8 @@ use crate::app::ExcelApp;
 use crate::grid::GridLayout;
 use crate::i18n::t;
 use crate::theme::{self, c};
-use gpui::{CursorStyle, Window};
 use opensheet_engine::{MAX_COLS, MAX_ROWS};
+use prism_bridge::{CursorStyle, Window};
 use std::collections::HashMap;
 
 pub struct LimitedGrid;

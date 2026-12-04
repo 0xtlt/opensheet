@@ -24,8 +24,8 @@ use super::{CellEdit, Command, Cx, Feature, Intent};
 use crate::app::{ExcelApp, MenuEntry};
 use crate::i18n::t;
 use crate::shell::Alert;
-use gpui::{App, Context, KeyBinding, SharedString, Stateful, Window, actions, prelude::*};
 use opensheet_engine::Rect;
+use prism_bridge::{App, Context, KeyBinding, SharedString, Stateful, Window, actions, prelude::*};
 
 pub struct DataTools;
 
@@ -180,7 +180,7 @@ impl Feature for DataTools {
         _: &crate::grid::GridLayout,
         window: &mut Window,
         cx: &mut Cx,
-    ) -> Vec<gpui::AnyElement> {
+    ) -> Vec<prism_bridge::AnyElement> {
         import::watch(app, window, cx);
         Vec::new()
     }
@@ -202,7 +202,10 @@ pub fn bind_keys(cx: &mut App) {
 }
 
 /// Make the window answer the shortcuts of `bind_keys`.
-pub fn key_actions(root: Stateful<gpui::Div>, cx: &Context<ExcelApp>) -> Stateful<gpui::Div> {
+pub fn key_actions(
+    root: Stateful<prism_bridge::Div>,
+    cx: &Context<ExcelApp>,
+) -> Stateful<prism_bridge::Div> {
     root.on_action(
         cx.listener(|app, _: &FlashFill, window, cx| app.run_command(Cmd::FlashFill, window, cx)),
     )
