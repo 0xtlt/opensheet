@@ -8,7 +8,7 @@
 
 use super::docs::Line;
 use crate::i18n::t;
-use gpui::{App, KeyBindingContextPredicate, Keystroke};
+use prism_bridge::{App, KeyBindingContextPredicate, Keystroke};
 
 /// Where a binding must apply to be listed.
 const CONTEXTS: [&str; 2] = ["Grid", "Workbook"];

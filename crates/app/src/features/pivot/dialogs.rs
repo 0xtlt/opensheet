@@ -14,12 +14,12 @@ use crate::widgets::{
     self, Button, Checkbox, GroupBox, ListBox, NumberField, RadioGroup, Select, TabStrip,
     TextField, dialog, label, labeled,
 };
-use gpui::{AnyElement, Context, Entity, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::pivot::{
     Aggregation, BaseItem, FieldLayout, GroupBy, GroupKind, PivotError, PivotTable, Subtotals,
     data_field_name,
 };
 use opensheet_engine::{Locale, Value};
+use prism_bridge::{AnyElement, Context, Entity, SharedString, Window, div, prelude::*, px};
 use std::sync::Arc;
 
 /// "Field Settings" of the ribbon: the settings of the field under the
@@ -40,7 +40,7 @@ pub(super) fn open_settings(app: &mut ExcelApp, window: &mut Window, cx: &mut Cx
 fn footer(
     modal: &Modal,
     left: impl IntoElement,
-    ok: impl Fn(&(), &mut Window, &mut gpui::App) + 'static,
+    ok: impl Fn(&(), &mut Window, &mut prism_bridge::App) + 'static,
 ) -> impl IntoElement {
     let modal = modal.clone();
     div()
@@ -311,7 +311,7 @@ impl ValueSettings {
             .flex()
             .flex_col()
             .gap(px(6.))
-            .child(label(t("Summarize value field by", "Résumer le champ de valeurs par")).font_weight(gpui::FontWeight::SEMIBOLD))
+            .child(label(t("Summarize value field by", "Résumer le champ de valeurs par")).font_weight(prism_bridge::FontWeight::SEMIBOLD))
             .child(div().line_height(px(17.)).child(t(
                 "Choose the type of calculation that you want to use to summarize data from the selected field",
                 "Choisissez le type de calcul à utiliser pour synthétiser les données du champ sélectionné.",
@@ -361,7 +361,7 @@ impl ValueSettings {
             .gap(px(6.))
             .child(
                 label(t("Show values as", "Afficher les valeurs"))
-                    .font_weight(gpui::FontWeight::SEMIBOLD),
+                    .font_weight(prism_bridge::FontWeight::SEMIBOLD),
             )
             .child(Select::new("kind", kinds, selected).width(396.0).on_change(
                 cx.listener(|this, ix: &usize, _, cx| this.pick_kind(ShowKind::ALL[*ix], cx)),

@@ -3,11 +3,11 @@
 //! to the screen.
 
 use crate::theme::ca;
-use gpui::{
+use opensheet_print::{Image, Op, Paint, Path, Scene, Segment};
+use prism_bridge::{
     App, Bounds, ContentMask, Corners, Font, FontStyle, FontWeight, Hsla, ImageFormat, PathBuilder,
     Pixels, Point, RenderImage, SharedString, TextRun, Window, fill, point, px, size,
 };
-use opensheet_print::{Image, Op, Paint, Path, Scene, Segment};
 use std::sync::Arc;
 
 /// A page ready to be painted: its images are decoded once, not at every
@@ -37,17 +37,19 @@ pub(crate) fn prepare(scene: Scene, cx: &App) -> Prepared {
 }
 
 /// An image of a page as a file GPUI can decode.
-fn screen_image(image: &Image) -> gpui::Image {
+fn screen_image(image: &Image) -> prism_bridge::Image {
     match &image.pixels {
         opensheet_print::Pixels::Jpeg(bytes) => {
-            gpui::Image::from_bytes(ImageFormat::Jpeg, bytes.clone())
+            prism_bridge::Image::from_bytes(ImageFormat::Jpeg, bytes.clone())
         }
-        opensheet_print::Pixels::Rgb(data) => {
-            gpui::Image::from_bytes(ImageFormat::Png, png(image.width, image.height, 3, data))
-        }
-        opensheet_print::Pixels::Rgba(data) => {
-            gpui::Image::from_bytes(ImageFormat::Png, png(image.width, image.height, 4, data))
-        }
+        opensheet_print::Pixels::Rgb(data) => prism_bridge::Image::from_bytes(
+            ImageFormat::Png,
+            png(image.width, image.height, 3, data),
+        ),
+        opensheet_print::Pixels::Rgba(data) => prism_bridge::Image::from_bytes(
+            ImageFormat::Png,
+            png(image.width, image.height, 4, data),
+        ),
     }
 }
 

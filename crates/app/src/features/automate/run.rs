@@ -16,10 +16,10 @@
 use crate::app::ExcelApp;
 use crate::features::Cx;
 use crate::i18n::t;
-use gpui::Window;
 use opensheet_engine::protect::Action;
 use opensheet_engine::{Rect, Workbook};
 use opensheet_script::{Context, ErrorKind, LogLevel, Outcome, ScriptError};
+use prism_bridge::Window;
 use std::cell::RefCell;
 use std::sync::Arc;
 
@@ -326,7 +326,7 @@ pub(crate) fn refit(
     wb: &mut Workbook,
     outcome: &Outcome,
     fonts: &crate::grid::FontResolver,
-    ts: &gpui::WindowTextSystem,
+    ts: &prism_bridge::WindowTextSystem,
 ) {
     for fit in outcome.autofit.iter().filter(|fit| fit.columns) {
         let Some(sheet) = wb.sheets.get(fit.sheet) else {

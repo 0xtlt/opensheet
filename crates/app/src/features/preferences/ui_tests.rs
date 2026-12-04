@@ -3,8 +3,8 @@
 
 use super::window::{Pane, PreferencesWindow};
 use super::*;
-use gpui::{Entity, Modifiers, TestAppContext, VisualTestContext, point, px};
 use opensheet_engine::{IterativeCalc, Value};
+use prism_bridge::{Entity, Modifiers, TestAppContext, VisualTestContext, point, px};
 
 fn open(cx: &mut TestAppContext) -> (Entity<ExcelApp>, &mut VisualTestContext) {
     cx.update(crate::bind_keys);
@@ -42,7 +42,7 @@ fn value(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, cell: (u32, u32)) -
     app.update(cx, |app, _| app.wb.value_at(0, cell.0, cell.1))
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_shortcut_opens_the_page_of_panes(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     cx.simulate_keystrokes("cmd-,");
@@ -54,7 +54,7 @@ fn the_shortcut_opens_the_page_of_panes(cx: &mut TestAppContext) {
     assert_eq!(app.update(cx, |app, _| app.modals.len()), 0);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn iterative_calculation_is_turned_on_in_the_calculation_pane(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     // A1 adds one to itself: a circular reference, shown as 0.
@@ -104,7 +104,7 @@ fn iterative_calculation_is_turned_on_in_the_calculation_pane(cx: &mut TestAppCo
     assert_eq!(value(&app, cx, (0, 2)), Value::Number(12.0));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_edit_pane_changes_what_return_does(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     type_in(&app, cx, (0, 0), "1");
@@ -143,7 +143,7 @@ fn the_edit_pane_changes_what_return_does(cx: &mut TestAppContext) {
     assert_eq!(value(&app, cx, (2, 0)), Value::Empty);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_general_pane_names_the_user_and_shapes_new_workbooks(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let view = pane(&app, cx, Pane::General);
@@ -172,7 +172,7 @@ fn the_general_pane_names_the_user_and_shapes_new_workbooks(cx: &mut TestAppCont
     assert_eq!(wb.sheets.len(), 4);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn sheet_tabs_and_error_corners_follow_their_boxes(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     type_in(&app, cx, (0, 0), "=1/0");
@@ -201,7 +201,7 @@ fn sheet_tabs_and_error_corners_follow_their_boxes(cx: &mut TestAppContext) {
     assert!(!shows_sheet_tabs());
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_general_pane_names_the_folder_of_the_scripts(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let usual = crate::features::automate::scripts_folder();
@@ -238,7 +238,7 @@ fn editor_text(app: &Entity<ExcelApp>, cx: &mut VisualTestContext) -> String {
     app.update(cx, |app, cx| app.edit_text(cx))
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn what_is_typed_is_corrected_at_the_end_of_each_word(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     // In the cell editor, as the words end.
@@ -270,7 +270,7 @@ fn what_is_typed_is_corrected_at_the_end_of_each_word(cx: &mut TestAppContext) {
     assert_eq!(text(&app, cx, (2, 0)), "receive");
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn undo_while_typing_takes_a_correction_back(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     begin(&app, cx, (0, 0), "see teh ");
@@ -295,7 +295,7 @@ fn undo_while_typing_takes_a_correction_back(cx: &mut TestAppContext) {
     assert_eq!(text(&app, cx, (2, 0)), "the and");
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_autocorrect_pane_switches_each_correction(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let view = pane(&app, cx, Pane::AutoCorrect);
@@ -361,7 +361,7 @@ fn the_autocorrect_pane_switches_each_correction(cx: &mut TestAppContext) {
     assert_eq!(text(&app, cx, (3, 0)), "www.example.com");
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_corrected_header_renames_its_table_column(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     for (cell, typed) in [
@@ -391,7 +391,7 @@ fn column(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, col: u32, rows: u3
     (0..rows).map(|row| text(app, cx, (row, col))).collect()
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_lists_of_the_user_drive_the_fill_handle_and_the_sort_dialog(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let view = pane(&app, cx, Pane::CustomLists);
@@ -473,7 +473,7 @@ fn the_lists_of_the_user_drive_the_fill_handle_and_the_sort_dialog(cx: &mut Test
     assert_eq!(app.update(cx, |app, _| app.wb.custom_lists().len()), 4);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn lists_are_imported_from_cells(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     for (row, typed) in ["Low", "Medium", "12", "High", "Low"].iter().enumerate() {
@@ -518,7 +518,7 @@ fn lists_are_imported_from_cells(cx: &mut TestAppContext) {
     assert_eq!(settings::get().custom_lists.len(), 1);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_tables_pane_stops_tables_from_growing_and_filling(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     for (cell, typed) in [

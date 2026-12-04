@@ -9,10 +9,10 @@ use crate::i18n::{t, t_ctx};
 use crate::shell::{Modal, RefStyle};
 use crate::text_input::TextInput;
 use crate::widgets::{Button, Checkbox, ListBox, RefEdit, Select, dialog, label, ok_cancel};
-use gpui::{Context, Entity, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::consolidate::{
     ConsolidateError, ConsolidateFunction, ConsolidateSource, Consolidation,
 };
+use prism_bridge::{Context, Entity, SharedString, Window, div, prelude::*, px};
 
 /// References as the dialog writes them: `Sheet1!$A$1:$C$9`.
 const REFERENCE: RefStyle = RefStyle {

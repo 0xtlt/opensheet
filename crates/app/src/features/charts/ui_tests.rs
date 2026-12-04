@@ -6,14 +6,14 @@ use super::*;
 use crate::app::PopupKind;
 use crate::features::chart_format;
 use crate::i18n::{Lang, set_lang};
-use gpui::{
-    Modifiers, MouseButton, MouseDownEvent, MouseUpEvent, Pixels, Point, TestAppContext,
-    VisualTestContext,
-};
 use opensheet_engine::Rect;
 use opensheet_engine::chart::{ChartTitle, LegendPos};
 use opensheet_engine::chart_layout::AxisId;
 use opensheet_engine::style::Color;
+use prism_bridge::{
+    Modifiers, MouseButton, MouseDownEvent, MouseUpEvent, Pixels, Point, TestAppContext,
+    VisualTestContext,
+};
 
 /// A window on an empty workbook, with the key bindings of the application.
 fn open(cx: &mut TestAppContext) -> (Entity<ExcelApp>, &mut VisualTestContext) {
@@ -124,7 +124,7 @@ fn close_dialog(app: &Entity<ExcelApp>, cx: &mut VisualTestContext) {
     redraw(cx);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_click_selects_the_element_under_it(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = with_chart(&app, cx, ChartKind::Column);
@@ -167,7 +167,7 @@ fn a_click_selects_the_element_under_it(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_click_on_an_unselected_chart_selects_it_and_the_element(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = with_chart(&app, cx, ChartKind::Line);
@@ -185,7 +185,7 @@ fn a_click_on_an_unselected_chart_selects_it_and_the_element(cx: &mut TestAppCon
     assert_eq!(element(&app, cx), ChartElement::ChartArea);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn delete_removes_the_selected_element_then_the_chart(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = with_chart(&app, cx, ChartKind::Column);
@@ -218,7 +218,7 @@ fn delete_removes_the_selected_element_then_the_chart(cx: &mut TestAppContext) {
     assert!(app.update(cx, |app, _| app.wb.sheets[0].charts.is_empty()));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn arrows_walk_the_elements_and_escape_steps_back(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = with_chart(&app, cx, ChartKind::Column);
@@ -254,7 +254,7 @@ fn arrows_walk_the_elements_and_escape_steps_back(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn titles_are_typed_in_place(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = with_chart(&app, cx, ChartKind::Column);
@@ -314,7 +314,7 @@ fn titles_are_typed_in_place(cx: &mut TestAppContext) {
     assert_eq!(element(&app, cx), ChartElement::Legend);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_double_click_opens_the_format_pane_of_the_element(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = with_chart(&app, cx, ChartKind::Column);
@@ -340,7 +340,7 @@ fn a_double_click_opens_the_format_pane_of_the_element(cx: &mut TestAppContext) 
     assert_eq!(title(&app, cx).as_deref(), Some("Format Chart Area"));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_commands_of_the_design_tab(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = with_chart(&app, cx, ChartKind::Column);
@@ -449,7 +449,7 @@ fn the_commands_of_the_design_tab(cx: &mut TestAppContext) {
     assert_eq!(chart(&app, cx, id).kind, ChartKind::Column);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn insert_galleries_and_the_insert_dialog(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = with_chart(&app, cx, ChartKind::Column);
@@ -514,7 +514,7 @@ fn insert_galleries_and_the_insert_dialog(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_protected_sheet_keeps_its_charts(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = with_chart(&app, cx, ChartKind::Column);
@@ -561,7 +561,7 @@ fn a_protected_sheet_keeps_its_charts(cx: &mut TestAppContext) {
     assert_eq!(chart(&app, cx, id), before);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_floating_buttons_open_their_lists(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = with_chart(&app, cx, ChartKind::Column);
@@ -604,7 +604,7 @@ fn the_floating_buttons_open_their_lists(cx: &mut TestAppContext) {
     }));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn charts_follow_the_sheet_in_every_view(cx: &mut TestAppContext) {
     use crate::features::ViewMode;
     let (app, cx) = open(cx);
@@ -695,7 +695,7 @@ fn near(a: f64, b: f32) -> bool {
     (a - b as f64).abs() < 0.005
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_title_is_dragged_anywhere_in_one_step(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = with_chart(&app, cx, ChartKind::Column);
@@ -739,7 +739,7 @@ fn the_title_is_dragged_anywhere_in_one_step(cx: &mut TestAppContext) {
     assert_eq!(chart(&app, cx, id).title_layout.map(|m| m.x), Some(0.0));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_click_without_a_drag_still_types_in_a_selected_title(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = with_chart(&app, cx, ChartKind::Column);
@@ -755,7 +755,7 @@ fn a_click_without_a_drag_still_types_in_a_selected_title(cx: &mut TestAppContex
     assert_eq!(undo_label(&app, cx).as_deref(), Some("Insert Chart"));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_legend_goes_where_it_is_dropped_and_docks_from_the_pane(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = with_chart(&app, cx, ChartKind::Column);
@@ -820,7 +820,7 @@ fn the_legend_goes_where_it_is_dropped_and_docks_from_the_pane(cx: &mut TestAppC
     assert!(docked[0] > size.0 * 0.7, "{docked:?}");
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_plot_area_is_moved_and_resized_at_any_zoom(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = with_chart(&app, cx, ChartKind::Column);
@@ -894,7 +894,7 @@ fn the_plot_area_is_moved_and_resized_at_any_zoom(cx: &mut TestAppContext) {
     }
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_data_label_is_dragged_once_its_series_labels_are_selected(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = with_chart(&app, cx, ChartKind::Column);
@@ -954,7 +954,7 @@ fn a_data_label_is_dragged_once_its_series_labels_are_selected(cx: &mut TestAppC
     assert!(chart(&app, cx, id).series[1].label_offsets.is_empty());
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_home_tab_formats_the_text_of_the_selected_element(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = with_chart(&app, cx, ChartKind::Column);
@@ -1031,7 +1031,7 @@ fn the_home_tab_formats_the_text_of_the_selected_element(cx: &mut TestAppContext
     assert_eq!(cell_style(&app, cx), cells);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_right_click_opens_the_menu_of_the_element(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = with_chart(&app, cx, ChartKind::Column);

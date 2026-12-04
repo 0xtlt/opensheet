@@ -6,10 +6,10 @@ use super::gallery::{self, Slot};
 use super::*;
 use crate::app::ExcelApp;
 use crate::features::{self, PaintLayer};
-use gpui::{Entity, Modifiers, TestAppContext, VisualTestContext, point};
 use opensheet_engine::protect::SheetProtection;
 use opensheet_engine::sparkline::{EmptyCells, SparklineColors, style};
 use opensheet_engine::{Color, Workbook};
+use prism_bridge::{Entity, Modifiers, TestAppContext, VisualTestContext, point};
 
 /// A window on an empty workbook, with the key bindings of the application.
 fn open(cx: &mut TestAppContext) -> (Entity<ExcelApp>, &mut VisualTestContext) {
@@ -118,7 +118,7 @@ fn tabs(app: &Entity<ExcelApp>, cx: &mut VisualTestContext) -> Vec<&'static str>
     })
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_dialog_creates_sparklines(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     numbers(&app, cx);
@@ -193,7 +193,7 @@ fn the_dialog_creates_sparklines(cx: &mut TestAppContext) {
     assert!(group_of(&app, cx, "A5").negative);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn what_the_dialog_refuses(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     numbers(&app, cx);
@@ -236,7 +236,7 @@ fn what_the_dialog_refuses(cx: &mut TestAppContext) {
         && !Cmd::InsertLine.enabled(app)));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_tab_changes_the_group(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     with_lines(&app, cx);
@@ -316,7 +316,7 @@ fn the_tab_changes_the_group(cx: &mut TestAppContext) {
     assert_eq!(gallery::style_name(35), "Sparkline Style Colorful #6");
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn axis_menu_and_its_custom_values(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     with_lines(&app, cx);
@@ -423,7 +423,7 @@ fn axis_menu_and_its_custom_values(cx: &mut TestAppContext) {
     assert_eq!(group_of(&app, cx, "F1").line_weight, 4.0);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn edit_data_group_ungroup_and_clear(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     with_lines(&app, cx);
@@ -513,7 +513,7 @@ fn edit_data_group_ungroup_and_clear(cx: &mut TestAppContext) {
     assert!(tabs(&app, cx).is_empty());
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn sparklines_travel_with_their_cells(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     numbers(&app, cx);
@@ -570,7 +570,7 @@ fn sparklines_travel_with_their_cells(cx: &mut TestAppContext) {
     assert!(cells(&app, cx).is_empty());
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn sparklines_are_painted_in_their_cells(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     with_lines(&app, cx);
@@ -639,7 +639,7 @@ fn sparklines_are_painted_in_their_cells(cx: &mut TestAppContext) {
     assert_eq!(none, 0);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_axis_menu_gives_a_date_axis_and_takes_it_back(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     app.update(cx, |app, cx| {

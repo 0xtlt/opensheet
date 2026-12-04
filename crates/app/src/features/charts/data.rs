@@ -11,10 +11,12 @@ use crate::shell::{Alert, Modal, RefStyle};
 use crate::text_input::TextInput;
 use crate::theme::{self, c};
 use crate::widgets::{self, Button, Checkbox, ListBox, RadioGroup, RefEdit, Select};
-use gpui::{Context, Entity, Render, SharedString, WeakEntity, Window, div, prelude::*, px};
 use opensheet_engine::ast::{Expr, RefExpr};
 use opensheet_engine::chart::{BlanksAs, Chart, ChartKind, Family, Series, SeriesName};
 use opensheet_engine::{Locale, parser};
+use prism_bridge::{
+    Context, Entity, Render, SharedString, WeakEntity, Window, div, prelude::*, px,
+};
 use std::sync::Arc;
 
 // ----------------------------------------------------------------- references
@@ -830,8 +832,8 @@ impl Render for MoveChart {
 mod tests {
     use super::*;
     use crate::i18n::{Lang, set_lang};
-    use gpui::{Modifiers, TestAppContext, VisualTestContext, point};
     use opensheet_engine::Rect;
+    use prism_bridge::{Modifiers, TestAppContext, VisualTestContext, point};
 
     fn redraw(cx: &mut VisualTestContext) {
         cx.run_until_parked();
@@ -879,7 +881,7 @@ mod tests {
         })
     }
 
-    #[gpui::test]
+    #[prism_bridge::test]
     fn select_data_edits_a_copy_until_ok(cx: &mut TestAppContext) {
         let (app, cx) = open(cx, ChartKind::Column);
         let dialog = app
@@ -936,7 +938,7 @@ mod tests {
         });
     }
 
-    #[gpui::test]
+    #[prism_bridge::test]
     fn edit_series_and_axis_labels_write_into_the_dialog(cx: &mut TestAppContext) {
         let (app, cx) = open(cx, ChartKind::Column);
         let dialog = app
@@ -1017,7 +1019,7 @@ mod tests {
         );
     }
 
-    #[gpui::test]
+    #[prism_bridge::test]
     fn a_chart_moves_to_another_sheet(cx: &mut TestAppContext) {
         let (app, cx) = open(cx, ChartKind::Line);
         let id = chart(&app, cx).id;

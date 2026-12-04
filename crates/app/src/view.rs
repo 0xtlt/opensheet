@@ -8,14 +8,14 @@ use crate::grid::{self, SceneInput, pt_to_px};
 use crate::i18n::t;
 use crate::icons::icon_path;
 use crate::theme::{self, c, ca};
-use gpui::{
+use opensheet_engine::Rect;
+use opensheet_engine::refs::MAX_COLS;
+use opensheet_engine::style::Color;
+use prism_bridge::{
     AnyElement, AnyView, App, Context, DispatchPhase, ElementInputHandler, FontWeight,
     HitboxBehavior, MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent, ScrollWheelEvent,
     SharedString, Stateful, TextRun, Window, anchored, canvas, deferred, div, prelude::*, px, svg,
 };
-use opensheet_engine::Rect;
-use opensheet_engine::refs::MAX_COLS;
-use opensheet_engine::style::Color;
 
 /// A small text bubble shown when hovering a control.
 pub struct Tooltip(pub SharedString);
@@ -43,7 +43,7 @@ pub fn tooltip(
     move |_, cx| cx.new(|_| Tooltip(text.clone())).into()
 }
 
-pub fn icon(name: &str, size: f32, color: u32) -> gpui::Svg {
+pub fn icon(name: &str, size: f32, color: u32) -> prism_bridge::Svg {
     svg()
         .path(icon_path(name))
         .size(px(size))
@@ -74,7 +74,7 @@ impl ExcelApp {
         enabled: bool,
         cx: &mut Context<Self>,
         f: impl Fn(&mut Self, &mut Window, &mut Context<Self>) + 'static,
-    ) -> Stateful<gpui::Div> {
+    ) -> Stateful<prism_bridge::Div> {
         div()
             .id(id)
             .size(px(28.))
@@ -112,7 +112,7 @@ impl ExcelApp {
             .bg(c(theme::TITLEBAR))
             .text_color(c(0xFFFFFF))
             .text_size(px(13.))
-            .on_click(cx.listener(|_, ev: &gpui::ClickEvent, window, _| {
+            .on_click(cx.listener(|_, ev: &prism_bridge::ClickEvent, window, _| {
                 if ev.click_count() == 2 {
                     window.titlebar_double_click();
                 }
@@ -450,7 +450,7 @@ impl ExcelApp {
         let zone_tip = self.zone_tip.clone().map(|(position, text)| {
             deferred(
                 anchored()
-                    .position(position + gpui::point(px(12.), px(18.)))
+                    .position(position + prism_bridge::point(px(12.), px(18.)))
                     .snap_to_window_with_margin(px(6.))
                     .child(
                         div()
@@ -664,7 +664,7 @@ impl ExcelApp {
                     d.border_color(if sheet.tab_color.is_some() {
                         underline
                     } else {
-                        gpui::transparent_black()
+                        prism_bridge::transparent_black()
                     })
                     .text_color(c(theme::TEXT_MUTED))
                     .hover(|s| s.bg(c(theme::HOVER)))
@@ -679,13 +679,15 @@ impl ExcelApp {
                     )
                 })
                 .when(!renaming, |d| d.child(sheet.name.clone()))
-                .on_click(cx.listener(move |this, ev: &gpui::ClickEvent, window, cx| {
-                    if ev.click_count() >= 2 {
-                        this.begin_rename_sheet(i, window, cx);
-                    } else {
-                        this.switch_sheet(i, window, cx);
-                    }
-                }))
+                .on_click(
+                    cx.listener(move |this, ev: &prism_bridge::ClickEvent, window, cx| {
+                        if ev.click_count() >= 2 {
+                            this.begin_rename_sheet(i, window, cx);
+                        } else {
+                            this.switch_sheet(i, window, cx);
+                        }
+                    }),
+                )
                 .on_mouse_down(
                     MouseButton::Right,
                     cx.listener(move |this, ev: &MouseDownEvent, window, cx| {
@@ -748,7 +750,7 @@ impl ExcelApp {
     pub(crate) fn open_sheet_menu(
         &mut self,
         index: usize,
-        pos: gpui::Point<gpui::Pixels>,
+        pos: prism_bridge::Point<prism_bridge::Pixels>,
         cx: &mut Context<Self>,
     ) {
         // Tabs are counted, not sheets: hidden sheets are stepped over.
@@ -1225,7 +1227,7 @@ impl ExcelApp {
     /// another of its panels.
     fn popup_press_outside(
         &mut self,
-        position: gpui::Point<gpui::Pixels>,
+        position: prism_bridge::Point<prism_bridge::Pixels>,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
@@ -1264,7 +1266,7 @@ impl ExcelApp {
         width: f32,
         popup: &Popup,
         cx: &mut Context<Self>,
-    ) -> Stateful<gpui::Div> {
+    ) -> Stateful<prism_bridge::Div> {
         let geometry = popup.geometry.clone();
         div()
             .id(("popup", level))
@@ -1337,7 +1339,7 @@ impl ExcelApp {
                     else {
                         break;
                     };
-                    position = gpui::point(item.right() + px(2.), item.top() - px(5.));
+                    position = prism_bridge::point(item.right() + px(2.), item.top() - px(5.));
                     // Wide enough for the longest label.
                     let longest = children
                         .iter()

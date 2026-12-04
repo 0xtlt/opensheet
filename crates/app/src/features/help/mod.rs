@@ -27,7 +27,7 @@ use crate::i18n::{Lang, t, t_ctx};
 use crate::text_input::TextInput;
 use crate::theme::{self, c};
 use crate::widgets::{self, TextField, icon};
-use gpui::{
+use prism_bridge::{
     AnyElement, App, Context, Entity, FontWeight, Menu, MenuItem, SharedString, Stateful, Window,
     actions, div, prelude::*, px,
 };
@@ -181,7 +181,7 @@ impl HelpPane {
             .into_any_element()
     }
 
-    fn heading(text: &str) -> gpui::Div {
+    fn heading(text: &str) -> prism_bridge::Div {
         div()
             .pt(px(6.))
             .font_weight(FontWeight::SEMIBOLD)
@@ -352,7 +352,10 @@ pub fn menu_bar() -> Menu {
 }
 
 /// Make the window answer the Help menu of the menu bar.
-pub fn key_actions(root: Stateful<gpui::Div>, cx: &Context<ExcelApp>) -> Stateful<gpui::Div> {
+pub fn key_actions(
+    root: Stateful<prism_bridge::Div>,
+    cx: &Context<ExcelApp>,
+) -> Stateful<prism_bridge::Div> {
     root.on_action(cx.listener(|app, _: &OpenHelp, window, cx| {
         // The menu opens the pane; only the button of the ribbon closes it.
         if !app.pane_open(PANE) {

@@ -14,10 +14,10 @@ use crate::text_input::TextInput;
 use crate::widgets::{
     self, Button, Checkbox, ListBox, RefEdit, Select, TextField, dialog, label, ok_cancel,
 };
-use gpui::{Context, Entity, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::names::{NameError, NameScope};
 use opensheet_engine::table::TableError;
 use opensheet_engine::{Expr, MAX_COLS, MAX_ROWS, Rect, Value, Workbook};
+use prism_bridge::{Context, Entity, SharedString, Window, div, prelude::*, px};
 use std::cell::RefCell;
 use std::collections::VecDeque;
 use std::rc::Rc;
@@ -29,7 +29,7 @@ fn refuse(app: &mut ExcelApp, message: impl Into<SharedString>, cx: &mut Cx) {
 
 /// A control with its label in a column of fixed width, so that the
 /// fields of a dialog line up.
-fn field(text: &'static str, control: impl IntoElement) -> gpui::Div {
+fn field(text: &'static str, control: impl IntoElement) -> prism_bridge::Div {
     div()
         .flex()
         .items_center()

@@ -8,11 +8,11 @@
 
 use super::geometry::{self, Placed};
 use super::render::{self, Dress};
-use gpui::{App, RenderImage, Window};
 use image::{Frame, RgbaImage};
 use opensheet_engine::drawing::{
     NEUTRAL_TEMPERATURE, Picture, PictureAdjust, ShapePreset, image_info,
 };
+use prism_bridge::{App, RenderImage, Window};
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::io::Cursor;

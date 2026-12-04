@@ -27,12 +27,12 @@ use crate::i18n::t;
 use crate::ribbon::{group, row, rows};
 use crate::theme::{self, c, engine_color};
 use crate::view::tooltip;
-use gpui::{
+use opensheet_engine::drawing::{Drawing, Shape, ShapeTool, TEXT_MARGIN, TextAlign, TextAnchor};
+use opensheet_engine::math::{APPLY, BUILT_IN, Equation, Math, Row, SYMBOLS, Structure, tokens};
+use prism_bridge::{
     AnyElement, Bounds, Context, EntityInputHandler, Font, FontStyle, FontWeight, Hsla, Pixels,
     SharedString, TextRun, TextSystem, WeakEntity, Window, canvas, div, point, prelude::*, px,
 };
-use opensheet_engine::drawing::{Drawing, Shape, ShapeTool, TEXT_MARGIN, TextAlign, TextAnchor};
-use opensheet_engine::math::{APPLY, BUILT_IN, Equation, Math, Row, SYMBOLS, Structure, tokens};
 
 // ---- boxes ---------------------------------------------------------------
 
@@ -1285,7 +1285,7 @@ impl Gallery {
         index: usize,
         content: impl IntoElement,
         act: impl Fn(&mut ExcelApp, &mut Window, &mut Cx) + 'static,
-    ) -> gpui::Stateful<gpui::Div> {
+    ) -> prism_bridge::Stateful<prism_bridge::Div> {
         let app = self.app.clone();
         div()
             .id(("equation-choice", index))

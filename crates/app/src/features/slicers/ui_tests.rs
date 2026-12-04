@@ -6,12 +6,12 @@ use super::dialogs::{ConnectionsDialog, InsertDialog, SettingsDialog};
 use super::tabs::{FieldKind, field_value, set_field, set_style};
 use super::*;
 use crate::i18n::{Lang, set_lang};
-use gpui::{
-    Entity, Modifiers, Pixels, Point, Render, TestAppContext, VisualTestContext, point, px,
-};
 use opensheet_engine::Rect;
 use opensheet_engine::pivot::{Area, PivotDestination, PivotSource};
 use opensheet_engine::protect::SheetProtection;
+use prism_bridge::{
+    Entity, Modifiers, Pixels, Point, Render, TestAppContext, VisualTestContext, point, px,
+};
 
 const SALES: &[[&str; 4]] = &[
     ["Region", "Product", "Date", "Sales"],
@@ -170,7 +170,7 @@ fn selected(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, id: u32) -> Vec<
     })
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_slicer_is_inserted_from_its_dialog_and_filters_with_clicks(cx: &mut TestAppContext) {
     let (app, cx, _) = open(cx);
     assert!(app.update(cx, |app, _| Cmd::InsertSlicer.enabled(app)
@@ -256,7 +256,7 @@ fn a_slicer_is_inserted_from_its_dialog_and_filters_with_clicks(cx: &mut TestApp
     assert!(app.update(cx, |app, _| app.wb.slicer(id).is_some()));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_settings_of_a_slicer(cx: &mut TestAppContext) {
     let (app, cx, _) = open(cx);
     let product = insert(&app, cx, &["Product"]);
@@ -314,7 +314,7 @@ fn the_settings_of_a_slicer(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_slicer_tab_sets_caption_columns_sizes_and_style(cx: &mut TestAppContext) {
     let (app, cx, _) = open(cx);
     let id = insert(&app, cx, &["Region"]);
@@ -368,7 +368,7 @@ fn the_slicer_tab_sets_caption_columns_sizes_and_style(cx: &mut TestAppContext) 
     assert!(app.update(cx, |app, _| app.popup.is_some()));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn report_connections_and_filter_connections(cx: &mut TestAppContext) {
     let (app, cx, first) = open(cx);
     let second = app.update_in(cx, |app, _, cx| {
@@ -445,7 +445,7 @@ fn report_connections_and_filter_connections(cx: &mut TestAppContext) {
     });
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_slicer_of_a_table_filters_its_rows(cx: &mut TestAppContext) {
     let (app, cx, _) = open(cx);
     app.update_in(cx, |app, window, cx| {
@@ -502,7 +502,7 @@ fn period(
     })
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_timeline_is_inserted_and_selects_periods(cx: &mut TestAppContext) {
     let (app, cx, pivot) = open(cx);
     run(&app, cx, Cmd::InsertTimeline);
@@ -622,7 +622,7 @@ fn a_timeline_is_inserted_and_selects_periods(cx: &mut TestAppContext) {
     assert!(app.update(cx, |app, _| app.wb.timelines().next().is_none()));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_pivot_without_dates_gets_no_timeline_and_objects_copy(cx: &mut TestAppContext) {
     let (app, cx, _) = open(cx);
     // Text in the date column: no field of dates is left.

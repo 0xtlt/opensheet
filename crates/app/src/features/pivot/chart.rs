@@ -19,11 +19,11 @@ use crate::i18n::t;
 use crate::ribbon::{group, row};
 use crate::shell::Alert;
 use crate::theme::c;
-use gpui::{AnyElement, IntoElement, MouseButton, Styled, Window};
 use opensheet_engine::chart::{Chart, ChartKind};
 use opensheet_engine::pivot::{
     Area, ChartButtonKind, PivotChartFields, PivotTable, chart_kind_allowed,
 };
+use prism_bridge::{AnyElement, IntoElement, MouseButton, Styled, Window};
 
 pub(super) const TAB: &str = "pivot-chart-analyze";
 
@@ -376,7 +376,7 @@ pub(crate) fn paint_buttons(p: &mut Painter, chart: &Chart, rect: (f32, f32, f32
                 rank,
             },
         )
-        .cursor(gpui::CursorStyle::Arrow);
+        .cursor(prism_bridge::CursorStyle::Arrow);
     }
     p.owner = owner;
 }

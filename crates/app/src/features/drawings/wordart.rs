@@ -25,16 +25,16 @@ use crate::grid::{Draw, FontResolver, pt_to_px};
 use crate::i18n::{t, t_ctx};
 use crate::theme::{self, c, engine_color};
 use crate::widgets::ColorGrid;
-use gpui::{
-    App, Bounds, Context, Font, FontStyle, FontWeight, Pixels, SharedString, StrikethroughStyle,
-    TextRun, TextSystem, UnderlineStyle, WeakEntity, Window, WindowTextSystem, WrappedLine, canvas,
-    div, point, prelude::*, px, size,
-};
 use opensheet_engine::drawing::{Drawing, Shape, TEXT_MARGIN};
 use opensheet_engine::style::{Color, Font as EngineFont, Style, Underline};
 use opensheet_engine::textwarp::{TextWarp, WarpPreset};
 use opensheet_engine::wordart::{
     GradientKind, TextEffects, TextGradient, TextOutline, TextReflection, TextShadow, WordArtStyle,
+};
+use prism_bridge::{
+    App, Bounds, Context, Font, FontStyle, FontWeight, Pixels, SharedString, StrikethroughStyle,
+    TextRun, TextSystem, UnderlineStyle, WeakEntity, Window, WindowTextSystem, WrappedLine, canvas,
+    div, point, prelude::*, px, size,
 };
 use std::fmt::Write as _;
 use std::ops::Range;
@@ -154,7 +154,7 @@ pub(super) struct ArtBlock<'a> {
     pub line_height: f32,
     /// How far under the top of its row the baseline of a row is.
     pub baseline: f32,
-    pub align: gpui::TextAlign,
+    pub align: prism_bridge::TextAlign,
     /// Pixels per point: outlines and shadows are given in points.
     pub per_point: f32,
     /// Degrees the block is turned by, clockwise, about `pivot` (measured
@@ -314,9 +314,9 @@ impl ArtBlock<'_> {
             );
         }
         let (x, anchor) = match self.align {
-            gpui::TextAlign::Left => (0.0, "start"),
-            gpui::TextAlign::Center => (self.width / 2.0, "middle"),
-            gpui::TextAlign::Right => (self.width, "end"),
+            prism_bridge::TextAlign::Left => (0.0, "start"),
+            prism_bridge::TextAlign::Center => (self.width / 2.0, "middle"),
+            prism_bridge::TextAlign::Right => (self.width, "end"),
         };
         for layer in shadows.iter().map(Some).chain([None]) {
             for (i, row) in self.rows.iter().enumerate() {
@@ -881,7 +881,7 @@ fn sample_svg(style: WordArtStyle, side: f32, scale: f32) -> String {
         width: side,
         line_height: side,
         baseline: side * 0.8,
-        align: gpui::TextAlign::Center,
+        align: prism_bridge::TextAlign::Center,
         // Thin lines and close shadows, as on letters of 54 points.
         per_point: size / 40.0,
         turn: 0.0,
@@ -1552,7 +1552,7 @@ mod tests {
             width: 300.0,
             line_height: 48.0,
             baseline: 38.0,
-            align: gpui::TextAlign::Center,
+            align: prism_bridge::TextAlign::Center,
             per_point: 2.0,
             turn,
             pivot: (150.0, 48.0),

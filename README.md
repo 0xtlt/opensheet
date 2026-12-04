@@ -1,6 +1,6 @@
 # OpenSheet
 
-An open-source spreadsheet with the interface and behaviour of Microsoft Excel, written in Rust with [GPUI](https://gpui.rs/).
+An open-source spreadsheet with the interface and behaviour of Microsoft Excel, written in Rust with [PrismSDK](https://crates.io/crates/prismsdk).
 
 [![CI](https://github.com/0xtlt/opensheet/actions/workflows/ci.yml/badge.svg)](https://github.com/0xtlt/opensheet/actions/workflows/ci.yml)
 [![Release](https://github.com/0xtlt/opensheet/actions/workflows/release.yml/badge.svg)](https://github.com/0xtlt/opensheet/releases)
@@ -38,7 +38,7 @@ Each [release](https://github.com/0xtlt/opensheet/releases) has an installer per
 
 - **macOS**: open the disk image and drag OpenSheet onto Applications. The app is signed and notarized by Apple. With [Homebrew](https://brew.sh): `brew install 0xtlt/tap/opensheet`.
 - **Windows**: run the setup program. It installs for your account without administrator rights (or for all users if you choose), adds OpenSheet to the Start menu, and offers to open spreadsheets with it. SmartScreen may warn about an unknown publisher until the installer is signed.
-- **Linux**: `sudo apt install ./opensheet-…-linux-gnu.deb` (Debian, Ubuntu) or `sudo dnf install ./opensheet-…-linux-gnu.rpm` (Fedora, openSUSE). It needs X11 or Wayland and Vulkan drivers.
+- **Linux**: `sudo apt install ./opensheet-…-linux-gnu.deb` (Debian, Ubuntu) or `sudo dnf install ./opensheet-…-linux-gnu.rpm` (Fedora, openSUSE). It needs GTK 4.
 
 Every file comes with a build provenance attestation: `gh attestation verify <file> --repo 0xtlt/opensheet` checks that it was built by this repository's release workflow.
 
@@ -54,8 +54,8 @@ The installers declare the files OpenSheet opens: `.xlsx`, `.xlsm`, `.xltx`, `.x
 
 Requirements: the [Rust](https://rustup.rs/) toolchain pinned in `mise.toml` (with [mise](https://mise.jdx.dev/): `mise install`, then `mise run run`, `mise run test`…).
 
-- **macOS**: Xcode or its Command Line Tools (GPUI compiles its Metal shaders with `xcrun metal`).
-- **Linux** (Debian/Ubuntu): `sudo apt install pkg-config clang libfontconfig-dev libfreetype-dev libwayland-dev libx11-xcb-dev libxkbcommon-x11-dev libvulkan-dev libssl-dev libzstd-dev libasound2-dev`
+- **macOS**: Xcode or its Command Line Tools (PrismSDK builds its Swift layer).
+- **Linux** (Debian/Ubuntu): `sudo apt install pkg-config clang libgtk-4-dev`
 - **Windows**: the MSVC toolchain (Visual Studio Build Tools).
 
 ```bash
@@ -83,7 +83,7 @@ crates/
   print/    pagination and PDF output
   script/   Office Scripts: TypeScript compiled by oxc, run by QuickJS in a sandbox,
             the ExcelScript object model bound to the engine's operations
-  app/      the GPUI application: ribbon, directly painted grid, cell editor,
+  app/      the application: ribbon, directly painted grid, cell editor,
             one module per feature in src/features/
 ```
 
@@ -96,7 +96,7 @@ cargo test -p opensheet_engine -p opensheet_io -p opensheet_print -p opensheet_s
 python3 scripts/check_i18n.py    # every interface string is translated in es, de and it
 ```
 
-About 2,000 tests, including headless interface tests that drive the real window (keys, clicks, dialogs) and round-trip tests of every file format feature.
+About 2,000 tests, including round-trip tests of every file format feature. The interface tests (`#[prism_bridge::test]`, which drive the window with keys, clicks and dialogs) are ignored by default: PrismSDK lays elements out natively, so a headless run has no element frames. `cargo test -p opensheet -- --ignored` runs them.
 
 ## Releases
 

@@ -6,8 +6,8 @@ use super::{SlicerUi, SlicerZone, TimelineZone, first_row, items_of, multi_selec
 use crate::features::Painter;
 use crate::grid::Draw;
 use crate::theme::c;
-use gpui::{Bounds, Pixels, px, size};
 use opensheet_engine::slicer::{all_periods, periods, span_label};
+use prism_bridge::{Bounds, Pixels, px, size};
 use std::rc::Rc;
 
 /// Maps the boxes of a layout (pixels at 100 % from the corner of the

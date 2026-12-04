@@ -7,13 +7,13 @@ use super::pane::FormatPane;
 use super::*;
 use crate::features::charts::elements::{element_name, listed};
 use crate::i18n::{Lang, set_lang};
-use gpui::{Modifiers, TestAppContext, VisualTestContext, point};
 use opensheet_engine::Rect;
 use opensheet_engine::chart::{
     Chart, ChartKind, Dash, DataTable, ErrorAmount, ErrorBars, ErrorDirection, Line, ManualLayout,
     TextFormat, TrendKind, Trendline,
 };
 use opensheet_engine::chart_layout::AxisId;
+use prism_bridge::{Modifiers, TestAppContext, VisualTestContext, point};
 
 fn open(cx: &mut TestAppContext) -> (Entity<ExcelApp>, &mut VisualTestContext) {
     set_lang(Lang::En);
@@ -92,7 +92,7 @@ fn type_in(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, field: Field, tex
     redraw(cx);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn every_element_of_every_family_has_its_pane(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     for kind in [
@@ -179,7 +179,7 @@ fn every_element_of_every_family_has_its_pane(cx: &mut TestAppContext) {
     }
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn fields_store_what_is_typed_as_one_undo_step(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     with_chart(&app, cx, ChartKind::Column);
@@ -234,7 +234,7 @@ fn fields_store_what_is_typed_as_one_undo_step(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_pane_waits_for_a_chart(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     with_chart(&app, cx, ChartKind::Line);
@@ -247,7 +247,7 @@ fn the_pane_waits_for_a_chart(cx: &mut TestAppContext) {
     redraw(cx);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_format_tab_acts_on_the_selected_element(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     with_chart(&app, cx, ChartKind::Column);
@@ -360,7 +360,7 @@ fn the_format_tab_acts_on_the_selected_element(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_field_never_writes_to_another_element_nor_for_nothing(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     with_chart(&app, cx, ChartKind::Line);
@@ -404,7 +404,7 @@ fn a_field_never_writes_to_another_element_nor_for_nothing(cx: &mut TestAppConte
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn text_options_set_the_font_of_the_selected_element(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     with_chart(&app, cx, ChartKind::Column);
@@ -514,7 +514,7 @@ fn text_options_set_the_font_of_the_selected_element(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn gridlines_and_axis_lines_are_formatted_and_reset(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     with_chart(&app, cx, ChartKind::Column);
@@ -595,7 +595,7 @@ fn gridlines_and_axis_lines_are_formatted_and_reset(cx: &mut TestAppContext) {
     assert!(c.axes.value.text.is_auto());
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn shape_effects_give_the_areas_a_shadow_and_a_glow(cx: &mut TestAppContext) {
     use opensheet_engine::drawing::ShadowPreset;
     let (app, cx) = open(cx);

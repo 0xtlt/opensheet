@@ -25,8 +25,8 @@ mod widgets;
 
 use app::*;
 use futures::StreamExt;
-use gpui::{App, Application, KeyBinding, Menu, MenuItem};
 use i18n::t;
+use prism_bridge::{App, Application, KeyBinding, Menu, MenuItem};
 
 fn bind_keys(cx: &mut App) {
     text_input::bind_keys(cx);

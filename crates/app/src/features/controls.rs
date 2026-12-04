@@ -29,10 +29,10 @@ use super::{
 use crate::app::{ExcelApp, MenuEntry, Popup, PopupKind};
 use crate::i18n::t;
 use crate::ribbon::{group, row, rows};
-use gpui::{AnyElement, CursorStyle, IntoElement, MouseButton, Styled, Window};
 use opensheet_engine::Rect;
 use opensheet_engine::control::{CheckState, ControlKind, FormControl, stepped};
 use paint::Part;
+use prism_bridge::{AnyElement, CursorStyle, IntoElement, MouseButton, Styled, Window};
 use std::any::Any;
 use std::collections::HashMap;
 use std::rc::Rc;

@@ -176,14 +176,14 @@
 use crate::app::{ExcelApp, MenuEntry};
 use crate::grid::{Draw, GridLayout};
 use crate::theme::c;
-use gpui::{
+use opensheet_engine::ops::{Direction, PasteMode};
+use opensheet_engine::workbook::ClearMode;
+use opensheet_engine::{Rect, Style};
+use prism_bridge::{
     AnyElement, BorderStyle, Bounds, ClipboardItem, Context, CursorStyle, Font, FontStyle,
     FontWeight, Hsla, Modifiers, MouseButton, PathBuilder, Pixels, Point, ShapedLine, SharedString,
     TextRun, Window, WindowTextSystem, fill, px, quad, size,
 };
-use opensheet_engine::ops::{Direction, PasteMode};
-use opensheet_engine::workbook::ClearMode;
-use opensheet_engine::{Rect, Style};
 use std::any::Any;
 use std::rc::Rc;
 
@@ -796,7 +796,7 @@ impl<'a> Painter<'a> {
         self.items.push(Draw::Quad(quad(
             self.bounds(x0, y0, x1, y1),
             px(0.),
-            gpui::transparent_black(),
+            prism_bridge::transparent_black(),
             px(width),
             color,
             BorderStyle::Solid,
@@ -819,7 +819,7 @@ impl<'a> Painter<'a> {
             px(radius),
             background,
             px(if border.is_some() { 1.0 } else { 0.0 }),
-            border.unwrap_or(gpui::transparent_black()),
+            border.unwrap_or(prism_bridge::transparent_black()),
             BorderStyle::Solid,
         )));
     }

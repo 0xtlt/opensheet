@@ -98,8 +98,8 @@ mod tests {
     use super::super::Cmd;
     use super::*;
     use crate::features::{ChangeCause, Command};
-    use gpui::{Entity, TestAppContext, VisualTestContext};
     use opensheet_engine::{Rect, Value};
+    use prism_bridge::{Entity, TestAppContext, VisualTestContext};
 
     fn open(cx: &mut TestAppContext) -> (Entity<ExcelApp>, &mut VisualTestContext) {
         cx.update(crate::bind_keys);
@@ -141,7 +141,7 @@ mod tests {
         app.update(cx, |app, _| app.wb.value_at(0, rect.r0, rect.c0))
     }
 
-    #[gpui::test]
+    #[prism_bridge::test]
     fn manual_calculation_waits_to_be_asked(cx: &mut TestAppContext) {
         let (app, cx) = open(cx);
         enter(&app, cx, &[("A1", "1"), ("B1", "=A1+1")]);
@@ -176,7 +176,7 @@ mod tests {
         assert_eq!(number(&app, cx, "B1"), Value::Number(14.0));
     }
 
-    #[gpui::test]
+    #[prism_bridge::test]
     fn a_circular_reference_warns_once_and_is_named_in_the_status_bar(cx: &mut TestAppContext) {
         let (app, cx) = open(cx);
         enter(&app, cx, &[("B2", "=C2+1"), ("C2", "=B2*2")]);
@@ -202,7 +202,7 @@ mod tests {
         assert!(app.update(cx, |app, _| app.modal_open()));
     }
 
-    #[gpui::test]
+    #[prism_bridge::test]
     fn error_checking_lists_the_circular_references(cx: &mut TestAppContext) {
         let (app, cx) = open(cx);
         // None: the entry is greyed out.

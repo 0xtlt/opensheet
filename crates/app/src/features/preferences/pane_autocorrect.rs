@@ -7,7 +7,7 @@ use super::autocorrect;
 use super::window::PreferencesWindow;
 use crate::i18n::t;
 use crate::widgets::{Button, ListBox, ROW_H, TextField, label};
-use gpui::{AnyElement, Context, SharedString, div, prelude::*, px};
+use prism_bridge::{AnyElement, Context, SharedString, div, prelude::*, px};
 
 const FROM_W: f32 = 150.0;
 const WITH_W: f32 = 290.0;

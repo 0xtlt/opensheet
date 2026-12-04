@@ -12,13 +12,13 @@ use crate::shell::{Alert, Modal};
 use crate::text_input::TextInput;
 use crate::theme::{self, c};
 use crate::widgets::{self, Button, Checkbox, Sketch, TextField, dialog, label};
-use gpui::{
-    AnyElement, Context, Entity, Focusable, FontStyle, FontWeight, Hsla, MouseButton,
-    MouseDownEvent, SharedString, WeakEntity, Window, div, point, prelude::*, px,
-};
 use opensheet_engine::cell_style::{CellStyle, StyleError, StyleGroup, StyleParts};
 use opensheet_engine::style::{Border, BorderStyle, Underline};
 use opensheet_engine::{Color, Style};
+use prism_bridge::{
+    AnyElement, Context, Entity, Focusable, FontStyle, FontWeight, Hsla, MouseButton,
+    MouseDownEvent, SharedString, WeakEntity, Window, div, point, prelude::*, px,
+};
 use std::rc::Rc;
 
 // --------------------------------------------------------------------- names
@@ -203,7 +203,7 @@ fn line_width(style: BorderStyle) -> f32 {
 fn draw_sample(s: &mut Sketch, style: &Style, text: &str, fonts: &FontResolver) {
     let (w, h) = (s.width, s.height);
     s.rect(0.0, 0.0, w, h, hsla(style.fill, 0xFFFFFF));
-    let font = gpui::Font {
+    let font = prism_bridge::Font {
         family: fonts.resolve(&style.font.name),
         features: Default::default(),
         fallbacks: None,
@@ -532,7 +532,7 @@ impl StyleDialog {
         on: bool,
         set: fn(&mut StyleParts, bool),
         cx: &mut Context<Self>,
-    ) -> gpui::Div {
+    ) -> prism_bridge::Div {
         named(
             id,
             Checkbox::new(id, text, on).on_change(cx.listener(move |this, on: &bool, _, cx| {

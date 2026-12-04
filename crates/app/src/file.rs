@@ -3,7 +3,7 @@
 use crate::app::ExcelApp;
 use crate::i18n::t;
 use crate::shell::Alert;
-use gpui::{App, Context, PathPromptOptions, PromptLevel, Window, WindowHandle};
+use prism_bridge::{App, Context, PathPromptOptions, PromptLevel, Window, WindowHandle};
 use std::path::PathBuf;
 
 fn file_title(path: &std::path::Path) -> String {

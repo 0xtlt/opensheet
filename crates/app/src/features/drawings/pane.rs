@@ -24,10 +24,6 @@ use crate::widgets::{
     self, Button, Checkbox, ColorButton, GroupBox, NumberField, RadioGroup, Select, TabStrip,
     labeled,
 };
-use gpui::{
-    AnyElement, Context, Entity, Focusable, MouseButton, MouseDownEvent, SharedString,
-    Subscription, WeakEntity, Window, div, prelude::*, px,
-};
 use opensheet_engine::drawing::{
     Drawing, Glow, LineEnd, NEUTRAL_TEMPERATURE, ObjectRef, Placement, Recolor, SEPIA,
     ShadowPreset, TextAnchor,
@@ -36,6 +32,10 @@ use opensheet_engine::picture_style::{
     Artistic, ArtisticKind, Bevel, BevelPreset, Camera, Reflection,
 };
 use opensheet_engine::style::Color;
+use prism_bridge::{
+    AnyElement, Context, Entity, Focusable, MouseButton, MouseDownEvent, SharedString,
+    Subscription, WeakEntity, Window, div, prelude::*, px,
+};
 
 pub(super) const FORMAT: &str = "drawing-format";
 pub(super) const ALT_TEXT: &str = "drawing-alt-text";
@@ -116,7 +116,7 @@ fn description_area<V: 'static>(height: f32, cx: &mut Context<V>) -> Entity<Text
 }
 
 /// The box in which a description is typed.
-fn description_box(area: &Entity<TextArea>, height: f32) -> gpui::Div {
+fn description_box(area: &Entity<TextArea>, height: f32) -> prism_bridge::Div {
     let field = area.clone();
     div()
         .h(px(height))
@@ -541,7 +541,7 @@ impl FormatPane {
 
     /// The drawing the description box was filled from and what was typed
     /// there since, when it differs.
-    fn typed_description(&self, cx: &gpui::App) -> Option<(u32, String)> {
+    fn typed_description(&self, cx: &prism_bridge::App) -> Option<(u32, String)> {
         let shown = self.shown.as_ref()?;
         let typed = self.alt_text.read(cx).text();
         (shown.alt_text != typed).then(|| (shown.id, typed.to_string()))
@@ -865,7 +865,7 @@ impl FormatPane {
     }
 
     /// A number of the Effects or Picture page with its label and unit.
-    fn look_field(&self, look: Look, label: &'static str) -> gpui::Div {
+    fn look_field(&self, look: Look, label: &'static str) -> prism_bridge::Div {
         let index = Look::ALL
             .iter()
             .position(|other| *other == look)
@@ -1678,7 +1678,7 @@ struct AltTextPane {
 impl AltTextPane {
     /// The drawing the box was filled from and what was typed there
     /// since, when it differs.
-    fn typed_description(&self, cx: &gpui::App) -> Option<(u32, String)> {
+    fn typed_description(&self, cx: &prism_bridge::App) -> Option<(u32, String)> {
         let (id, shown) = self.shown.as_ref()?;
         let typed = self.text.read(cx).text();
         (shown != typed).then(|| (*id, typed.to_string()))
@@ -1977,7 +1977,7 @@ impl SelectionPane {
             .when(!row.selected, |d| d.hover(|s| s.bg(c(theme::HOVER))))
             .child(div().flex_1().overflow_hidden().child(name))
             .on_click(
-                cx.listener(move |this, event: &gpui::ClickEvent, window, cx| {
+                cx.listener(move |this, event: &prism_bridge::ClickEvent, window, cx| {
                     if event.click_count() >= 2 {
                         this.begin_rename(&clicked, window, cx);
                         return;

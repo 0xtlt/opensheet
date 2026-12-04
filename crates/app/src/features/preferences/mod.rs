@@ -29,10 +29,10 @@ use super::{Command, Cx, Feature, PaintLayer, Painter, PendingEdit, Verdict};
 use crate::app::ExcelApp;
 use crate::i18n::t;
 use crate::theme::c;
-use gpui::{App, Context, KeyBinding, Stateful, Window, actions, prelude::*};
 use opensheet_engine::ops::Direction;
 use opensheet_engine::workbook::Content;
 use opensheet_engine::{CalcMode, Style, Workbook};
+use prism_bridge::{App, Context, KeyBinding, Stateful, Window, actions, prelude::*};
 
 pub struct Preferences;
 
@@ -64,7 +64,10 @@ pub fn bind_keys(cx: &mut App) {
 }
 
 /// Make the window answer the shortcut and the menu item.
-pub fn key_actions(root: Stateful<gpui::Div>, cx: &Context<ExcelApp>) -> Stateful<gpui::Div> {
+pub fn key_actions(
+    root: Stateful<prism_bridge::Div>,
+    cx: &Context<ExcelApp>,
+) -> Stateful<prism_bridge::Div> {
     root.on_action(
         cx.listener(|app, _: &OpenPreferences, window, cx| app.run_command(Cmd::Open, window, cx)),
     )

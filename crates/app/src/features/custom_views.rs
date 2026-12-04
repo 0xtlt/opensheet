@@ -14,11 +14,11 @@ use crate::i18n::t;
 use crate::shell::{Alert, Modal};
 use crate::text_input::TextInput;
 use crate::widgets::{self, Button, Checkbox, ListBox, TextField, dialog, label, ok_cancel};
-use gpui::{
-    Context, Entity, Focusable, SharedString, Stateful, Window, actions, div, prelude::*, px,
-};
 use opensheet_engine::Sheet;
 use opensheet_engine::custom_view::{Shown, ViewKind, WindowState};
+use prism_bridge::{
+    Context, Entity, Focusable, SharedString, Stateful, Window, actions, div, prelude::*, px,
+};
 
 pub struct CustomViews;
 
@@ -62,7 +62,10 @@ impl Feature for CustomViews {
 actions!(custom_views, [CustomViewsDialog]);
 
 /// Make the window answer the View ▸ Custom Views… menu item.
-pub fn key_actions(root: Stateful<gpui::Div>, cx: &Context<ExcelApp>) -> Stateful<gpui::Div> {
+pub fn key_actions(
+    root: Stateful<prism_bridge::Div>,
+    cx: &Context<ExcelApp>,
+) -> Stateful<prism_bridge::Div> {
     root.on_action(
         cx.listener(|app, _: &CustomViewsDialog, window, cx| {
             app.run_command(Cmd::Open, window, cx)
@@ -504,9 +507,9 @@ impl Render for AddDialog {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use gpui::{Modifiers, TestAppContext, VisualTestContext, point};
     use opensheet_engine::Rect;
     use opensheet_engine::page::Orientation;
+    use prism_bridge::{Modifiers, TestAppContext, VisualTestContext, point};
 
     /// A window on an empty workbook, with the key bindings of the application.
     fn open(cx: &mut TestAppContext) -> (Entity<ExcelApp>, &mut VisualTestContext) {
@@ -574,7 +577,7 @@ mod tests {
         redraw(cx);
     }
 
-    #[gpui::test]
+    #[prism_bridge::test]
     fn a_view_is_added_shown_and_deleted_from_the_dialogs(cx: &mut TestAppContext) {
         let (app, cx) = open(cx);
         arrange(&app, cx);
@@ -641,7 +644,7 @@ mod tests {
         assert!(app.update(cx, |app, _| app.wb.sheets[0].hidden_rows.is_empty()));
     }
 
-    #[gpui::test]
+    #[prism_bridge::test]
     fn views_are_replaced_and_deleted_after_a_question(cx: &mut TestAppContext) {
         let (app, cx) = open(cx);
         app.update(cx, |app, cx| {
@@ -706,7 +709,7 @@ mod tests {
         assert_eq!(views(&app, cx).len(), 2);
     }
 
-    #[gpui::test]
+    #[prism_bridge::test]
     fn a_view_brings_its_sheet_to_the_front(cx: &mut TestAppContext) {
         let (app, cx) = open(cx);
         app.update_in(cx, |app, window, cx| {
@@ -721,7 +724,7 @@ mod tests {
         });
     }
 
-    #[gpui::test]
+    #[prism_bridge::test]
     fn a_table_takes_custom_views_away(cx: &mut TestAppContext) {
         let (app, cx) = open(cx);
         app.update(cx, |app, cx| {

@@ -73,17 +73,17 @@ use crate::i18n::{t, t_ctx};
 use crate::objects::Align;
 use crate::widgets::text_area::{AreaEvent, TextArea};
 use geometry::normalise_angle;
-use gpui::{
-    AnyElement, ClipboardEntry, ClipboardItem, CursorStyle, Entity, EntityInputHandler,
-    ExternalPaths, Focusable, MouseButton, MouseDownEvent, Pixels, Point, Subscription, Window,
-    div, prelude::*, px,
-};
 use opensheet_engine::drawing::{
     Drawing, DrawingKind, Effects, Frame, ImageFormat, Picture, PictureAdjust, Shape, ShapePreset,
     ShapeTool, TextAlign, TextAnchor, ZOrder,
 };
 use opensheet_engine::style::{HAlign, Style, VAlign};
 use paint::Grip;
+use prism_bridge::{
+    AnyElement, ClipboardEntry, ClipboardItem, CursorStyle, Entity, EntityInputHandler,
+    ExternalPaths, Focusable, MouseButton, MouseDownEvent, Pixels, Point, Subscription, Window,
+    div, prelude::*, px,
+};
 use std::any::Any;
 use std::rc::Rc;
 
@@ -1229,7 +1229,9 @@ fn area_overlay(
                 })
                 .font_family(look.font.family.clone())
                 .font_weight(look.font.weight)
-                .when(look.font.style == gpui::FontStyle::Italic, |d| d.italic())
+                .when(look.font.style == prism_bridge::FontStyle::Italic, |d| {
+                    d.italic()
+                })
                 .text_size(px(look.size))
                 .line_height(look.line_height())
                 .text_color(look.color)
@@ -1915,12 +1917,12 @@ impl Feature for Drawings {
     fn object_clipboard(&self, app: &ExcelApp, id: u32) -> Option<ClipboardItem> {
         let picture = app.wb.drawing(app.sheet, id)?.as_picture()?;
         let format = match picture.format {
-            ImageFormat::Png => gpui::ImageFormat::Png,
-            ImageFormat::Jpeg => gpui::ImageFormat::Jpeg,
-            ImageFormat::Gif => gpui::ImageFormat::Gif,
-            ImageFormat::Bmp => gpui::ImageFormat::Bmp,
+            ImageFormat::Png => prism_bridge::ImageFormat::Png,
+            ImageFormat::Jpeg => prism_bridge::ImageFormat::Jpeg,
+            ImageFormat::Gif => prism_bridge::ImageFormat::Gif,
+            ImageFormat::Bmp => prism_bridge::ImageFormat::Bmp,
         };
-        Some(ClipboardItem::new_image(&gpui::Image::from_bytes(
+        Some(ClipboardItem::new_image(&prism_bridge::Image::from_bytes(
             format,
             picture.data.to_vec(),
         )))
@@ -2052,7 +2054,7 @@ pub(crate) fn insert_picture(
 /// alpha: width, height and the bytes. For the features that draw with
 /// vectors and keep a bitmap (the picture of a range of cells). `None`
 /// when the document cannot be drawn.
-pub(crate) fn svg_pixels(document: &[u8], cx: &gpui::App) -> Option<(u32, u32, Vec<u8>)> {
+pub(crate) fn svg_pixels(document: &[u8], cx: &prism_bridge::App) -> Option<(u32, u32, Vec<u8>)> {
     svg::install(cx);
     let bitmap = svg::rasterize(document)?;
     let mut pixels = bitmap.data;

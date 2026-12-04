@@ -13,7 +13,6 @@ use crate::app::{EditMode, EditSource, ExcelApp, MenuEntry};
 use crate::grid::Selection;
 use crate::i18n::t;
 use crate::shell::{Alert, RefStyle};
-use gpui::Window;
 use opensheet_engine::ast::{RefExpr, same_name};
 use opensheet_engine::eval::Calc;
 use opensheet_engine::format::format_value;
@@ -23,6 +22,7 @@ use opensheet_engine::parser::parse_formula;
 use opensheet_engine::protect::Action;
 use opensheet_engine::refs::cell_name;
 use opensheet_engine::{Content, ErrorKind, Expr, Locale, Rect, Reference, Value, Workbook};
+use prism_bridge::Window;
 use std::cmp::Ordering;
 use std::sync::Arc;
 

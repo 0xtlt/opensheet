@@ -13,12 +13,12 @@ use crate::i18n::t;
 use crate::shell::Modal;
 use crate::theme::{self, c};
 use crate::widgets::{Button, dialog};
-use gpui::{Context, FontWeight, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::comment::CommentKind;
 use opensheet_engine::drawing::DrawingKind;
 use opensheet_engine::refs::cell_name;
 use opensheet_engine::workbook::Content;
 use opensheet_engine::{Sheet, Workbook};
+use prism_bridge::{Context, FontWeight, SharedString, Window, div, prelude::*, px};
 
 commands! {
     /// The one command of workbook statistics.
@@ -183,7 +183,7 @@ pub(crate) struct StatsDialog {
 
 /// A heading and its lines: the labels on the left, the numbers in a
 /// column on the right.
-fn section(title: &'static str, lines: &[(&'static str, String)]) -> gpui::Div {
+fn section(title: &'static str, lines: &[(&'static str, String)]) -> prism_bridge::Div {
     div()
         .flex()
         .flex_col()
@@ -302,8 +302,8 @@ mod tests {
         );
     }
 
-    #[gpui::test]
-    fn the_dialog_shows_the_sheet_in_front_and_the_workbook(cx: &mut gpui::TestAppContext) {
+    #[prism_bridge::test]
+    fn the_dialog_shows_the_sheet_in_front_and_the_workbook(cx: &mut prism_bridge::TestAppContext) {
         use crate::features::help::ui_tests::click_ribbon;
         use crate::features::share::ui_tests::{open, redraw};
         let (app, cx) = open(cx);
@@ -319,7 +319,8 @@ mod tests {
         // What is being typed counts: it is entered first.
         cx.simulate_input("12");
         click_ribbon(&app, cx, 7, "rv-stats");
-        let shown = |app: &gpui::Entity<ExcelApp>, cx: &mut gpui::VisualTestContext| {
+        let shown = |app: &prism_bridge::Entity<ExcelApp>,
+                     cx: &mut prism_bridge::VisualTestContext| {
             app.update(cx, |app, cx| {
                 let view = app
                     .front_modal_view()

@@ -8,13 +8,13 @@ use crate::i18n::t;
 use crate::shell::{Alert, Modal};
 use crate::text_input::TextInput;
 use crate::widgets::{self, ComboBox, NumberField, RadioGroup, Select, dialog, label, ok_cancel};
-use gpui::{Context, Entity, Focusable, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::Locale;
 use opensheet_engine::datetime::date_to_serial;
 use opensheet_engine::filter::{
     ColumnKind, Comparison, Condition, Criteria, CustomFilter, FilterDropdown, FilterScope, Top10,
 };
 use opensheet_engine::format;
+use prism_bridge::{Context, Entity, Focusable, SharedString, Window, div, prelude::*, px};
 
 // ---------------------------------------------------------- custom autofilter
 

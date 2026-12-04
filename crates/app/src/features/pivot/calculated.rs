@@ -10,8 +10,8 @@ use crate::i18n::t;
 use crate::shell::{Alert, Modal};
 use crate::text_input::TextInput;
 use crate::widgets::{self, Button, ComboBox, ListBox, TextField, dialog, label, labeled};
-use gpui::{Context, Entity, Focusable, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::pivot::{ListLabels, PivotError};
+use prism_bridge::{Context, Entity, Focusable, SharedString, Window, div, prelude::*, px};
 
 /// The drop-down of the ribbon button.
 pub(super) fn menu(app: &mut ExcelApp, window: &mut Window, cx: &mut Cx) {

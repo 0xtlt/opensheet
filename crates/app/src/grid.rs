@@ -7,11 +7,6 @@
 use crate::app::ExcelApp;
 use crate::features::{self, PaintLayer, Painter, Zone};
 use crate::theme::{self, c, ca};
-use gpui::{
-    App, BorderStyle, Bounds, ContentMask, Font, FontStyle, FontWeight, Hsla, PaintQuad, Pixels,
-    Point, ShapedLine, SharedString, StrikethroughStyle, TextAlign, TextRun, UnderlineStyle,
-    Window, WindowTextSystem, WrappedLine, fill, point, px, quad, size,
-};
 use opensheet_engine::features::CellDisplay;
 use opensheet_engine::format;
 use opensheet_engine::refs::{MAX_COLS, MAX_ROWS, col_to_letters};
@@ -20,6 +15,11 @@ use opensheet_engine::style::{
 };
 use opensheet_engine::workbook::{Content, Sheet};
 use opensheet_engine::{Rect, StyleId, Value, Workbook};
+use prism_bridge::{
+    App, BorderStyle, Bounds, ContentMask, Font, FontStyle, FontWeight, Hsla, PaintQuad, Pixels,
+    Point, ShapedLine, SharedString, StrikethroughStyle, TextAlign, TextRun, UnderlineStyle,
+    Window, WindowTextSystem, WrappedLine, fill, point, px, quad, size,
+};
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::ops::Range;
@@ -568,12 +568,12 @@ impl GridLayout {
 pub struct FontResolver {
     available: HashSet<String>,
     cache: RefCell<HashMap<Arc<str>, SharedString>>,
-    text_system: Arc<gpui::TextSystem>,
+    text_system: Arc<prism_bridge::TextSystem>,
     pub names: Vec<String>,
 }
 
 impl FontResolver {
-    pub fn new(text_system: Arc<gpui::TextSystem>) -> FontResolver {
+    pub fn new(text_system: Arc<prism_bridge::TextSystem>) -> FontResolver {
         let mut names = text_system.all_font_names();
         names.sort();
         names.dedup();
@@ -595,9 +595,9 @@ impl FontResolver {
         // An unknown family resolves to the fallback stack's font.
         let fallback = self
             .text_system
-            .resolve_font(&gpui::font("opensheet-missing-font"));
+            .resolve_font(&prism_bridge::font("opensheet-missing-font"));
         self.text_system
-            .resolve_font(&gpui::font(family.to_string()))
+            .resolve_font(&prism_bridge::font(family.to_string()))
             != fallback
     }
 
@@ -676,7 +676,7 @@ pub fn cell_font(style: &Style, fonts: &FontResolver) -> Font {
 
 pub enum Draw {
     Quad(PaintQuad),
-    Path(gpui::Path<Pixels>, Hsla),
+    Path(prism_bridge::Path<Pixels>, Hsla),
     Text {
         line: ShapedLine,
         origin: Point<Pixels>,
@@ -692,7 +692,7 @@ pub enum Draw {
     },
     /// A decoded picture stretched over `bounds`.
     Image {
-        image: Arc<gpui::RenderImage>,
+        image: Arc<prism_bridge::RenderImage>,
         bounds: Bounds<Pixels>,
     },
     /// Items cut off at `clip` (a floating object is clipped to the pane
@@ -805,7 +805,7 @@ fn paint_checkbox(
         items.push(Draw::Quad(quad(
             bounds,
             px(radius),
-            gpui::transparent_black(),
+            prism_bridge::transparent_black(),
             px(1.0),
             color,
             BorderStyle::Solid,
@@ -815,7 +815,7 @@ fn paint_checkbox(
     items.push(Draw::Quad(fill(bounds, color).corner_radii(px(radius))));
     let s = b.2 - b.0;
     let at = |fx: f32, fy: f32| layout.to_window(b.0 + s * fx, b.1 + s * fy);
-    let mut path = gpui::PathBuilder::stroke(px((s * 0.13).max(1.5)));
+    let mut path = prism_bridge::PathBuilder::stroke(px((s * 0.13).max(1.5)));
     path.move_to(at(0.24, 0.52));
     path.line_to(at(0.43, 0.71));
     path.line_to(at(0.77, 0.30));
@@ -1471,7 +1471,7 @@ impl<'a> PaneCtx<'a> {
         items.push(Draw::Quad(quad(
             b,
             px(0.),
-            gpui::transparent_black(),
+            prism_bridge::transparent_black(),
             px(width),
             color,
             BorderStyle::Solid,
@@ -2079,13 +2079,13 @@ pub fn autofit_col_width(
 mod tests {
     use super::*;
     use crate::app::ExcelApp;
-    use gpui::{Modifiers, TestAppContext, point};
     use opensheet_engine::Color;
+    use prism_bridge::{Modifiers, TestAppContext, point};
 
     /// A merged area with a fill keeps it: the white that hides the
     /// gridlines inside the area lies under the fill, not over it (a title
     /// in white on a coloured merged row was invisible).
-    #[gpui::test]
+    #[prism_bridge::test]
     fn a_merged_area_keeps_its_fill(cx: &mut TestAppContext) {
         let (app, cx) = cx.add_window_view(ExcelApp::new);
         app.update(cx, |app, cx| {
@@ -2134,8 +2134,8 @@ mod tests {
                 })
                 .collect::<Vec<_>>()
         });
-        let fill: gpui::Background = theme::engine_color(Color(0x7B4B8A)).into();
-        let white: gpui::Background = c(theme::GRID_BG).into();
+        let fill: prism_bridge::Background = theme::engine_color(Color(0x7B4B8A)).into();
+        let white: prism_bridge::Background = c(theme::GRID_BG).into();
         let fill_at = colors
             .iter()
             .position(|b| *b == fill)
@@ -2148,7 +2148,7 @@ mod tests {
 
     /// A workbook whose A1 is merged opens with the whole merged area
     /// selected, as Excel shows it.
-    #[gpui::test]
+    #[prism_bridge::test]
     fn a_merged_a1_is_selected_whole(cx: &mut TestAppContext) {
         let (app, cx) = cx.add_window_view(ExcelApp::new);
         app.update(cx, |app, cx| {

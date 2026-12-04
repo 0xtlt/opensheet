@@ -19,12 +19,12 @@ use crate::grid::Draw;
 use crate::i18n::{t, t_ctx};
 use crate::ribbon::{group, row, rows};
 use crate::theme;
-use gpui::{AnyElement, Pixels, Point, Window, div, point, prelude::*, px};
 use opensheet_engine::Rect;
 use opensheet_engine::ops::PasteMode;
 use opensheet_engine::protect::Action;
 use opensheet_engine::sparkline::{AxisBound, SparkShape, SparklineGroup, SparklineType};
 use opensheet_engine::workbook::ClearMode;
+use prism_bridge::{AnyElement, Pixels, Point, Window, div, point, prelude::*, px};
 
 pub struct Sparklines;
 

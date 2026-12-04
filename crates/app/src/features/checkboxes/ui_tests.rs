@@ -3,8 +3,10 @@
 
 use super::*;
 use crate::app::ExcelApp;
-use gpui::{Entity, Modifiers, Pixels, Point, TestAppContext, VisualTestContext, point, px};
 use opensheet_engine::Value;
+use prism_bridge::{
+    Entity, Modifiers, Pixels, Point, TestAppContext, VisualTestContext, point, px,
+};
 
 fn open(cx: &mut TestAppContext) -> (Entity<ExcelApp>, &mut VisualTestContext) {
     cx.update(crate::bind_keys);
@@ -41,7 +43,7 @@ fn box_of(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, row: u32, col: u32
     })
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn insert_makes_empty_cells_false_in_one_undo_step(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     insert(&app, cx, Rect::new(0, 0, 2, 0));
@@ -56,7 +58,7 @@ fn insert_makes_empty_cells_false_in_one_undo_step(cx: &mut TestAppContext) {
     assert!(!app.update(cx, |app, _| app.wb.style_at(0, 0, 0).checkbox));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_click_on_the_box_ticks_it_and_undo_takes_it_back(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     insert(&app, cx, Rect::new(0, 0, 2, 0));
@@ -76,7 +78,7 @@ fn a_click_on_the_box_ticks_it_and_undo_takes_it_back(cx: &mut TestAppContext) {
     assert_eq!(value(&app, cx, 1, 0), Value::Bool(true));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn space_turns_over_the_checkboxes_of_the_selection(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     insert(&app, cx, Rect::new(0, 0, 2, 0));

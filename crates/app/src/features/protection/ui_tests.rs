@@ -3,8 +3,8 @@
 use super::edit_ranges::{ConfirmRangePassword, EditRanges, RangeDialog, UnlockRange};
 use super::*;
 use crate::app::ExcelApp;
-use gpui::{Entity, Modifiers, TestAppContext, VisualTestContext, point, px};
 use opensheet_engine::{Rect, Value};
+use prism_bridge::{Entity, Modifiers, TestAppContext, VisualTestContext, point, px};
 
 fn open(cx: &mut TestAppContext) -> (Entity<ExcelApp>, &mut VisualTestContext) {
     cx.update(crate::bind_keys);
@@ -95,7 +95,7 @@ fn new_range(
     }
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn allow_edit_ranges_from_the_dialogs(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     select(&app, cx, "B2:C3");
@@ -172,7 +172,7 @@ fn allow_edit_ranges_from_the_dialogs(cx: &mut TestAppContext) {
     assert_eq!(ranges(&app, cx).len(), 2);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_protected_sheet_lets_its_ranges_be_edited(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     run(&app, cx, Cmd::AllowEditRanges);

@@ -3,12 +3,12 @@
 //! how things look.
 
 use super::*;
-use gpui::{
-    Entity, Modifiers, MouseButton, Pixels, Point, TestAppContext, VisualTestContext, point, px,
-};
 use opensheet_engine::Color;
 use opensheet_engine::drawing::ShapePreset;
 use opensheet_engine::protect::SheetProtection;
+use prism_bridge::{
+    Entity, Modifiers, MouseButton, Pixels, Point, TestAppContext, VisualTestContext, point, px,
+};
 use std::time::Duration;
 
 /// A window on an empty workbook, with the key bindings of the application.
@@ -147,7 +147,7 @@ fn two_strokes(app: &Entity<ExcelApp>, cx: &mut VisualTestContext) -> (u32, u32)
     ids
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_pen_draws_strokes_until_it_is_put_down(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     pen(&app, cx, 1);
@@ -195,7 +195,7 @@ fn a_pen_draws_strokes_until_it_is_put_down(cx: &mut TestAppContext) {
     assert_eq!(inks(&app, cx).len(), 2);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn each_pen_draws_its_kind(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     for (index, kind) in [(2, PenKind::Pencil), (3, PenKind::Highlighter)] {
@@ -226,7 +226,7 @@ fn each_pen_draws_its_kind(cx: &mut TestAppContext) {
     assert_eq!(tool(&app, cx), Tool::Select);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_eraser_removes_the_strokes_it_touches(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     // Nothing to erase yet.
@@ -252,7 +252,7 @@ fn the_eraser_removes_the_strokes_it_touches(cx: &mut TestAppContext) {
     assert_eq!(undo_label(&app, cx).as_deref(), Some("setup"));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_lasso_selects_what_it_encloses(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let (a, b) = two_strokes(&app, cx);
@@ -322,7 +322,7 @@ fn the_lasso_selects_what_it_encloses(cx: &mut TestAppContext) {
     assert_eq!(inks(&app, cx).len(), 2);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_stroke_is_an_object_like_any_other(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let (a, b) = two_strokes(&app, cx);
@@ -363,7 +363,7 @@ fn a_stroke_is_an_object_like_any_other(cx: &mut TestAppContext) {
     assert_eq!(stretched[1], (221.0, 181.0));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn ink_to_shape_turns_what_is_drawn_into_shapes(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     run(&app, cx, Cmd::InkToShape);
@@ -436,7 +436,7 @@ fn ink_to_shape_turns_what_is_drawn_into_shapes(cx: &mut TestAppContext) {
     assert_eq!(inks(&app, cx).len(), 2);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn pens_are_added_changed_and_deleted(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     assert_eq!(pens().len(), 4);
@@ -475,7 +475,7 @@ fn pens_are_added_changed_and_deleted(cx: &mut TestAppContext) {
     assert_eq!(pens().len(), 1);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn ink_replay_draws_the_strokes_again(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     two_strokes(&app, cx);
@@ -493,7 +493,7 @@ fn ink_replay_draws_the_strokes_again(cx: &mut TestAppContext) {
     assert!(!app.update(cx, |app, _| tools::replaying(app)));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_protected_sheet_takes_no_ink(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let (a, _) = two_strokes(&app, cx);

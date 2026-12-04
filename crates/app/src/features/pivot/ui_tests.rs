@@ -5,9 +5,9 @@
 use super::calculated::{CalcDialog, Kind, SolveOrder};
 use super::*;
 use crate::i18n::{Lang, set_lang};
-use gpui::{Entity, Modifiers, Render, TestAppContext, VisualTestContext, point, px};
 use opensheet_engine::Rect;
 use opensheet_engine::pivot::{Area, PivotDestination, PivotSource};
+use prism_bridge::{Entity, Modifiers, Render, TestAppContext, VisualTestContext, point, px};
 
 const SALES: &[[&str; 4]] = &[
     ["Region", "Product", "Sales", "Units"],
@@ -75,7 +75,7 @@ fn text(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, row: u32, col: u32) 
     app.update(cx, |app, _| app.wb.display_text(1, row, col).text)
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_calculated_field_is_added_and_modified_in_its_dialog(cx: &mut TestAppContext) {
     let (app, cx, pivot) = open(cx);
     app.update_in(cx, |app, window, cx| {
@@ -169,7 +169,7 @@ fn a_calculated_field_is_added_and_modified_in_its_dialog(cx: &mut TestAppContex
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn calculated_items_solve_order_and_list_formulas(cx: &mut TestAppContext) {
     let (app, cx, pivot) = open(cx);
     // On a value there is no field to add an item to.
@@ -268,7 +268,7 @@ fn calculated_items_solve_order_and_list_formulas(cx: &mut TestAppContext) {
     });
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_pivot_chart_is_inserted_follows_its_table_and_keeps_to_its_types(cx: &mut TestAppContext) {
     use crate::features::{charts, slicers};
     use opensheet_engine::chart::ChartKind;
@@ -385,7 +385,7 @@ fn chart_button(
     app: &Entity<ExcelApp>,
     cx: &mut VisualTestContext,
     caption: &str,
-) -> gpui::Point<gpui::Pixels> {
+) -> prism_bridge::Point<prism_bridge::Pixels> {
     redraw(cx);
     app.update(cx, |app, _| {
         let pivot = chart::chart_pivot(app).expect("a PivotChart is selected");
@@ -410,7 +410,7 @@ fn chart_button(
     })
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_field_buttons_of_a_pivot_chart_open_their_lists(cx: &mut TestAppContext) {
     use crate::app::PopupKind;
     use opensheet_engine::pivot::SortOrder;

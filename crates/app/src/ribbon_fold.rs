@@ -47,7 +47,7 @@
 use crate::app::ExcelApp;
 use crate::theme::{self, c};
 use crate::view::icon;
-use gpui::{
+use prism_bridge::{
     AnyElement, AvailableSpace, Bounds, MouseButton, Pixels, WeakEntity, Window, WindowId, canvas,
     div, point, prelude::*, px, size,
 };
@@ -566,7 +566,10 @@ pub fn show_panel(group: impl IntoElement) {
 }
 
 /// The button a folded group becomes: its icon over its name and a caret.
-pub fn folded_button(label: &'static str, slot: &Slot) -> gpui::Stateful<gpui::Div> {
+pub fn folded_button(
+    label: &'static str,
+    slot: &Slot,
+) -> prism_bridge::Stateful<prism_bridge::Div> {
     let (line1, line2) = crate::ribbon::split_label(label);
     let index = slot.index;
     let open = slot.open;
@@ -635,7 +638,7 @@ fn build(
     plan: &Plan,
     height: Pixels,
     window: &mut Window,
-    cx: &mut gpui::App,
+    cx: &mut prism_bridge::App,
 ) -> (
     Vec<(AnyElement, Pixels)>,
     f32,
@@ -685,6 +688,11 @@ fn build(
         })
         .collect();
     (measured, total, counted, labels)
+}
+
+thread_local! {
+    /// How many frames in a row fitted the tab on sizes not known yet.
+    static UNSETTLED: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
 }
 
 /// The groups of the tab shown, fitted to `available` pixels: an element
@@ -776,6 +784,14 @@ pub fn fitted(app: WeakEntity<ExcelApp>, key: String, available: f32) -> impl In
                     _ => break (groups, total, labels),
                 }
             };
+            // PrismSDK measures an element a frame after it is first
+            // built: a fit decided on a size not known yet is not kept, and
+            // the tab is fitted again once everything has its size.
+            let provisional = window.measures_pending() && UNSETTLED.get() < 30;
+            UNSETTLED.set(if provisional { UNSETTLED.get() + 1 } else { 0 });
+            if provisional {
+                window.refresh();
+            }
             let modes = plan.modes();
             let exhausted = plan.next(&key).is_none();
             let widths = groups.iter().map(|(_, width)| f32::from(*width)).collect();
@@ -808,7 +824,9 @@ pub fn fitted(app: WeakEntity<ExcelApp>, key: String, available: f32) -> impl In
                     exhausted,
                     builds,
                 };
-                state.plans.insert(key.clone(), plan);
+                if !provisional {
+                    state.plans.insert(key.clone(), plan);
+                }
             });
             let mut x = bounds.origin.x;
             let mut placed = Vec::with_capacity(groups.len());

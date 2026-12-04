@@ -23,12 +23,12 @@ use crate::shell::{Alert, Modal};
 use crate::text_input::TextInput;
 use crate::theme::{self, c};
 use crate::widgets::{self, Button, Checkbox, GroupBox, ROW_H, TextField, Tri, dialog, label};
-use gpui::{
-    App, Context, Entity, FocusHandle, KeyDownEvent, SharedString, Window, div, prelude::*, px,
-};
 use opensheet_engine::ops::Direction;
 use opensheet_engine::protect::{Action, Denied, PasswordError, Permission, SheetProtection};
 use opensheet_engine::{Content, Locale, MAX_ROWS, Workbook};
+use prism_bridge::{
+    App, Context, Entity, FocusHandle, KeyDownEvent, SharedString, Window, div, prelude::*, px,
+};
 use std::collections::HashMap;
 use std::rc::Rc;
 
@@ -368,7 +368,7 @@ impl Feature for Protection {
         _: &crate::grid::GridLayout,
         window: &mut Window,
         cx: &mut Cx,
-    ) -> Vec<gpui::AnyElement> {
+    ) -> Vec<prism_bridge::AnyElement> {
         edit_ranges::ask_pending(app, window, cx);
         Vec::new()
     }

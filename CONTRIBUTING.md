@@ -33,7 +33,7 @@ See the [README](README.md#build-from-source) for the platform requirements.
 - `crates/io`: `.xlsx` / `.xlsm` / `.csv` reading and writing.
 - `crates/print`: pagination and PDF.
 - `crates/script`: the Office Scripts engine.
-- `crates/app`: the GPUI application; each feature has its own module in `src/features/`.
+- `crates/app`: the application (on PrismSDK, through `crates/prism-bridge`); each feature has its own module in `src/features/`.
 - `docs/fonctionnalites.md`: the feature guide (French), also shown by the in-app Help pane. Update it when a feature is added or a limit is lifted.
 
 ## Commits

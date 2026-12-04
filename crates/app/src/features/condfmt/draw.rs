@@ -9,12 +9,12 @@
 
 use crate::grid::{Draw, Layer};
 use crate::theme::c;
-use gpui::{
+use opensheet_engine::condfmt::{Bar, Icon, IconSet};
+use opensheet_engine::style::Color;
+use prism_bridge::{
     BorderStyle, Bounds, Hsla, IntoElement, PathBuilder, Pixels, Point, Styled, canvas, fill,
     linear_color_stop, linear_gradient, point, px, quad, size, transparent_black,
 };
-use opensheet_engine::condfmt::{Bar, Icon, IconSet};
-use opensheet_engine::style::Color;
 
 // ------------------------------------------------------------------ palette
 

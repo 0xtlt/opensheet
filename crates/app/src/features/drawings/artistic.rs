@@ -14,14 +14,14 @@ use crate::features::{Command, Cx};
 use crate::i18n::{lang, t, t_ctx};
 use crate::theme::{self, c};
 use crate::view::tooltip;
-use gpui::{
-    App, Bounds, Context, Pixels, RenderImage, WeakEntity, Window, canvas, div, prelude::*, px,
-};
 use opensheet_engine::Workbook;
 use opensheet_engine::drawing::{
     Drawing, DrawingKind, ImageFormat, NEUTRAL_TEMPERATURE, Picture, PictureAdjust,
 };
 use opensheet_engine::picture_style::{Artistic, ArtisticKind, Baked};
+use prism_bridge::{
+    App, Bounds, Context, Pixels, RenderImage, WeakEntity, Window, canvas, div, prelude::*, px,
+};
 use std::collections::HashSet;
 use std::sync::Arc;
 

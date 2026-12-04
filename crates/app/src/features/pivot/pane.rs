@@ -10,11 +10,11 @@ use crate::i18n::t;
 use crate::text_input::TextInput;
 use crate::theme::{self, c};
 use crate::widgets::{self, Button, Checkbox, TextField, Tri, check_mark, icon, label};
-use gpui::{
+use opensheet_engine::pivot::{Area, PivotTable};
+use prism_bridge::{
     AnyElement, Context, DragMoveEvent, Entity, FontWeight, MouseButton, ScrollHandle,
     SharedString, WeakEntity, Window, div, prelude::*, px,
 };
-use opensheet_engine::pivot::{Area, PivotTable};
 
 const AREAS: [Area; 4] = [Area::Filters, Area::Columns, Area::Rows, Area::Values];
 /// Height of an area box and of one entry in it.

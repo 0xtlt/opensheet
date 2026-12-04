@@ -7,10 +7,12 @@ use crate::app::{ExcelApp, MenuAction};
 use crate::chart_view;
 use crate::theme::{self, c};
 use crate::view::tooltip;
-use gpui::{Context, FontWeight, Render, SharedString, WeakEntity, Window, div, prelude::*, px};
 use opensheet_engine::Locale;
 use opensheet_engine::chart::{Chart, ChartData};
 use opensheet_engine::style::Color;
+use prism_bridge::{
+    Context, FontWeight, Render, SharedString, WeakEntity, Window, div, prelude::*, px,
+};
 use std::rc::Rc;
 
 /// What an item shows.
@@ -161,7 +163,7 @@ impl Render for Gallery {
                         .p(px(PAD))
                         .border_1()
                         .rounded(px(3.))
-                        .border_color(gpui::transparent_black())
+                        .border_color(prism_bridge::transparent_black())
                         .hover(|s| s.bg(c(theme::HOVER)).border_color(c(theme::BORDER_STRONG)))
                         .child(picture)
                         .tooltip(tooltip(item.tip.clone()))

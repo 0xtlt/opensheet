@@ -8,9 +8,9 @@ use crate::app::ExcelApp;
 use crate::features::{Cx, PaintLayer, Painter, Zone, ZoneEvent, ZoneResponse};
 use crate::i18n::t;
 use crate::theme::{self, c};
-use gpui::{MouseButton, Window};
 use opensheet_engine::Rect;
 use opensheet_engine::pivot::{PivotButton, PivotPart, PivotTable};
+use prism_bridge::{MouseButton, Window};
 
 /// The cells of a PivotTable: where double clicks and right clicks mean
 /// something else than on plain cells.

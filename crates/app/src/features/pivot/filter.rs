@@ -14,12 +14,12 @@ use crate::widgets::{
     self, Button, CheckItem, CheckList, Checkbox, ListBox, NumberField, RadioGroup, Select,
     TextField, dialog, icon, label, ok_cancel,
 };
-use gpui::{
+use opensheet_engine::pivot::{Area, FilterKind, PivotTable, SortOrder, Top10By};
+use opensheet_engine::{Locale, Rect};
+use prism_bridge::{
     AnyElement, Bounds, Context, Entity, Focusable, MouseButton, Pixels, Point, SharedString,
     WeakEntity, Window, canvas, div, prelude::*, px,
 };
-use opensheet_engine::pivot::{Area, FilterKind, PivotTable, SortOrder, Top10By};
-use opensheet_engine::{Locale, Rect};
 use std::cell::Cell;
 use std::rc::Rc;
 
@@ -560,14 +560,15 @@ impl DropDown {
         // entry) has closed the drop-down like any press outside it: put
         // it back as it was.
         let (app, view, anchor) = (self.app.clone(), cx.entity(), self.anchor);
-        let keep_open = move |_: &gpui::MouseDownEvent, _: &mut Window, cx: &mut gpui::App| {
-            app.update(cx, |app, cx| {
-                if app.popup.is_none() {
-                    app.open_popup_view(anchor, view.clone(), cx);
-                }
-            })
-            .ok();
-        };
+        let keep_open =
+            move |_: &prism_bridge::MouseDownEvent, _: &mut Window, cx: &mut prism_bridge::App| {
+                app.update(cx, |app, cx| {
+                    if app.popup.is_none() {
+                        app.open_popup_view(anchor, view.clone(), cx);
+                    }
+                })
+                .ok();
+            };
         // On the right when there is room, else on the left.
         let bounds = self.bounds.get();
         let room = f32::from(window.viewport_size().width) - f32::from(bounds.right());

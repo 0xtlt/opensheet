@@ -4,11 +4,11 @@
 //! between being typed (in that widget, placed over the shape) and being
 //! shown.
 
-use gpui::{
+use opensheet_engine::drawing::{TextAlign, TextAnchor};
+use prism_bridge::{
     Font, Hsla, Pixels, SharedString, StrikethroughStyle, TextRun, UnderlineStyle,
     WindowTextSystem, WrappedLine, px,
 };
-use opensheet_engine::drawing::{TextAlign, TextAnchor};
 
 /// How the text of a shape looks.
 #[derive(Clone, Debug, PartialEq)]
@@ -30,11 +30,11 @@ impl TextLook {
 
     /// How each line sits in the width of its box. A justified text is
     /// drawn aligned left: GPUI does not stretch lines.
-    pub fn align(&self) -> gpui::TextAlign {
+    pub fn align(&self) -> prism_bridge::TextAlign {
         match self.align {
-            TextAlign::Left | TextAlign::Justify => gpui::TextAlign::Left,
-            TextAlign::Center => gpui::TextAlign::Center,
-            TextAlign::Right => gpui::TextAlign::Right,
+            TextAlign::Left | TextAlign::Justify => prism_bridge::TextAlign::Left,
+            TextAlign::Center => prism_bridge::TextAlign::Center,
+            TextAlign::Right => prism_bridge::TextAlign::Right,
         }
     }
 
@@ -97,14 +97,14 @@ mod tests {
         let mut look = TextLook {
             font: ui_font(false),
             size: 15.0,
-            color: gpui::black(),
+            color: prism_bridge::black(),
             underline: false,
             strike: false,
             align: TextAlign::Justify,
             anchor: TextAnchor::Top,
         };
         assert_eq!(look.line_height(), px(18.0));
-        assert_eq!(look.align(), gpui::TextAlign::Left);
+        assert_eq!(look.align(), prism_bridge::TextAlign::Left);
         assert_eq!(look.top(2, 100.0), 0.0);
         look.anchor = TextAnchor::Middle;
         assert_eq!(look.top(2, 100.0), 32.0);
@@ -113,6 +113,6 @@ mod tests {
         look.anchor = TextAnchor::Bottom;
         assert_eq!(look.top(2, 100.0), 64.0);
         look.align = TextAlign::Center;
-        assert_eq!(look.align(), gpui::TextAlign::Center);
+        assert_eq!(look.align(), prism_bridge::TextAlign::Center);
     }
 }

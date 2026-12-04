@@ -14,16 +14,16 @@ use crate::ribbon::{group, row};
 use crate::shell::Modal;
 use crate::theme::{self, c};
 use crate::widgets::{self, Checkbox, ListBox};
-use gpui::{
-    AnyElement, Context, Entity, FontWeight, Render, SharedString, WeakEntity, Window, div,
-    prelude::*, px,
-};
 use opensheet_engine::chart::{
     Axes, Chart, ChartTitle, DataLabels, DataTable, ErrorAmount, ErrorBars, ErrorDirection, Family,
     Fill, LabelPosition, LegendPos, Line, ShapeFormat, TrendKind, Trendline,
 };
 use opensheet_engine::chart_layout::{AxisId, ChartElement};
 use opensheet_engine::style::Color;
+use prism_bridge::{
+    AnyElement, Context, Entity, FontWeight, Render, SharedString, WeakEntity, Window, div,
+    prelude::*, px,
+};
 use std::rc::Rc;
 
 /// The groups of the "Chart Design" tab.

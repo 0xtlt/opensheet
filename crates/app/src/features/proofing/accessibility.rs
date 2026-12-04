@@ -16,10 +16,6 @@ use crate::features::{
 use crate::i18n::t;
 use crate::theme::{self, c};
 use crate::widgets::Button;
-use gpui::{
-    Context, IntoElement, ScrollHandle, SharedString, Subscription, WeakEntity, Window, div,
-    prelude::*, px,
-};
 use opensheet_engine::drawing::{Drawing, DrawingKind};
 use opensheet_engine::format::format_value;
 use opensheet_engine::hyperlink::LinkKind;
@@ -27,6 +23,10 @@ use opensheet_engine::locale::Locale;
 use opensheet_engine::style::Style;
 use opensheet_engine::workbook::Content;
 use opensheet_engine::{Rect, Value, Workbook};
+use prism_bridge::{
+    Context, IntoElement, ScrollHandle, SharedString, Subscription, WeakEntity, Window, div,
+    prelude::*, px,
+};
 use std::cell::RefCell;
 use std::collections::{BTreeSet, HashMap};
 use std::rc::Rc;
@@ -635,7 +635,7 @@ pub(super) fn act(
 
 #[derive(Default)]
 pub(super) struct AccessibilityUi {
-    pub pane: Option<gpui::Entity<AccessibilityPane>>,
+    pub pane: Option<prism_bridge::Entity<AccessibilityPane>>,
 }
 
 pub(super) struct AccessibilityPane {
@@ -648,7 +648,7 @@ pub(super) struct AccessibilityPane {
 
 impl AccessibilityPane {
     /// The results as the pane lists them now.
-    pub fn listed(&self, cx: &gpui::App) -> Rc<Vec<Finding>> {
+    pub fn listed(&self, cx: &prism_bridge::App) -> Rc<Vec<Finding>> {
         match self.app.upgrade() {
             Some(app) => findings(&app.read(cx).wb),
             None => Rc::new(Vec::new()),
@@ -675,7 +675,7 @@ impl AccessibilityPane {
     }
 
     /// A result that was fixed is no longer the selected one.
-    fn forget_fixed(&mut self, cx: &gpui::App) {
+    fn forget_fixed(&mut self, cx: &prism_bridge::App) {
         let listed = self.listed(cx);
         if self
             .selected
@@ -686,15 +686,15 @@ impl AccessibilityPane {
         }
     }
 
-    fn heading(text: &'static str) -> gpui::Div {
+    fn heading(text: &'static str) -> prism_bridge::Div {
         div()
             .pt(px(8.))
-            .font_weight(gpui::FontWeight::SEMIBOLD)
+            .font_weight(prism_bridge::FontWeight::SEMIBOLD)
             .child(text)
     }
 
     /// A text of Excel in which `\n` ends a line.
-    fn paragraphs(text: &str) -> Vec<gpui::Div> {
+    fn paragraphs(text: &str) -> Vec<prism_bridge::Div> {
         text.split('\n')
             .map(|line| {
                 div()
@@ -709,7 +709,7 @@ impl Render for AccessibilityPane {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         self.forget_fixed(cx);
         let listed = self.listed(cx);
-        let mut results: Vec<gpui::AnyElement> = Vec::new();
+        let mut results: Vec<prism_bridge::AnyElement> = Vec::new();
         let mut row = 0usize;
         for severity in Severity::ALL {
             let of_kind: Vec<&Finding> = listed
@@ -722,7 +722,7 @@ impl Render for AccessibilityPane {
             results.push(
                 div()
                     .pt(px(6.))
-                    .font_weight(gpui::FontWeight::SEMIBOLD)
+                    .font_weight(prism_bridge::FontWeight::SEMIBOLD)
                     .child(severity.title())
                     .into_any_element(),
             );

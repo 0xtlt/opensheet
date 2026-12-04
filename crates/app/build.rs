@@ -1,9 +1,14 @@
 //! On Windows, puts the icon and the version details into opensheet.exe:
-//! Explorer, the taskbar and GPUI (which loads icon resource 1 for its
-//! windows) show that icon.
+//! Explorer and the taskbar show that icon.
+//!
+//! On macOS, lets the binaries find the Swift runtime of the system:
+//! PrismSDK's native layer links `@rpath/libswift_Concurrency.dylib`.
 
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
+    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("macos") {
+        println!("cargo:rustc-link-arg=-Wl,-rpath,/usr/lib/swift");
+    }
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
         return;
     }

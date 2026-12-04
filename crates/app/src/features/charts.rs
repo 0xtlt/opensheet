@@ -34,14 +34,14 @@ use crate::grid::GridLayout;
 use crate::i18n::t;
 use crate::text_input::{InputEvent, TextInput};
 use crate::theme::{self, c};
-use gpui::{
-    AnyElement, AnyView, CursorStyle, Entity, FocusHandle, Focusable, SharedString, Subscription,
-    Window, div, point, prelude::*, px,
-};
 use opensheet_engine::chart::{Chart, ChartKind, ChartTitle, ManualLayout};
 use opensheet_engine::chart_layout::{ChartElement, ChartLayout};
 use opensheet_engine::drawing::{ObjectRef, ZOrder};
 use opensheet_engine::style::{Color, Style, Underline};
+use prism_bridge::{
+    AnyElement, AnyView, CursorStyle, Entity, FocusHandle, Focusable, SharedString, Subscription,
+    Window, div, point, prelude::*, px,
+};
 use std::any::Any;
 use std::rc::Rc;
 use std::sync::Arc;
@@ -858,7 +858,7 @@ impl Feature for Charts {
         cx: &mut Cx,
     ) -> ZoneResponse {
         if let Some(button) = zone.payload::<FloatButton>() {
-            if ev.button != gpui::MouseButton::Left {
+            if ev.button != prism_bridge::MouseButton::Left {
                 return ZoneResponse::Handled;
             }
             // The list opens beside its button.
@@ -879,7 +879,7 @@ impl Feature for Charts {
             return ZoneResponse::Handled;
         }
         if let Some(grip) = zone.payload::<GripZone>() {
-            if ev.button == gpui::MouseButton::Left
+            if ev.button == prism_bridge::MouseButton::Left
                 && begin_drag(
                     app,
                     grip.chart,
@@ -929,7 +929,7 @@ impl Feature for Charts {
         };
         app.select_object(Some(id), cx);
         app.select_chart_element(target, cx);
-        if ev.button != gpui::MouseButton::Left || target == ChartElement::ChartArea {
+        if ev.button != prism_bridge::MouseButton::Left || target == ChartElement::ChartArea {
             // The chart itself: selected, moved and given its menu like
             // any other object.
             return ZoneResponse::Ignored;

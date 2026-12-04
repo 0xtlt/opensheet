@@ -11,8 +11,8 @@ use crate::shell::{Modal, RefStyle};
 use crate::text_input::{InputEvent, TextInput};
 use crate::theme::{self, c};
 use crate::widgets::{Button, Checkbox, RadioGroup, RefEdit, dialog, label, ok_cancel};
-use gpui::{Context, Entity, FontWeight, Window, div, prelude::*, px};
 use opensheet_engine::pivot::{PivotDestination, PivotError, PivotSource};
+use prism_bridge::{Context, Entity, FontWeight, Window, div, prelude::*, px};
 
 /// What the dialog is for.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

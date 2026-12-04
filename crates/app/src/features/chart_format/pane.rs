@@ -15,10 +15,6 @@ use crate::theme::{self, c};
 use crate::widgets::{
     self, Button, Checkbox, ColorButton, RadioGroup, Select, TabStrip, TextField, icon,
 };
-use gpui::{
-    AnyElement, Context, Entity, Focusable, FontWeight, Render, SharedString, Subscription,
-    WeakEntity, Window, div, prelude::*, px,
-};
 use opensheet_engine::chart::{
     AxisCrossing, Chart, ChartTitle, Dash, DataLabels, DataTable, DisplayUnit, ErrorAmount,
     ErrorDirection, Family, Fill, LabelPosition, LegendPos, Marker, MarkerShape, TickLabels,
@@ -28,6 +24,10 @@ use opensheet_engine::chart_layout::{AxisId, ChartElement, Scale};
 use opensheet_engine::format::{self, FormatKind};
 use opensheet_engine::style::Color;
 use opensheet_engine::{Locale, Value};
+use prism_bridge::{
+    AnyElement, Context, Entity, Focusable, FontWeight, Render, SharedString, Subscription,
+    WeakEntity, Window, div, prelude::*, px,
+};
 use std::collections::{HashMap, HashSet};
 
 pub struct FormatPane {
@@ -374,7 +374,9 @@ impl FormatPane {
                     .active(|s| s.bg(c(theme::PRESSED)))
                     .child(icon(icon_name, 8.0, theme::TEXT_MUTED))
                     // Stepping does not move the caret into the padding.
-                    .on_mouse_down(gpui::MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                    .on_mouse_down(prism_bridge::MouseButton::Left, |_, _, cx| {
+                        cx.stop_propagation()
+                    })
                     .on_click(cx.listener(move |this, _, _, cx| this.step_field(field, steps, cx)))
             };
             control = control.trailing(

@@ -18,12 +18,12 @@ use crate::i18n::t;
 use crate::shell::{Alert, Modal};
 use crate::text_input::TextInput;
 use crate::widgets::{self, Button, ListBox, Select, TextField, dialog, label};
-use gpui::{Context, Entity, FocusHandle, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::chart::ChartTitle;
 use opensheet_engine::comment::Comment;
 use opensheet_engine::page::HfVariant;
 use opensheet_engine::workbook::Content;
 use opensheet_engine::{Rect, Value, Workbook};
+use prism_bridge::{Context, Entity, FocusHandle, SharedString, Window, div, prelude::*, px};
 use std::collections::BTreeMap;
 use std::ops::Range;
 use std::rc::Rc;
@@ -662,7 +662,7 @@ fn proceed(app: &mut ExcelApp, window: &mut Window, cx: &mut Cx) {
             match &app.ext_mut::<Spelling>().dialog {
                 // (The dialog may be the one asking: it is told to draw
                 // itself again without being borrowed.)
-                Some((dialog, _)) => gpui::App::notify(cx, dialog.entity_id()),
+                Some((dialog, _)) => prism_bridge::App::notify(cx, dialog.entity_id()),
                 None => {
                     let languages =
                         with_session(app, |session, _| session.languages()).unwrap_or_default();

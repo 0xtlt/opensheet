@@ -16,14 +16,14 @@ use crate::widgets::{
     self, Button, CONTROL_H, Checkbox, GroupBox, ListBox, ROW_H, RadioGroup, ScrollArea, Select,
     dialog, icon, label, ok_cancel, tooltip,
 };
-use gpui::{
-    AnyElement, Context, FontWeight, MouseButton, SharedString, WeakEntity, Window, anchored,
-    deferred, div, prelude::*, px, relative,
-};
 use opensheet_engine::filter::{ColumnKind, SortState};
 use opensheet_engine::ops::{SortError, SortLevel, SortOn, SortSpec};
 use opensheet_engine::refs::col_to_letters;
 use opensheet_engine::{Color, Rect, Workbook};
+use prism_bridge::{
+    AnyElement, Context, FontWeight, MouseButton, SharedString, WeakEntity, Window, anchored,
+    deferred, div, prelude::*, px, relative,
+};
 use std::rc::Rc;
 use std::time::{Duration, Instant};
 

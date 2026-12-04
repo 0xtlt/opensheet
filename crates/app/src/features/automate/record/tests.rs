@@ -8,10 +8,12 @@ use super::super::run::{OutputKind, Runs};
 use super::super::{Cmd, pane as the_pane};
 use super::differences;
 use crate::app::ExcelApp;
-use gpui::{Context, Entity, Modifiers, TestAppContext, VisualTestContext, Window, point, px};
 use opensheet_engine::ops::PasteMode;
 use opensheet_engine::refs::parse_cell_name;
 use opensheet_engine::{Rect, Workbook};
+use prism_bridge::{
+    Context, Entity, Modifiers, TestAppContext, VisualTestContext, Window, point, px,
+};
 
 pub(super) fn open(cx: &mut TestAppContext) -> (Entity<ExcelApp>, &mut VisualTestContext) {
     cx.update(crate::bind_keys);
@@ -183,7 +185,7 @@ const SALES: &[&[&str]] = &[
 
 // ----------------------------------------------------------------- typing
 
-#[gpui::test]
+#[prism_bridge::test]
 fn typing_values_and_formulas(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let script = replayed(&app, cx, |app, cx| {
@@ -213,7 +215,7 @@ fn typing_values_and_formulas(cx: &mut TestAppContext) {
     assert!(script.starts_with("function main(workbook: ExcelScript.Workbook) {\n\tlet selectedSheet = workbook.getActiveWorksheet();\n\t// Set range A1 on selectedSheet\n"), "{script}");
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn clearing_contents_formats_and_all(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     seed(&app, cx, SALES);
@@ -246,7 +248,7 @@ fn clearing_contents_formats_and_all(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn rows_and_columns_inserted_and_deleted(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     seed(&app, cx, SALES);
@@ -271,7 +273,7 @@ fn rows_and_columns_inserted_and_deleted(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn paste_from_a_range_of_the_workbook(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     seed(&app, cx, SALES);
@@ -305,7 +307,7 @@ fn paste_from_a_range_of_the_workbook(cx: &mut TestAppContext) {
 
 // ---------------------------------------------------------------- formats
 
-#[gpui::test]
+#[prism_bridge::test]
 fn formats_of_the_home_tab(cx: &mut TestAppContext) {
     use opensheet_engine::Color;
     use opensheet_engine::style::{HAlign, VAlign};
@@ -362,7 +364,7 @@ fn formats_of_the_home_tab(cx: &mut TestAppContext) {
     }
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn borders_and_merged_cells(cx: &mut TestAppContext) {
     use opensheet_engine::ops::BorderPreset;
     let (app, cx) = open(cx);
@@ -414,7 +416,7 @@ fn borders_and_merged_cells(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_format_cells_dialog(cx: &mut TestAppContext) {
     use opensheet_engine::style::{Border, BorderStyle};
     let (app, cx) = open(cx);
@@ -467,7 +469,7 @@ fn grid_point(
     app: &Entity<ExcelApp>,
     cx: &mut VisualTestContext,
     at: impl FnOnce(&crate::grid::GridLayout) -> (f32, f32),
-) -> gpui::Point<gpui::Pixels> {
+) -> prism_bridge::Point<prism_bridge::Pixels> {
     app.update(cx, |app, _| {
         let layout = app.current_layout().expect("the grid is drawn");
         let (x, y) = at(&layout);
@@ -477,19 +479,23 @@ fn grid_point(
 
 fn drag(
     cx: &mut VisualTestContext,
-    from: gpui::Point<gpui::Pixels>,
-    to: gpui::Point<gpui::Pixels>,
+    from: prism_bridge::Point<prism_bridge::Pixels>,
+    to: prism_bridge::Point<prism_bridge::Pixels>,
 ) {
     cx.simulate_mouse_move(from, None, Modifiers::none());
-    cx.simulate_mouse_down(from, gpui::MouseButton::Left, Modifiers::none());
+    cx.simulate_mouse_down(from, prism_bridge::MouseButton::Left, Modifiers::none());
     let middle = point((from.x + to.x) / 2.0, (from.y + to.y) / 2.0);
-    cx.simulate_mouse_move(middle, Some(gpui::MouseButton::Left), Modifiers::none());
-    cx.simulate_mouse_move(to, Some(gpui::MouseButton::Left), Modifiers::none());
-    cx.simulate_mouse_up(to, gpui::MouseButton::Left, Modifiers::none());
+    cx.simulate_mouse_move(
+        middle,
+        Some(prism_bridge::MouseButton::Left),
+        Modifiers::none(),
+    );
+    cx.simulate_mouse_move(to, Some(prism_bridge::MouseButton::Left), Modifiers::none());
+    cx.simulate_mouse_up(to, prism_bridge::MouseButton::Left, Modifiers::none());
     cx.run_until_parked();
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn column_widths_row_heights_and_autofit(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     seed(&app, cx, &[&["A rather long heading", "x"], &["1", "2"]]);
@@ -545,7 +551,7 @@ fn column_widths_row_heights_and_autofit(cx: &mut TestAppContext) {
 
 // ------------------------------------------------------------------ cells
 
-#[gpui::test]
+#[prism_bridge::test]
 fn cells_inserted_and_deleted(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     seed(&app, cx, SALES);
@@ -592,7 +598,7 @@ fn cells_inserted_and_deleted(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn fill_down_fill_right_and_the_fill_handle(cx: &mut TestAppContext) {
     use opensheet_engine::ops::Direction;
     let (app, cx) = open(cx);
@@ -638,7 +644,7 @@ fn fill_down_fill_right_and_the_fill_handle(cx: &mut TestAppContext) {
 
 // ------------------------------------------------------- sort and filter
 
-#[gpui::test]
+#[prism_bridge::test]
 fn sorting(cx: &mut TestAppContext) {
     use crate::features::filters;
     use opensheet_engine::ops::{SortLevel, SortSpec};
@@ -680,7 +686,7 @@ fn sorting(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_autofilter_and_its_criteria(cx: &mut TestAppContext) {
     use crate::features::filters;
     use opensheet_engine::filter::{
@@ -779,7 +785,7 @@ fn press_alert_button(cx: &mut VisualTestContext, index: usize) {
     cx.run_until_parked();
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_table_and_its_options(cx: &mut TestAppContext) {
     use crate::features::tables;
     use opensheet_engine::filter::{Criteria, FilterScope, ValueFilter};
@@ -880,7 +886,7 @@ fn a_table_and_its_options(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_table_without_headers_and_back_to_a_range(cx: &mut TestAppContext) {
     use crate::features::tables;
     let (app, cx) = open(cx);
@@ -911,7 +917,7 @@ fn a_table_without_headers_and_back_to_a_range(cx: &mut TestAppContext) {
 
 // ------------------------------------------------------------------ names
 
-#[gpui::test]
+#[prism_bridge::test]
 fn names_defined_changed_and_deleted(cx: &mut TestAppContext) {
     use opensheet_engine::names::NameScope;
     let (app, cx) = open(cx);
@@ -961,7 +967,7 @@ fn names_defined_changed_and_deleted(cx: &mut TestAppContext) {
 
 // ----------------------------------------------------------------- sheets
 
-#[gpui::test]
+#[prism_bridge::test]
 fn sheets_added_renamed_moved_coloured_and_deleted(cx: &mut TestAppContext) {
     use crate::app::ColorTarget;
     let (app, cx) = open(cx);
@@ -1032,7 +1038,7 @@ fn sheets_added_renamed_moved_coloured_and_deleted(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn panes_frozen_and_released(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     seed(&app, cx, SALES);
@@ -1063,7 +1069,7 @@ fn panes_frozen_and_released(cx: &mut TestAppContext) {
 
 // ----------------------------------------------------------------- charts
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_chart_inserted_titled_and_placed(cx: &mut TestAppContext) {
     use opensheet_engine::chart::{ChartKind, ChartTitle};
     let (app, cx) = open(cx);
@@ -1124,7 +1130,7 @@ fn a_chart_inserted_titled_and_placed(cx: &mut TestAppContext) {
 
 // -------------------------------------------------------------- the list
 
-#[gpui::test]
+#[prism_bridge::test]
 fn what_cannot_be_written_is_listed_as_not_recorded(cx: &mut TestAppContext) {
     use opensheet_engine::comment::{Comment, Note};
     let (app, cx) = open(cx);
@@ -1159,7 +1165,7 @@ fn what_cannot_be_written_is_listed_as_not_recorded(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn an_action_undone_leaves_the_list_and_one_redone_comes_back(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     seed(&app, cx, SALES);
@@ -1188,7 +1194,7 @@ fn an_action_undone_leaves_the_list_and_one_redone_comes_back(cx: &mut TestAppCo
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_range_filled_with_one_entry(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     // One entry for a whole selection (Ctrl+Return in Excel), committed
@@ -1230,7 +1236,7 @@ fn a_range_filled_with_one_entry(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn work_on_another_sheet_names_the_sheet(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     seed(&app, cx, SALES);
@@ -1268,7 +1274,7 @@ fn click(cx: &mut VisualTestContext, name: &'static str) {
     settle(cx);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_pane_lists_the_actions_and_stop_saves_the_script(cx: &mut TestAppContext) {
     use super::super::scripts;
     let (app, cx) = open(cx);
@@ -1344,7 +1350,7 @@ fn the_pane_lists_the_actions_and_stop_saves_the_script(cx: &mut TestAppContext)
 
 /// How long the recorder takes over one action on a large sheet: run by
 /// hand (`--ignored --nocapture`) when the recorder changes.
-#[gpui::test]
+#[prism_bridge::test]
 #[ignore = "a measure, not a test"]
 fn timing_on_a_large_sheet(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
@@ -1391,7 +1397,7 @@ fn timing_on_a_large_sheet(cx: &mut TestAppContext) {
 
 // ------------------------------ what the second part of the engine brought
 
-#[gpui::test]
+#[prism_bridge::test]
 fn sheets_hidden_and_shown_again(cx: &mut TestAppContext) {
     use crate::features::sheets;
     let (app, cx) = open(cx);
@@ -1415,7 +1421,7 @@ fn sheets_hidden_and_shown_again(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn data_validation(cx: &mut TestAppContext) {
     use opensheet_engine::Locale;
     use opensheet_engine::validation::{AlertStyle, Operator, Validation, ValidationKind};
@@ -1503,7 +1509,7 @@ fn data_validation(cx: &mut TestAppContext) {
     }
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn notes_added_changed_shown_and_deleted(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     seed(&app, cx, SALES);
@@ -1546,7 +1552,7 @@ fn notes_added_changed_shown_and_deleted(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_sheet_protected_and_unprotected(cx: &mut TestAppContext) {
     use opensheet_engine::protect::{Permission, SheetProtection};
     let (app, cx) = open(cx);
@@ -1619,7 +1625,7 @@ fn a_sheet_protected_and_unprotected(cx: &mut TestAppContext) {
     assert!(left[0].contains("protection"), "{left:#?}");
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn conditional_formats_added_and_cleared(cx: &mut TestAppContext) {
     use opensheet_engine::condfmt::{CellOp, CondFormat, Rule};
     use opensheet_engine::style::StylePatch;

@@ -12,15 +12,15 @@ use crate::i18n::{lang, t, t_ctx};
 use crate::theme::{self, c};
 use crate::view::tooltip;
 use crate::widgets::ColorGrid;
-use gpui::{
-    App, Bounds, Context, Pixels, RenderImage, WeakEntity, Window, canvas, div, point, prelude::*,
-    px, size,
-};
 use opensheet_engine::drawing::{Drawing, Outline, Picture, PictureAdjust};
 use opensheet_engine::picture_style::{
     Bevel, BevelPreset, Camera, PictureStyle, Reflection, Rotation3d,
 };
 use opensheet_engine::style::Color;
+use prism_bridge::{
+    App, Bounds, Context, Pixels, RenderImage, WeakEntity, Window, canvas, div, point, prelude::*,
+    px, size,
+};
 use std::sync::Arc;
 
 /// The width, in pixels at 100 %, the picture is taken to have when a

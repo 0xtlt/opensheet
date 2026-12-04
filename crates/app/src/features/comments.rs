@@ -35,14 +35,14 @@ use crate::shell::Alert;
 use crate::text_input as line;
 use crate::theme::{self, c};
 use crate::widgets::text_area::{AreaEvent, TextArea};
-use gpui::{
-    AnyElement, CursorStyle, Entity, FocusHandle, Focusable, MouseButton, MouseDownEvent, Pixels,
-    Point, Subscription, Task, Window, div, prelude::*, px,
-};
 use opensheet_engine::comment::{self, Comment, CommentKind, Mention, Note, Person, Post};
 use opensheet_engine::refs::cell_name;
 use opensheet_engine::workbook::ClearMode;
 use opensheet_engine::{Rect, Workbook};
+use prism_bridge::{
+    AnyElement, CursorStyle, Entity, FocusHandle, Focusable, MouseButton, MouseDownEvent, Pixels,
+    Point, Subscription, Task, Window, div, prelude::*, px,
+};
 use std::sync::OnceLock;
 use std::time::Duration;
 
@@ -424,7 +424,7 @@ impl Ui {
     }
 
     /// Put the floating card away.
-    fn drop_card(&mut self, cx: &gpui::App) {
+    fn drop_card(&mut self, cx: &prism_bridge::App) {
         if let Some(card) = self.card.take() {
             self.orphans.extend(card.view.read(cx).fields(cx));
         }

@@ -60,7 +60,8 @@ jobs:
             exit 1
           fi
 
-      # GPUI compiles its Metal shaders; recent Xcodes download that compiler on demand.
+      # PrismSDK builds its Swift layer with Xcode; recent Xcodes download the Metal
+      # compiler on demand.
       - name: Metal toolchain
         run: xcrun -f metal > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain
 
@@ -83,8 +84,8 @@ jobs:
             smoke: true
           - target: x86_64-apple-darwin
             os: macos-latest
-          # GPUI links the system's windowing libraries (Wayland, X11, Vulkan): Linux is built
-          # natively, on an x86-64 and an ARM runner.
+          # PrismSDK links GTK 4 on Linux: it is built natively, on an x86-64 and an ARM
+          # runner.
           - target: x86_64-unknown-linux-gnu
             os: ubuntu-24.04
             smoke: true
@@ -108,10 +109,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y pkg-config clang libasound2-dev libfontconfig-dev \
-            libfreetype-dev libwayland-dev libx11-dev libx11-xcb-dev libxcb1-dev \
-            libxkbcommon-dev libxkbcommon-x11-dev libvulkan-dev libssl-dev libzstd-dev \
-            desktop-file-utils
+          sudo apt-get install -y pkg-config clang libgtk-4-dev desktop-file-utils
       - name: Metal toolchain
         if: runner.os == 'macOS'
         run: xcrun -f metal > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain

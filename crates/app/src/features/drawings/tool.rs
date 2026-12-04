@@ -13,8 +13,8 @@ use crate::features::{Cx, Intent, Painter, Zone, ZoneEvent, ZoneResponse, object
 use crate::grid::Draw;
 use crate::i18n::{t, t_ctx};
 use crate::shell::Alert;
-use gpui::{CursorStyle, ExternalPaths, Modifiers, MouseButton, PathPromptOptions, Window};
 use opensheet_engine::drawing::{Drawing, DrawingKind, Frame, PictureAdjust, ShapeTool};
+use prism_bridge::{CursorStyle, ExternalPaths, Modifiers, MouseButton, PathPromptOptions, Window};
 use std::path::PathBuf;
 
 /// The zone that covers the cells while a shape waits to be drawn.

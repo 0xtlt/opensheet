@@ -38,11 +38,13 @@ use crate::i18n::t;
 use crate::shell::Alert;
 use crate::theme::{self, c};
 use crate::widgets::icon;
-use gpui::{AnyElement, FontWeight, SharedString, WeakEntity, Window, div, point, prelude::*, px};
 use opensheet_engine::page::{
     MarginPreset, Margins, Orientation, PageSetup, PaperSize, breaks_for_selection,
 };
 use opensheet_engine::{Locale, Rect};
+use prism_bridge::{
+    AnyElement, FontWeight, SharedString, WeakEntity, Window, div, point, prelude::*, px,
+};
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
@@ -221,7 +223,7 @@ struct Gallery {
 }
 
 impl Gallery {
-    fn run(&self, action: &MenuAction, window: &mut Window, cx: &mut gpui::App) {
+    fn run(&self, action: &MenuAction, window: &mut Window, cx: &mut prism_bridge::App) {
         let action = action.clone();
         self.app
             .update(cx, |app, cx| {
@@ -233,7 +235,7 @@ impl Gallery {
 }
 
 impl Render for Gallery {
-    fn render(&mut self, _: &mut Window, cx: &mut gpui::Context<Self>) -> impl IntoElement {
+    fn render(&mut self, _: &mut Window, cx: &mut prism_bridge::Context<Self>) -> impl IntoElement {
         let mut rows: Vec<AnyElement> = Vec::new();
         for (i, item) in self.items.iter().enumerate() {
             rows.push(

@@ -9,8 +9,8 @@ use crate::app::ExcelApp;
 use crate::grid::Draw;
 use crate::i18n::t;
 use crate::shell::Alert;
-use gpui::{PathPromptOptions, Window};
 use opensheet_engine::drawing::Picture;
+use prism_bridge::{PathPromptOptions, Window};
 
 /// No more tiles than this are painted: a picture of a few pixels would
 /// otherwise be drawn tens of thousands of times in a large window.
@@ -155,8 +155,8 @@ mod tests {
     use super::*;
     use crate::features::Command;
     use crate::i18n::{Lang, set_lang};
-    use gpui::{Entity, Modifiers, TestAppContext, VisualTestContext, point, px};
     use opensheet_engine::Rect;
+    use prism_bridge::{Entity, Modifiers, TestAppContext, VisualTestContext, point, px};
 
     fn open(cx: &mut TestAppContext) -> (Entity<ExcelApp>, &mut VisualTestContext) {
         set_lang(Lang::En);
@@ -224,7 +224,7 @@ mod tests {
         })
     }
 
-    #[gpui::test]
+    #[prism_bridge::test]
     fn the_button_sets_the_background_then_deletes_it(cx: &mut TestAppContext) {
         let (app, cx) = open(cx);
         let label = |app: &Entity<ExcelApp>, cx: &mut VisualTestContext| {

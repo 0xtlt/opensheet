@@ -13,8 +13,10 @@ use crate::shell::{Alert, Modal, RefStyle};
 use crate::text_input::TextInput;
 use crate::theme::{self, c};
 use crate::widgets::{Button, ListBox, RefEdit, dialog, icon, label};
-use gpui::{AnyElement, Context, Entity, FontWeight, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::names::NameScope;
+use prism_bridge::{
+    AnyElement, Context, Entity, FontWeight, SharedString, Window, div, prelude::*, px,
+};
 use std::rc::Rc;
 
 /// Widths of the columns; the comment takes what is left.

@@ -13,12 +13,14 @@ use crate::ribbon::{chart_kind_name, row, rows};
 use crate::shell::Modal;
 use crate::theme::{self, c};
 use crate::widgets::{self, Checkbox, ListBox, ScrollArea, Select, icon, tooltip};
-use gpui::{AnyElement, Context, FontWeight, Render, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::Locale;
 use opensheet_engine::ast::RefExpr;
 use opensheet_engine::chart::{
     Chart, ChartData, ChartKind, ChartTitle, Family, Fill, LegendPos, Series, SeriesData,
     TickLabels,
+};
+use prism_bridge::{
+    AnyElement, Context, FontWeight, Render, SharedString, Window, div, prelude::*, px,
 };
 use std::rc::Rc;
 

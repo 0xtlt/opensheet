@@ -2,7 +2,7 @@
 //! the formula bar, the name box, small ribbon fields and the text fields of
 //! dialogs (see `widgets.rs`).
 
-use gpui::{
+use prism_bridge::{
     App, Bounds, ClipboardItem, ContentMask, Context, CursorStyle, ElementId, ElementInputHandler,
     Entity, EntityInputHandler, EventEmitter, FocusHandle, Focusable, GlobalElementId, Hsla,
     KeyBinding, LayoutId, MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent, PaintQuad,
@@ -299,7 +299,7 @@ impl TextInput {
     pub fn index_for_offset(
         text: &str,
         x: Pixels,
-        font: gpui::Font,
+        font: prism_bridge::Font,
         size: Pixels,
         window: &Window,
     ) -> usize {
@@ -310,7 +310,7 @@ impl TextInput {
         let run = TextRun {
             len: shown.len(),
             font,
-            color: gpui::black(),
+            color: prism_bridge::black(),
             background_color: None,
             underline: None,
             strikethrough: None,
@@ -821,7 +821,7 @@ impl EntityInputHandler for TextInput {
 
     fn character_index_for_point(
         &mut self,
-        point: gpui::Point<Pixels>,
+        point: prism_bridge::Point<Pixels>,
         _window: &mut Window,
         _cx: &mut Context<Self>,
     ) -> Option<usize> {
@@ -867,7 +867,7 @@ impl Element for TextElement {
     fn request_layout(
         &mut self,
         _id: Option<&GlobalElementId>,
-        _inspector_id: Option<&gpui::InspectorElementId>,
+        _inspector_id: Option<&prism_bridge::InspectorElementId>,
         window: &mut Window,
         cx: &mut App,
     ) -> (LayoutId, Self::RequestLayoutState) {
@@ -880,7 +880,7 @@ impl Element for TextElement {
     fn prepaint(
         &mut self,
         _id: Option<&GlobalElementId>,
-        _inspector_id: Option<&gpui::InspectorElementId>,
+        _inspector_id: Option<&prism_bridge::InspectorElementId>,
         bounds: Bounds<Pixels>,
         _request_layout: &mut Self::RequestLayoutState,
         window: &mut Window,
@@ -900,7 +900,10 @@ impl Element for TextElement {
         let style = window.text_style();
 
         let (display_text, text_color) = if content.is_empty() {
-            (input.placeholder.clone(), gpui::hsla(0., 0., 0., 0.4))
+            (
+                input.placeholder.clone(),
+                prism_bridge::hsla(0., 0., 0., 0.4),
+            )
         } else {
             (content.clone(), style.color)
         };
@@ -1026,7 +1029,7 @@ impl Element for TextElement {
     fn paint(
         &mut self,
         _id: Option<&GlobalElementId>,
-        _inspector_id: Option<&gpui::InspectorElementId>,
+        _inspector_id: Option<&prism_bridge::InspectorElementId>,
         bounds: Bounds<Pixels>,
         _request_layout: &mut Self::RequestLayoutState,
         prepaint: &mut Self::PrepaintState,

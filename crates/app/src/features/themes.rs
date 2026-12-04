@@ -19,8 +19,8 @@ use super::{Command, Cx, Feature, names as defined_names};
 use crate::app::{ExcelApp, MenuEntry};
 use crate::i18n::t;
 use crate::shell::Alert;
-use gpui::{PathPromptOptions, Window};
 use opensheet_engine::theme::{Theme, ThemeColors, ThemeFonts, builtin};
+use prism_bridge::{PathPromptOptions, Window};
 use std::path::PathBuf;
 
 pub use names::shown as shown_name;

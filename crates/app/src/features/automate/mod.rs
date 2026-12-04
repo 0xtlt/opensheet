@@ -45,7 +45,7 @@ use crate::i18n::t;
 use crate::ribbon::{group, row};
 use crate::theme::{self, c};
 use crate::view::{icon, tooltip};
-use gpui::{
+use prism_bridge::{
     AnyElement, App, Context, Entity, KeyBinding, Stateful, Window, actions, div, prelude::*, px,
 };
 use std::path::PathBuf;
@@ -105,7 +105,10 @@ pub fn bind_keys(cx: &mut App) {
 }
 
 /// Make the window answer the shortcut and the menu item.
-pub fn key_actions(root: Stateful<gpui::Div>, cx: &Context<ExcelApp>) -> Stateful<gpui::Div> {
+pub fn key_actions(
+    root: Stateful<prism_bridge::Div>,
+    cx: &Context<ExcelApp>,
+) -> Stateful<prism_bridge::Div> {
     root.on_action(
         cx.listener(|app, _: &ViewMacros, window, cx| app.run_command(Cmd::ViewMacros, window, cx)),
     )
@@ -260,7 +263,7 @@ pub fn automate_tab(app: &ExcelApp, cx: &mut Cx) -> Vec<AnyElement> {
 }
 
 /// The Macros group of the View tab.
-pub fn macros_group(app: &ExcelApp, cx: &mut Cx) -> gpui::Div {
+pub fn macros_group(app: &ExcelApp, cx: &mut Cx) -> prism_bridge::Div {
     group(
         t("Macros", "Macros"),
         row(vec![app.cmd_large("vw-macros", Cmd::ViewMacros, false, cx)]),

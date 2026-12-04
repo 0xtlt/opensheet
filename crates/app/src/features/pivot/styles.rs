@@ -8,11 +8,11 @@ use crate::features::{Command, Cx};
 use crate::i18n::t;
 use crate::theme::{self, c};
 use crate::widgets::{Sketch, icon, label, preview, tooltip};
-use gpui::{
-    AnyElement, Context, FontWeight, SharedString, WeakEntity, Window, div, point, prelude::*, px,
-};
 use opensheet_engine::pivot::PivotStyle;
 use opensheet_engine::style::StylePatch;
+use prism_bridge::{
+    AnyElement, Context, FontWeight, SharedString, WeakEntity, Window, div, point, prelude::*, px,
+};
 
 /// Size of a thumbnail, and how many make a row of the gallery.
 const THUMB_W: f32 = 52.0;
@@ -89,7 +89,7 @@ fn thumbnail(
     id: usize,
     name: &str,
     options: &PivotStyle,
-    on_pick: impl Fn(&mut Window, &mut gpui::App) + 'static,
+    on_pick: impl Fn(&mut Window, &mut prism_bridge::App) + 'static,
 ) -> AnyElement {
     let style = PivotStyle {
         name: name.to_string(),
@@ -104,7 +104,7 @@ fn thumbnail(
         .border_color(if current {
             c(theme::ACCENT)
         } else {
-            gpui::transparent_black()
+            prism_bridge::transparent_black()
         })
         .rounded(px(2.))
         .hover(|s| s.border_color(c(0xF2994A)))

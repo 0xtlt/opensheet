@@ -3,10 +3,12 @@
 
 use super::*;
 use crate::app::ExcelApp;
-use gpui::{Entity, Modifiers, Pixels, Point, TestAppContext, VisualTestContext, point, px};
 use opensheet_engine::protect::SheetProtection;
 use opensheet_engine::subtotal::SubtotalFn;
 use opensheet_engine::{MAX_COLS, MAX_ROWS, Rect, Workbook};
+use prism_bridge::{
+    Entity, Modifiers, Pixels, Point, TestAppContext, VisualTestContext, point, px,
+};
 
 /// A window on an empty workbook, with the key bindings of the application.
 fn open(cx: &mut TestAppContext) -> (Entity<ExcelApp>, &mut VisualTestContext) {
@@ -127,7 +129,7 @@ fn nested(app: &Entity<ExcelApp>, cx: &mut VisualTestContext) {
     });
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn whole_rows_group_at_once_and_with_the_keys(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     select(&app, cx, rows(1, 3));
@@ -162,7 +164,7 @@ fn whole_rows_group_at_once_and_with_the_keys(cx: &mut TestAppContext) {
     assert_eq!(col_levels(&app, cx, 1, 4), [0, 0, 0, 0]);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn cells_ask_rows_or_columns(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     select(&app, cx, cells("B2:C4"));
@@ -200,7 +202,7 @@ fn cells_ask_rows_or_columns(cx: &mut TestAppContext) {
     assert!(!modal_open(&app, cx));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_margin_folds_and_unfolds(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     nested(&app, cx);
@@ -247,7 +249,7 @@ fn the_margin_folds_and_unfolds(cx: &mut TestAppContext) {
     assert_eq!(app.update(cx, |app, _| app.active()), (11, 1));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn detail_commands_and_the_symbols_switch(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     nested(&app, cx);
@@ -283,7 +285,7 @@ fn detail_commands_and_the_symbols_switch(cx: &mut TestAppContext) {
     assert_eq!(row_levels(&app, cx, 1, 4), [2, 2, 2, 1]);
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn auto_outline_and_the_settings(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     // Without formulas there is nothing to make an outline from.
@@ -328,7 +330,7 @@ fn auto_outline_and_the_settings(cx: &mut TestAppContext) {
     assert!(app.update(cx, |app, _| app.wb.sheets[0].outline.summary_below));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_protected_sheet_keeps_its_outline(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     nested(&app, cx);
@@ -369,7 +371,7 @@ fn list(app: &Entity<ExcelApp>, cx: &mut VisualTestContext) {
     });
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn subtotal_dialog_adds_and_removes(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     list(&app, cx);
@@ -430,7 +432,7 @@ fn subtotal_dialog_adds_and_removes(cx: &mut TestAppContext) {
     assert_eq!(app.update(cx, |app, _| app.sel().current()), cells("A1:C5"));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn subtotal_refuses_tables_and_empty_requests(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     list(&app, cx);

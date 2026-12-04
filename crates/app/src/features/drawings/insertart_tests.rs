@@ -3,9 +3,9 @@
 //! things look.
 
 use super::*;
-use gpui::{Modifiers, TestAppContext, VisualTestContext, point};
 use opensheet_engine::style::Color;
 use opensheet_engine::wordart::WordArtStyle;
+use prism_bridge::{Modifiers, TestAppContext, VisualTestContext, point};
 
 fn open(cx: &mut TestAppContext) -> (Entity<ExcelApp>, &mut VisualTestContext) {
     cx.update(crate::bind_keys);
@@ -52,7 +52,7 @@ fn undo_label(app: &Entity<ExcelApp>, cx: &mut VisualTestContext) -> Option<Stri
 
 // ------------------------------------------------------------------ WordArt
 
-#[gpui::test]
+#[prism_bridge::test]
 fn wordart_is_inserted_with_its_text_ready_to_be_replaced(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     // The gallery opens under its button and draws its samples.
@@ -94,7 +94,7 @@ fn wordart_is_inserted_with_its_text_ready_to_be_replaced(cx: &mut TestAppContex
     assert!(ids(&app, cx).is_empty());
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn formatting_reaches_the_selected_characters_of_a_shape(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = app.update(cx, |app, cx| {
@@ -194,7 +194,7 @@ fn decoded(bytes: &[u8]) -> image::RgbaImage {
         .into_rgba8()
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn icons_are_inserted_as_vector_pictures(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     // The command opens the dialog, which draws its icons.
@@ -312,7 +312,7 @@ fn icons_are_inserted_as_vector_pictures(cx: &mut TestAppContext) {
     assert!(ids(&app, cx).is_empty());
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn svg_files_come_in_as_pictures_and_are_drawn_at_any_turn(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let file = br##"<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 12 6"><rect width="6" height="6" fill="#0070C0"/><text x="7" y="5" font-size="5">A</text></svg>"##;
@@ -372,7 +372,7 @@ fn svg_files_come_in_as_pictures_and_are_drawn_at_any_turn(cx: &mut TestAppConte
 
 /// Every icon of the gallery on one sheet, written where
 /// `OPENSHEET_SAMPLES` says: to look at what was drawn.
-#[gpui::test]
+#[prism_bridge::test]
 fn the_icons_draw(cx: &mut TestAppContext) {
     let (_app, cx) = open(cx);
     cx.update(|_, cx| svg::install(cx));
@@ -442,7 +442,7 @@ fn choose_line(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, id: u32, line
     });
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_smartart_graphic_is_chosen_typed_and_restructured(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     // Insert ▸ SmartArt opens the dialog; a layout is picked and OK inserts.
@@ -520,7 +520,7 @@ fn a_smartart_graphic_is_chosen_typed_and_restructured(cx: &mut TestAppContext) 
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_smartart_design_tab_changes_the_graphic(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = app
@@ -708,7 +708,7 @@ fn frame_of(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, id: u32) -> (i64
     })
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_graphic_filled_with_a_theme_colour_follows_the_theme(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let icon = &icon_set::icons()[2];
@@ -772,7 +772,7 @@ fn equation_of(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, id: u32) -> (
     (shape.text, shape.math.expect("an equation"))
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_built_in_equation_is_inserted_and_shown(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     // Insert ▸ Equation opens the gallery of the built-in equations.
@@ -889,7 +889,7 @@ fn a_built_in_equation_is_inserted_and_shown(cx: &mut TestAppContext) {
     });
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn an_equation_is_typed_in_the_linear_format(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     // A new equation is empty and ready to be typed in.

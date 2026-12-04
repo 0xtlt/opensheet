@@ -16,15 +16,15 @@ use crate::widgets::{
     self, Button, Checkbox, ColorButton, GroupBox, ListBox, NumberField, RadioGroup, RefEdit,
     Select, dialog, icon, label, labeled, ok_cancel, tooltip,
 };
-use gpui::{
-    AnyElement, App, Context, Entity, FontWeight, SharedString, Window, anchored, deferred, div,
-    prelude::*, px, relative,
-};
 use opensheet_engine::Locale;
 use opensheet_engine::condfmt::{
     Bar, BarAxis, BarDirection, CellOp, DataBar, Icon, IconSet, Rule, TextOp, TimePeriod,
 };
 use opensheet_engine::style::{Color, StylePatch};
+use prism_bridge::{
+    AnyElement, App, Context, Entity, FontWeight, SharedString, Window, anchored, deferred, div,
+    prelude::*, px, relative,
+};
 use std::collections::HashMap;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
@@ -318,7 +318,7 @@ impl RuleDialog {
     }
 
     /// The line that says what the editor under it sets.
-    fn heading(text: &'static str) -> gpui::Div {
+    fn heading(text: &'static str) -> prism_bridge::Div {
         div().font_weight(FontWeight::SEMIBOLD).child(text)
     }
 
@@ -401,7 +401,7 @@ impl RuleDialog {
     }
 
     /// A column of controls under a title, as wide as `width`.
-    fn column(title: &'static str, width: f32, rows: Vec<AnyElement>) -> gpui::Div {
+    fn column(title: &'static str, width: f32, rows: Vec<AnyElement>) -> prism_bridge::Div {
         div()
             .w(px(width))
             .flex_none()
@@ -413,7 +413,7 @@ impl RuleDialog {
     }
 
     /// The names of the rows of such columns.
-    fn row_names(names: &[&'static str]) -> gpui::Div {
+    fn row_names(names: &[&'static str]) -> prism_bridge::Div {
         div()
             .flex_none()
             .flex()
@@ -448,7 +448,7 @@ impl RuleDialog {
 
     /// "Preview:" with the format of the rule and the button that changes
     /// it.
-    fn format_row(&self, cx: &mut Context<Self>) -> gpui::Div {
+    fn format_row(&self, cx: &mut Context<Self>) -> prism_bridge::Div {
         div()
             .pt(px(8.))
             .flex()
@@ -580,14 +580,16 @@ impl RuleDialog {
     fn icon_panel(&self, band: usize, cx: &mut Context<Self>) -> AnyElement {
         let current = self.draft.icons.get(band).copied().flatten();
         let pick = |picked: Option<(IconSet, u8)>| {
-            cx.listener(move |this: &mut Self, _: &gpui::ClickEvent, _, cx| {
-                this.drop = None;
-                this.edit(cx, |draft| {
-                    if let Some(slot) = draft.icons.get_mut(band) {
-                        *slot = picked;
-                    }
-                });
-            })
+            cx.listener(
+                move |this: &mut Self, _: &prism_bridge::ClickEvent, _, cx| {
+                    this.drop = None;
+                    this.edit(cx, |draft| {
+                        if let Some(slot) = draft.icons.get_mut(band) {
+                            *slot = picked;
+                        }
+                    });
+                },
+            )
         };
         let none = div()
             .id("no-icon")
@@ -1363,7 +1365,7 @@ impl AxisDialog {
         cx: &mut Context<Self>,
         get: fn(&DataBar) -> Option<Color>,
         set: fn(&mut DataBar, Option<Color>),
-    ) -> gpui::Div {
+    ) -> prism_bridge::Div {
         let options = vec![own.into(), same.into()];
         let color = get(&self.bar);
         let mut row = div().flex().gap(px(12.)).child(

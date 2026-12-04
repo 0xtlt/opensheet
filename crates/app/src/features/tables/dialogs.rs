@@ -12,8 +12,8 @@ use crate::shell::{Alert, Modal};
 use crate::text_input::TextInput;
 use crate::theme::{self, c};
 use crate::widgets::{Checkbox, RefEdit, dialog, label, ok_cancel};
-use gpui::{Context, Entity, Focusable, Window, div, prelude::*};
 use opensheet_engine::Rect;
+use prism_bridge::{Context, Entity, Focusable, Window, div, prelude::*};
 use std::cell::Cell;
 use std::rc::Rc;
 
@@ -49,12 +49,12 @@ impl RangeField {
     }
 
     /// The range typed, if it is one of the dialog's sheet.
-    fn range(&self, cx: &gpui::App) -> Option<Rect> {
+    fn range(&self, cx: &prism_bridge::App) -> Option<Rect> {
         parse_range(self.input.read(cx).text(), &self.sheet_name)
     }
 
     /// Bring the outline on the sheet in line with the field.
-    fn show(&self, cx: &mut gpui::App) {
+    fn show(&self, cx: &mut prism_bridge::App) {
         let shown = self.range(cx).map(|range| (self.sheet, range));
         if self.shown.get() != shown {
             self.shown.set(shown);
@@ -64,7 +64,7 @@ impl RangeField {
 
     /// The range to act on when OK is pressed. Without one, Excel's
     /// message is shown and the field takes the keyboard back.
-    fn accept(&self, cx: &mut gpui::App) -> Option<Rect> {
+    fn accept(&self, cx: &mut prism_bridge::App) -> Option<Rect> {
         let range = self.range(cx);
         if range.is_none() {
             let (input, handle) = (self.input.clone(), self.input.read(cx).focus_handle(cx));

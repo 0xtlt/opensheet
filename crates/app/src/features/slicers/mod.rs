@@ -31,9 +31,9 @@ use super::{
 };
 use crate::app::{ExcelApp, MenuEntry, Popup, PopupKind};
 use crate::i18n::t;
-use gpui::{AnyElement, MouseButton, Window};
 use logic::{Pick, SlicerLayout, TimelineLayout};
 use opensheet_engine::slicer::{Period, Slicer, SlicerItem, SlicerSource, TimeLevel, Timeline};
+use prism_bridge::{AnyElement, MouseButton, Window};
 use std::any::Any;
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};

@@ -13,7 +13,6 @@ use crate::widgets::{
     self, Button, Checkbox, ListBox, RadioGroup, RefEdit, ScrollArea, TextField, dialog, label,
     ok_cancel,
 };
-use gpui::{Context, Entity, SharedString, Window, div, prelude::*, px};
 use opensheet_engine::input::parse_numeric_text;
 use opensheet_engine::protect::Action;
 use opensheet_engine::refs::cell_name;
@@ -22,6 +21,7 @@ use opensheet_engine::whatif::{
     ScenarioError, SummaryLabels,
 };
 use opensheet_engine::{Rect, Value};
+use prism_bridge::{Context, Entity, SharedString, Window, div, prelude::*, px};
 
 /// `$A$1`.
 fn absolute(row: u32, col: u32) -> String {
@@ -38,7 +38,7 @@ fn typed_cell(app: &ExcelApp, text: &str) -> Option<(u32, u32)> {
 }
 
 /// A control with its label in a column of fixed width.
-fn field(text: &'static str, width: f32, control: impl IntoElement) -> gpui::Div {
+fn field(text: &'static str, width: f32, control: impl IntoElement) -> prism_bridge::Div {
     div()
         .flex()
         .items_center()
@@ -918,7 +918,7 @@ pub(super) struct ScenarioDialog {
     comment: Entity<TextInput>,
     locked: bool,
     hidden: bool,
-    manager: gpui::WeakEntity<ScenarioManager>,
+    manager: prism_bridge::WeakEntity<ScenarioManager>,
 }
 
 impl ScenarioDialog {
@@ -1068,7 +1068,7 @@ pub(super) struct ValuesDialog {
     modal: Modal,
     /// The Add / Edit Scenario dialog underneath, closed with this one.
     parent: Modal,
-    manager: gpui::WeakEntity<ScenarioManager>,
+    manager: prism_bridge::WeakEntity<ScenarioManager>,
     index: Option<usize>,
     draft: Scenario,
     inputs: Vec<Entity<TextInput>>,

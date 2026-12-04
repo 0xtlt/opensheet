@@ -22,11 +22,6 @@ use crate::theme::{self, c};
 use crate::widgets::{
     self, Button, ROW_H, ScrollState, TextField, Tri, check_mark, icon, virtual_rows,
 };
-use gpui::{
-    AnyElement, App, Bounds, Context, Corner, Entity, FocusHandle, Focusable, KeyDownEvent,
-    MouseButton, MouseDownEvent, Pixels, Point, SharedString, WeakEntity, Window, anchored, canvas,
-    deferred, div, point, prelude::*, px,
-};
 use opensheet_engine::datetime::date_to_serial;
 use opensheet_engine::filter::{
     ColorFilter, ColumnKind, Comparison, Criteria, DynamicFilter, FilterButton, FilterDropdown,
@@ -36,6 +31,11 @@ use opensheet_engine::format;
 use opensheet_engine::functions::wildcard_match;
 use opensheet_engine::ops::SortOn;
 use opensheet_engine::{Color, Locale, Rect};
+use prism_bridge::{
+    AnyElement, App, Bounds, Context, Corner, Entity, FocusHandle, Focusable, KeyDownEvent,
+    MouseButton, MouseDownEvent, Pixels, Point, SharedString, WeakEntity, Window, anchored, canvas,
+    deferred, div, point, prelude::*, px,
+};
 use std::cell::{Cell, RefCell};
 use std::collections::{BTreeSet, HashMap};
 use std::rc::Rc;
@@ -1257,7 +1257,7 @@ impl FilterMenu {
                 .flex()
                 .items_center()
                 .text_size(px(11.5))
-                .font_weight(gpui::FontWeight::SEMIBOLD)
+                .font_weight(prism_bridge::FontWeight::SEMIBOLD)
                 .text_color(c(theme::TEXT_MUTED))
                 .child(entry.label.clone())
                 .into_any_element();

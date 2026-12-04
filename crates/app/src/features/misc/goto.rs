@@ -12,10 +12,10 @@ use crate::theme::{self, c};
 use crate::widgets::{
     self, Button, Checkbox, GroupBox, ListBox, RadioGroup, TextField, dialog, label, ok_cancel,
 };
-use gpui::{
+use opensheet_engine::{Content, Rect, Reference, Value, Workbook};
+use prism_bridge::{
     App, Context, ElementId, Entity, KeyDownEvent, SharedString, Window, div, prelude::*, px,
 };
-use opensheet_engine::{Content, Rect, Reference, Value, Workbook};
 use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
 
@@ -658,7 +658,7 @@ impl RenderOnce for Radio {
                             .border_color(if focused {
                                 c(theme::ACCENT)
                             } else {
-                                gpui::transparent_black()
+                                prism_bridge::transparent_black()
                             })
                             .rounded(px(2.))
                             .whitespace_nowrap()
@@ -750,7 +750,7 @@ impl Render for GoToSpecial {
             self.choice,
             Choice::ConditionalFormats | Choice::DataValidation
         );
-        let indent = |control: gpui::AnyElement| div().pl(px(22.)).child(control);
+        let indent = |control: prism_bridge::AnyElement| div().pl(px(22.)).child(control);
         let left = div()
             .flex()
             .flex_col()

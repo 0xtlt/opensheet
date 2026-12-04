@@ -9,8 +9,8 @@ use crate::app::ExcelApp;
 use crate::features::Cx;
 use crate::i18n::t;
 use crate::shell::Alert;
-use gpui::Window;
 use opensheet_engine::pivot::{Aggregation, Area, PivotTable, ShowAs, SortOrder};
+use prism_bridge::Window;
 
 /// Tell the user something Excel says in a message box.
 pub(super) fn warn(app: &mut ExcelApp, text: &'static str, cx: &mut Cx) {

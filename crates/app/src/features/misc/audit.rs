@@ -9,16 +9,16 @@ use crate::i18n::{t, t_ctx};
 use crate::shell::{Alert, Modal, RefStyle};
 use crate::theme::{self, c};
 use crate::widgets::{Button, ListBox, dialog, label};
-use gpui::{
-    AnyElement, Context, FontStyle, FontWeight, HighlightStyle, SharedString, StyledText,
-    UnderlineStyle, WeakEntity, Window, div, prelude::*, px,
-};
 use opensheet_engine::eval::Calc;
 use opensheet_engine::format::format_value;
 use opensheet_engine::functions::{self, Kind};
 use opensheet_engine::refs::cell_name;
 use opensheet_engine::{
     Content, ErrorKind, Expr, Locale, MAX_COLS, Rect, Reference, Sheet, Value, Workbook,
+};
+use prism_bridge::{
+    AnyElement, Context, FontStyle, FontWeight, HighlightStyle, SharedString, StyledText,
+    UnderlineStyle, WeakEntity, Window, div, prelude::*, px,
 };
 use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, HashSet};
@@ -430,7 +430,7 @@ pub(crate) fn arrow_line(
 }
 
 /// A line of dashes between two points.
-fn dashes(p: &mut Painter, from: (f32, f32), to: (f32, f32), color: gpui::Hsla) {
+fn dashes(p: &mut Painter, from: (f32, f32), to: (f32, f32), color: prism_bridge::Hsla) {
     let (dx, dy) = (to.0 - from.0, to.1 - from.1);
     let length = (dx * dx + dy * dy).sqrt();
     if length < 1.0 {
@@ -454,7 +454,7 @@ fn dashes(p: &mut Painter, from: (f32, f32), to: (f32, f32), color: gpui::Hsla) 
 }
 
 /// The head of an arrow arriving at `tip` from `from`.
-fn head(p: &mut Painter, from: (f32, f32), tip: (f32, f32), color: gpui::Hsla) {
+fn head(p: &mut Painter, from: (f32, f32), tip: (f32, f32), color: prism_bridge::Hsla) {
     let (dx, dy) = (tip.0 - from.0, tip.1 - from.1);
     let length = (dx * dx + dy * dy).sqrt().max(0.001);
     let (ux, uy) = (dx / length, dy / length);
@@ -1398,7 +1398,7 @@ pub(crate) fn watch_lines(wb: &Workbook, watches: &[(String, u32, u32)]) -> Vec<
 /// rest.
 const WATCH_WIDTHS: [f32; 3] = [70.0, 50.0, 70.0];
 
-fn watch_column(text: SharedString, index: usize) -> gpui::Div {
+fn watch_column(text: SharedString, index: usize) -> prism_bridge::Div {
     div()
         .px(px(4.))
         .when_some(WATCH_WIDTHS.get(index), |d, width| {

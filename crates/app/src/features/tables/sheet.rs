@@ -13,11 +13,11 @@ use crate::features::{
 use crate::grid::{Draw, GridLayout};
 use crate::i18n::t;
 use crate::theme::{self, c};
-use gpui::{CursorStyle, MouseButton, Window, px};
 use opensheet_engine::Rect;
 use opensheet_engine::ops::Direction;
 use opensheet_engine::table::{Table, TableArea, TotalsFunction};
 use opensheet_engine::workbook::ClearMode;
+use prism_bridge::{CursorStyle, MouseButton, Window, px};
 
 /// What a zone of this module stands for.
 #[derive(Clone, Copy)]
@@ -776,8 +776,8 @@ pub fn pointed_reference(app: &ExcelApp, rect: Rect) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use gpui::{Bounds, point, size};
     use opensheet_engine::Sheet;
+    use prism_bridge::{Bounds, point, size};
 
     /// The layout of a sheet in an 800 × 600 grid, scrolled down by
     /// `rows` rows.

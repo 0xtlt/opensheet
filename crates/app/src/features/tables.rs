@@ -32,9 +32,9 @@ use super::{
 use crate::app::ExcelApp;
 use crate::i18n::t;
 use crate::shell::{Alert, RefStyle};
-use gpui::{AnyElement, Window};
 use opensheet_engine::Rect;
 use opensheet_engine::table::{Table, TableError, TableOption};
+use prism_bridge::{AnyElement, Window};
 use std::cell::Cell;
 use std::rc::{Rc, Weak};
 use std::time::Instant;

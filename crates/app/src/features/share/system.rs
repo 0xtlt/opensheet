@@ -3,7 +3,7 @@
 //! that only records what it was asked in the tests, so that no test ever
 //! opens a share sheet or sends anything.
 
-use gpui::{App, Bounds, Pixels, Window};
+use prism_bridge::{App, Bounds, Pixels, Window};
 use std::path::PathBuf;
 use std::rc::Rc;
 
@@ -52,7 +52,7 @@ pub fn system() -> Rc<dyn System> {
 #[cfg(all(not(target_os = "macos"), not(test)))]
 mod other {
     use super::{Item, System};
-    use gpui::{App, Bounds, Pixels, Window};
+    use prism_bridge::{App, Bounds, Pixels, Window};
 
     pub struct Other;
 
@@ -88,10 +88,9 @@ mod other {
 #[allow(unexpected_cfgs)]
 mod mac {
     use super::{Item, System};
-    use gpui::{App, Bounds, Pixels, Window};
     use objc::runtime::Object;
     use objc::{class, msg_send, sel, sel_impl};
-    use raw_window_handle::{HasWindowHandle, RawWindowHandle};
+    use prism_bridge::{App, Bounds, Pixels, Window};
 
     pub struct Mac;
 
@@ -179,10 +178,21 @@ mod mac {
             window: &mut Window,
             cx: &mut App,
         ) -> Result<(), String> {
-            let view = match window.window_handle().map(|handle| handle.as_raw()) {
-                Ok(RawWindowHandle::AppKit(handle)) => handle.ns_view.as_ptr() as *mut Object,
-                _ => return Err("no window".to_string()),
+            let _ = &window;
+            // The content view of the key window: PrismSDK draws the one
+            // window of OpenSheet there.
+            let view: *mut Object = unsafe {
+                let app: *mut Object = msg_send![class!(NSApplication), sharedApplication];
+                let key: *mut Object = msg_send![app, keyWindow];
+                if key.is_null() {
+                    std::ptr::null_mut()
+                } else {
+                    msg_send![key, contentView]
+                }
             };
+            if view.is_null() {
+                return Err("no window".to_string());
+            }
             let items = items.to_vec();
             let under = (
                 f64::from(f32::from(under.left())),
@@ -212,7 +222,7 @@ mod mac {
 #[cfg(test)]
 pub mod fake {
     use super::{Item, System};
-    use gpui::{App, Bounds, Pixels, Window};
+    use prism_bridge::{App, Bounds, Pixels, Window};
     use std::cell::{Cell, RefCell};
 
     thread_local! {

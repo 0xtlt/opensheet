@@ -4,10 +4,12 @@
 
 use super::*;
 use crate::app::{MenuEntry, PopupKind};
-use gpui::{Modifiers, MouseButton, Pixels, Point, TestAppContext, VisualTestContext, point};
 use opensheet_engine::style::Color;
 use opensheet_engine::textwarp::{TextWarp, WarpPreset};
 use opensheet_engine::wordart::{GradientKind, TextReflection, WordArtStyle};
+use prism_bridge::{
+    Modifiers, MouseButton, Pixels, Point, TestAppContext, VisualTestContext, point,
+};
 
 fn open(cx: &mut TestAppContext) -> (Entity<ExcelApp>, &mut VisualTestContext) {
     cx.update(crate::bind_keys);
@@ -106,7 +108,7 @@ fn warp_grip(app: &Entity<ExcelApp>, cx: &mut VisualTestContext, handle: u8) -> 
     })
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_transform_gallery_warps_the_selected_text(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = wordart(&app, cx);
@@ -196,7 +198,7 @@ fn the_transform_gallery_warps_the_selected_text(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_yellow_handle_adjusts_the_warp(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = wordart(&app, cx);
@@ -259,7 +261,7 @@ fn the_yellow_handle_adjusts_the_warp(cx: &mut TestAppContext) {
     assert!(turned < 50_000, "{turned}");
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn letters_take_a_gradient_and_a_reflection(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let id = wordart(&app, cx);
@@ -443,7 +445,7 @@ fn warped_text_prints_as_the_outlines_the_screen_shows() {
     }
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn snap_to_shape_brings_edges_together(cx: &mut TestAppContext) {
     let (app, cx) = open(cx);
     let add = |app: &Entity<ExcelApp>, cx: &mut VisualTestContext, frame: (f64, f64, f64, f64)| {
@@ -526,7 +528,7 @@ fn snap_to_shape_brings_edges_together(cx: &mut TestAppContext) {
     assert!(app.update(cx, |app, _| !app.snap_to_shape() && !app.snap_to_grid()));
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn the_image_of_warped_letters_has_ink(cx: &mut TestAppContext) {
     use crate::grid::FontResolver;
     use opensheet_engine::wordart::TextGradient;
@@ -564,7 +566,7 @@ fn the_image_of_warped_letters_has_ink(cx: &mut TestAppContext) {
     );
 }
 
-#[gpui::test]
+#[prism_bridge::test]
 fn a_warped_text_of_a_file_is_drawn_from_the_first_frames(cx: &mut TestAppContext) {
     cx.update(crate::bind_keys);
     let (app, cx) = cx.add_window_view(ExcelApp::new);
