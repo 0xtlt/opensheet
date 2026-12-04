@@ -123,8 +123,8 @@ impl ExcelApp {
                     .flex()
                     .items_center()
                     .gap_1()
-                    // Room for the traffic lights.
-                    .pl(px(84.))
+                    // Room for the traffic lights on macOS; none elsewhere.
+                    .pl(px(theme::TITLEBAR_LEFT_INSET))
                     .child(self.titlebar_button(
                         "tb-save",
                         "save",
@@ -1495,7 +1495,7 @@ impl ExcelApp {
 
 impl Render for ExcelApp {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        window.set_window_title(&format!("{} — OpenSheet", self.title));
+        self.sync_window_title(window);
         // The ribbon drawn from now on is this window's.
         crate::ribbon_fold::enter(window);
         // The pickers of this window offer the theme colours of its workbook.

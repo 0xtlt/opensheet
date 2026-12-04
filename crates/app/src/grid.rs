@@ -210,18 +210,25 @@ fn build_axis(
     hidden: &std::collections::BTreeSet<u32>,
 ) -> Axis {
     let d = (default * zoom).round().max(1.0);
-    let mut merged: Vec<(u32, f32)> = custom
+    // Both lists are sorted: merge them as they come (this runs for every
+    // layout, that is several times a frame and on each pointer move). A
+    // hidden track has no size, whatever size it has of its own.
+    let mut sizes = custom
         .iter()
         .map(|(i, s)| (*i, (s * zoom).round()))
-        .collect();
-    if !hidden.is_empty() {
-        let mut map: std::collections::BTreeMap<u32, f32> = merged.into_iter().collect();
-        for h in hidden {
-            map.insert(*h, 0.0);
+        .peekable();
+    let mut hidden = hidden.iter().copied().peekable();
+    let merged = std::iter::from_fn(move || match (sizes.peek(), hidden.peek()) {
+        (Some(&(i, _)), Some(&h)) if h <= i => {
+            if h == i {
+                sizes.next();
+            }
+            hidden.next().map(|h| (h, 0.0))
         }
-        merged = map.into_iter().collect();
-    }
-    Axis::new(d, count, merged.into_iter())
+        (Some(_), _) => sizes.next(),
+        (None, _) => hidden.next().map(|h| (h, 0.0)),
+    });
+    Axis::new(d, count, merged)
 }
 
 // ------------------------------------------------------------------- layout
@@ -2144,6 +2151,136 @@ mod tests {
             !colors[fill_at..].contains(&white),
             "nothing white over the fill"
         );
+    }
+
+    /// Hidden tracks take no room, whether or not they have a size of
+    /// their own; the others keep theirs.
+    #[test]
+    fn an_axis_merges_sizes_and_hidden_tracks() {
+        let custom: std::collections::BTreeMap<u32, f32> =
+            [(1, 30.0), (3, 40.0), (7, 10.0)].into_iter().collect();
+        let hidden: std::collections::BTreeSet<u32> = [0, 3, 5, 9].into_iter().collect();
+        let axis = build_axis(20.0, 12, 1.0, &custom, &hidden);
+        let sizes: Vec<f32> = (0..12).map(|i| axis.size(i)).collect();
+        assert_eq!(
+            sizes,
+            [
+                0.0, 30.0, 20.0, 0.0, 20.0, 0.0, 20.0, 10.0, 20.0, 0.0, 20.0, 20.0
+            ]
+        );
+        assert_eq!(axis.start(4), 50.0);
+        assert_eq!(axis.total(), 160.0);
+        // Zoomed sizes are rounded.
+        let axis = build_axis(20.0, 12, 1.5, &custom, &std::collections::BTreeSet::new());
+        assert_eq!(axis.size(1), 45.0);
+        assert_eq!(axis.size(2), 30.0);
+    }
+
+    /// The extent of the sheet, kept between frames, follows what is
+    /// typed, cleared, undone and redone.
+    #[gpui::test]
+    fn the_kept_sheet_extent_follows_edits(cx: &mut TestAppContext) {
+        let (app, cx) = cx.add_window_view(ExcelApp::new);
+        app.update(cx, |app, _| {
+            assert_eq!(app.sheet_extent(), (0, 0));
+            app.wb.set_value(0, 4, 2, Value::Number(1.0));
+            app.wb.commit("Typing");
+            assert_eq!(app.sheet_extent(), (4, 2));
+            app.wb.set_value(0, 9, 7, Value::text("far"));
+            assert_eq!(app.sheet_extent(), (9, 7), "a new cell, not yet committed");
+            app.wb.commit("Typing");
+            app.wb.set_value(0, 9, 7, Value::Empty);
+            app.wb.commit("Clear");
+            assert_eq!(app.sheet_extent(), (4, 2));
+            app.wb.undo();
+            assert_eq!(app.sheet_extent(), (9, 7));
+            app.wb.redo();
+            assert_eq!(app.sheet_extent(), (4, 2));
+        });
+    }
+
+    /// Timing probe for the work done on every frame and every pointer
+    /// move over a large sheet. Not a pass/fail test:
+    /// `cargo test -p opensheet --release perf_probe -- --ignored --nocapture`.
+    #[gpui::test]
+    #[ignore = "timing probe, run by hand"]
+    fn perf_probe(cx: &mut TestAppContext) {
+        use std::time::Instant;
+        let (app, cx) = cx.add_window_view(ExcelApp::new);
+        const ROWS: u32 = 100_000;
+        const COLS: u32 = 10;
+        app.update(cx, |app, cx| {
+            let sheet = &mut app.wb.sheets[0];
+            for row in 0..ROWS {
+                for col in 0..COLS {
+                    let v = Value::Number((row * COLS + col) as f64);
+                    sheet.cells.insert(
+                        (row, col),
+                        opensheet_engine::workbook::Cell {
+                            content: Content::Value(v.clone()),
+                            value: v,
+                            style: StyleId(0),
+                        },
+                    );
+                }
+                // Files written by Excel often give most rows a height.
+                if row % 2 == 0 {
+                    sheet.row_heights.insert(row, 20.0);
+                }
+            }
+            cx.notify();
+        });
+        cx.run_until_parked();
+        cx.simulate_mouse_move(point(px(200.), px(200.)), None, Modifiers::none());
+        app.update_in(cx, |app, window, _| {
+            let bounds = app.layout.as_ref().expect("the grid was drawn").bounds;
+            let ts = window.text_system().clone();
+            const N: u32 = 50;
+            let time = |label: &str, f: &mut dyn FnMut()| {
+                let start = Instant::now();
+                for _ in 0..N {
+                    f();
+                }
+                eprintln!(
+                    "{label:>24}: {:>9.1} µs",
+                    start.elapsed().as_secs_f64() * 1e6 / N as f64
+                );
+            };
+            time("make_layout", &mut || {
+                std::hint::black_box(app.make_layout(bounds));
+            });
+            let layout = app.make_layout(bounds);
+            // Before: every call walked the whole sheet.
+            time("content_size (walk)", &mut || {
+                let extent = app.wb.sheets[0].content_extent();
+                std::hint::black_box(app.content_size_for(&layout, extent));
+            });
+            // After: the extent kept until the sheet changes.
+            time("content_size (kept)", &mut || {
+                std::hint::black_box(app.content_size(&layout));
+            });
+            time("hit_test", &mut || {
+                std::hint::black_box(app.hit_test(&layout, point(px(300.), px(300.))));
+            });
+            let input = SceneInput {
+                app,
+                wb: &app.wb,
+                sheet: 0,
+                selection: app.sel(),
+                fonts: &app.fonts,
+                marquee: None,
+                fill_preview: None,
+                ref_highlights: &[],
+                show_fill_handle: true,
+                content_w: 2000.0,
+                content_h: 2000.0,
+                hot_scrollbar: 0,
+                scale: 1.0,
+            };
+            time("build_scene", &mut || {
+                std::hint::black_box(build_scene(&input, &layout, &ts));
+            });
+        });
     }
 
     /// A workbook whose A1 is merged opens with the whole merged area
